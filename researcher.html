@@ -161,6 +161,8 @@ body.compact .rprofile{padding-top:clamp(18px,3vh,32px)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}}
 /* 嵌入 Wix：手機選單釘可視畫面頂端（與 contact.html 同定位；本頁僅直連，備援保留）*/
 .framed .mobile-menu{position:fixed;top:0;left:0;right:0;bottom:auto;height:auto;min-height:0;justify-content:flex-start;gap:16px;padding:80px 24px 56px}
+/* 2026-12 全站統一：桌機導覽列 ≤1100px 改漢堡選單（原本各頁 640/820/900 不一，961–1180px 會斷行） */
+@media (max-width:1100px){.nav__links,.nav__cta{display:none}.nav__toggle{display:block}}
 </style>
 </head>
 <body>

@@ -567,6 +567,8 @@ body.loaded .hero__actions{opacity:1;transform:none;transition-delay:.52s}
   .framed .pillars__sticky{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto}
   .framed .pillars__viz{display:flex}
 }
+/* 2026-12 全站統一：桌機導覽列 ≤1100px 改漢堡選單（原本各頁 640/820/900 不一，961–1180px 會斷行） */
+@media (max-width:1100px){.nav__links,.nav__cta{display:none}.nav__toggle{display:block}}
 </style>
 </head>
 <body data-lang="en">
@@ -581,8 +583,8 @@ body.loaded .hero__actions{opacity:1;transform:none;transition-delay:.52s}
     <li><a href="alumni.html"><span class="en">Alumni</span><span class="zh">校友</span></a></li>
     <li><a href="publications.html"><span class="en">Publications</span><span class="zh">著作</span></a></li>
     <li><a href="grants.html"><span class="en">Projects/Grants</span><span class="zh">研究計畫</span></a></li>
+    <li><a href="contact.html"><span class="en">Contact</span><span class="zh">聯絡</span></a></li>
   </ul>
-  <a class="nav__cta" href="contact.html"><span class="en">Get in touch</span><span class="zh">聯絡我們</span></a>
   <button class="langtoggle" id="langBtn" aria-label="Switch language" aria-pressed="false"><svg class="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"/></svg><span class="en">中文</span><span class="zh">EN</span></button>
   <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -714,10 +716,10 @@ body.loaded .hero__actions{opacity:1;transform:none;transition-delay:.52s}
     <p class="section-kicker reveal">Impact</p>
     <h2 class="stats__title reveal"><span class="en">Our footprint.</span><span class="zh">我們的足跡</span></h2>
     <div class="stats__grid">
-      <div class="stat reveal"><div class="stat__num" data-count="68" data-key="members">0</div><div class="stat__label"><span class="en">Researchers &amp; Alumni</span><span class="zh">研究者與校友</span></div><div class="stat__desc"><span class="en">One connected community of current members and graduates, since the lab's founding.</span><span class="zh">現任成員與畢業校友構成一個緊密相連的社群。</span></div></div>
-      <div class="stat reveal d1"><div class="stat__num" data-count="96" data-key="publications">0</div><div class="stat__label"><span class="en">Scholarly Outputs</span><span class="zh">學術成果</span></div><div class="stat__desc"><span class="en">43 peer-reviewed journal articles and 53 conference papers — 28 in SSCI journals such as British Journal of Management, Technovation and IEEE TEM.</span><span class="zh">透過學術期刊與國際會議，我們期待與世界分享我們的發現。</span></div></div>
-      <div class="stat reveal d2"><div class="stat__num" data-count="41">0</div><div class="stat__label"><span class="en">Recognition</span><span class="zh">獲獎與榮譽</span></div><div class="stat__desc"><span class="en">Awards and honors across the lab — 20+ advisee thesis awards alongside PI honors including BAM Best Papers and the Einstein Young Scholar Fellowship.</span><span class="zh">E-LAB 的獎項與榮譽，那些發光的瞬間。</span></div></div>
-      <div class="stat reveal d3"><div class="stat__num" data-count="12" data-key="nationalities">0</div><div class="stat__label"><span class="en">Nationalities</span><span class="zh">多元國籍</span></div><div class="stat__desc"><span class="en">Members from Taiwan, Thailand, Vietnam, Indonesia, India, Mongolia, Nepal, Germany, Austria, France, Hungary and the United States.</span><span class="zh">台灣、泰國、越南、印尼、印度、蒙古、尼泊爾、德國、奧地利、法國、匈牙利、美國。</span></div></div>
+      <div class="stat reveal"><div class="stat__num" data-count="68" data-key="members">68</div><div class="stat__label"><span class="en">Researchers &amp; Alumni</span><span class="zh">研究者與校友</span></div><div class="stat__desc"><span class="en">One connected community of current members and graduates, since the lab's founding.</span><span class="zh">現任成員與畢業校友構成一個緊密相連的社群。</span></div></div>
+      <div class="stat reveal d1"><div class="stat__num" data-count="96" data-key="publications">96</div><div class="stat__label"><span class="en">Scholarly Outputs</span><span class="zh">學術成果</span></div><div class="stat__desc"><span class="en">43 peer-reviewed journal articles and 53 conference papers — 28 in SSCI journals such as British Journal of Management, Technovation and IEEE TEM.</span><span class="zh">透過學術期刊與國際會議，我們期待與世界分享我們的發現。</span></div></div>
+      <div class="stat reveal d2"><div class="stat__num" data-count="41">41</div><div class="stat__label"><span class="en">Recognition</span><span class="zh">獲獎與榮譽</span></div><div class="stat__desc"><span class="en">Awards and honors across the lab — 20+ advisee thesis awards alongside PI honors including BAM Best Papers and the Einstein Young Scholar Fellowship.</span><span class="zh">E-LAB 的獎項與榮譽，那些發光的瞬間。</span></div></div>
+      <div class="stat reveal d3"><div class="stat__num" data-count="12" data-key="nationalities">12</div><div class="stat__label"><span class="en">Nationalities</span><span class="zh">多元國籍</span></div><div class="stat__desc"><span class="en">Members from Taiwan, Thailand, Vietnam, Indonesia, India, Mongolia, Nepal, Germany, Austria, France, Hungary and the United States.</span><span class="zh">台灣、泰國、越南、印尼、印度、蒙古、尼泊爾、德國、奧地利、法國、匈牙利、美國。</span></div></div>
     </div>
   </div>
 </section>
@@ -1299,7 +1301,7 @@ fetch(STATS_ENDPOINT).then(r=>r.ok?r.json():null).then(s=>{
   document.querySelectorAll('.stat__num[data-key]').forEach(el=>{
     const v=s[el.dataset.key];
     if(v){el.dataset.count=v;
-      if(el.textContent.trim()!=='0')el.textContent=v;} // 已跑完 count-up 就直接更新
+      if(el.dataset.done||!el.dataset.armed)el.textContent=v;} // 已跑完 count-up（或動畫未啟動）就直接更新
   });
   const cc=document.getElementById('crewCount'); // 成員牆標題數字（拼字）與統計格同源 s.members → 永遠一致
   if(cc&&s.members){const w=numToWords(s.members);if(w)cc.textContent=w;}
@@ -1309,6 +1311,8 @@ fetch(STATS_ENDPOINT).then(r=>r.ok?r.json():null).then(s=>{
 const revealEls=[...document.querySelectorAll('.reveal')];
 const missionEl=document.querySelector('.mission');
 const statNums=[...document.querySelectorAll('.stat__num')];
+/* HTML 內寫最終值（無 JS、截圖、搜尋引擎都看得到正確數字）；JS 啟動後才歸零，等進場時 count-up */
+statNums.forEach(el=>{el.textContent='0';el.dataset.armed='1';});
 function countUp(el){
   const target=+el.dataset.count,t0=performance.now(),dur=1400;
   (function step(now){
@@ -1316,7 +1320,7 @@ function countUp(el){
     el.textContent=Math.round(target*(1-Math.pow(1-k,3)));
     if(k<1)requestAnimationFrame(step);
   })(t0);
-  setTimeout(()=>{el.textContent=target;},dur+120); // guarantee final value even if RAF throttled
+  setTimeout(()=>{el.textContent=el.dataset.count;el.dataset.done='1';},dur+120); // guarantee final value even if RAF throttled
 }
 function checkReveals(){
   const vh=innerHeight;

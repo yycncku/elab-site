@@ -171,6 +171,8 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 .tailfill{display:none}
 .framed body{display:flex;flex-direction:column;min-height:100vh}
 .framed .tailfill{display:block;flex:1 0 auto;background:var(--night)}
+/* 2026-12 全站統一：桌機導覽列 ≤1100px 改漢堡選單（原本各頁 640/820/900 不一，961–1180px 會斷行） */
+@media (max-width:1100px){.nav__links,.nav__cta{display:none}.nav__toggle{display:block}}
 </style>
 </head>
 <body>
