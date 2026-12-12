@@ -261,14 +261,13 @@ function wireReveals(){
 wireReveals();
 
 /* ============ 資料與卡片：邏輯共用自 members-core.js（單一份，兩頁共用）============ */
-/* 校友 41 位：端點不可用時本頁不做內建備援（過渡期 Wix /graduated 仍在），
-   改顯示友善訊息＋連回 Wix 舊頁，避免空白畫面。 */
+/* 校友 41 位：端點不可用時本頁不做內建備援，顯示友善訊息避免空白畫面。
+   Wix /graduated 已於 2026-12-12 以 301 轉回本頁，故不再連過去。 */
 
 function render(list){
   const wrap=document.getElementById('yearGroups');
   if(!list.length){
-    wrap.innerHTML='<p class="phead__lead">Alumni are loading. If this persists, see the '+
-      '<a href="https://www.entrepreneurship-lab.com/graduated" target="_top" style="color:var(--coral)">alumni list</a>.</p>';
+    wrap.innerHTML='<p class="phead__lead">Alumni are loading. If this persists, please refresh this page in a moment.</p>';
     return;
   }
   /* 依畢業年由新到舊分組；同年內沿用 order */
