@@ -562,5 +562,6 @@ render();
 </script>
 <script>/* 頁尾年份自動更新 */document.querySelectorAll('.js-yr').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 <script>/* 頁首字標：捲動後收成不含電碼條 */(function(){var n=document.querySelector('.nav');if(!n)return;function f(){n.classList.toggle('brand-compact',scrollY>40)}addEventListener('scroll',f,{passive:true});f();})();</script>
+<script>/* 篩選列 sticky 位置跟著導覽列實高（頁首字標捲動後收合會改變高度）*/(function(){var nav=document.querySelector('.nav'),tb=document.querySelector('.toolbar');if(!nav||!tb)return;function fit(){var h=Math.round(nav.getBoundingClientRect().height);if(h>0)tb.style.top=(h-1)+'px';}fit();addEventListener('resize',fit);addEventListener('load',fit);if(window.ResizeObserver){new ResizeObserver(fit).observe(nav);}else{addEventListener('scroll',fit,{passive:true});nav.addEventListener('transitionend',fit);}})();</script>
 </body>
 </html>

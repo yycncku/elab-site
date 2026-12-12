@@ -327,6 +327,8 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
   if(!nav||!tb)return;
   const fit=()=>{const h=Math.round(nav.getBoundingClientRect().height);if(h>0)tb.style.top=(h-1)+'px';};
   fit();addEventListener('resize',fit);addEventListener('load',fit);
+  /* 頁首字標捲動後會收合（高度變化），用 ResizeObserver 讓篩選列跟著貼齊，避免出現縫隙 */
+  if(window.ResizeObserver){new ResizeObserver(fit).observe(nav);}else{addEventListener('scroll',fit,{passive:true});nav.addEventListener('transitionend',fit);}
 })();
 
 /* 著作清單：CV 為唯一事實來源，由 scripts/cv_sync.py 維護（新論文插在最上方）。
