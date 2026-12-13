@@ -142,6 +142,8 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 .framed .mobile-menu{position:fixed;top:0;left:0;right:0;bottom:auto;height:auto;min-height:0;justify-content:flex-start;gap:16px;padding:80px 24px 56px}
 /* 2026-12 全站統一：桌機導覽列 ≤1100px 改漢堡選單（原本各頁 640/820/900 不一，961–1180px 會斷行） */
 @media (max-width:1100px){.nav__links,.nav__cta{display:none}.nav__toggle{display:block}}
+/* 2026-12 A 方向減法：章節小標改句首大寫、收字距（全大寫寬字距只留首屏 hero kicker） */
+.section-kicker{font-size:14px;letter-spacing:.02em;text-transform:none;font-weight:600}
 
 /* ===== 2026-12 新識別「E 句點」(identity-preview) ===== */
 :root{--text-red:#C2410C;--panel:#FDFBF7}

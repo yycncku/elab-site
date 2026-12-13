@@ -179,6 +179,12 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 .framed .tailfill{display:block;flex:1 0 auto;background:var(--night)}
 /* 2026-12 全站統一：桌機導覽列 ≤1100px 改漢堡選單（原本各頁 640/820/900 不一，961–1180px 會斷行） */
 @media (max-width:1100px){.nav__links,.nav__cta{display:none}.nav__toggle{display:block}}
+/* 2026-12 A 方向減法：章節小標改句首大寫、收字距（全大寫寬字距只留首屏 hero kicker） */
+.section-kicker{font-size:14px;letter-spacing:.02em;text-transform:none;font-weight:600}
+/* 2026-12 書目層級：PI 姓名加粗、SSCI 標籤改實心以利審查者掃讀 */
+.pub__pi{font-weight:700;color:var(--ink)}
+.tag{font-size:11px}
+.tag--ssci{color:var(--paper);background:var(--ink);border-color:var(--ink)}
 
 /* ===== 2026-12 新識別「E 句點」(identity-preview) ===== */
 :root{--text-red:#C2410C;--panel:#FDFBF7}
@@ -401,6 +407,20 @@ const PUBS=[
 ];
 
 /* ---------- 渲染（依年分組）---------- */
+/* 2026-12 書目層級：期刊名斜體（APA）、PI 姓名加粗。解析失敗時退回純文字，不影響複製與搜尋 */
+function citeHTML(c){
+  const ca=c.match(/\s*\(\*Corresponding author\)\s*$/);const body=ca?c.slice(0,ca.index):c;
+  const yr=body.match(/\((?:\d{4}[a-z]?|in press|forthcoming)\)\.\s*/i);
+  const bold=s=>esc(s).replace(/Chang, Y\.[- ]?Y\.\*?/g,'<strong class="pub__pi">$&</strong>');
+  if(!yr)return esc(c);
+  const start=yr.index+yr[0].length,rest=body.slice(start);
+  let last=-1,m;const re=/[.?!]\s+(?=[A-Z])/g;while((m=re.exec(rest)))last=m.index+m[0].length;
+  if(last<0)return bold(c.slice(0,start))+esc(c.slice(start));
+  const jm=rest.slice(last).match(/^([^,]+?)(?=(,|\.?$|\.\s))/);
+  if(!jm)return bold(c.slice(0,start))+esc(c.slice(start));
+  const j0=start+last,j1=j0+jm[1].replace(/\.$/,'').length;
+  return bold(c.slice(0,start))+esc(c.slice(start,j0))+'<i>'+esc(c.slice(j0,j1))+'</i>'+esc(c.slice(j1));
+}
 function tagClass(t){return t==='SSCI'?'tag--ssci':t==='TSSCI'?'tag--tssci':t==='ESCI'?'tag--esci':'tag--other';}
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeDoi=u=>/^https:\/\/doi\.org\/[^\s"'<>]+$/.test(String(u||''))?u:'';
@@ -427,7 +447,7 @@ function render(){
       const tags=(p.tags||[]).map(t=>`<span class="tag ${tagClass(t)}">${esc(t)}</span>`).join(' ');
       const href=safeDoi(p.doi);
       const doi=href?`<a class="pub__link" href="${esc(href)}" target="_blank" rel="noopener" aria-label="DOI (opens in new tab)">DOI ↗</a>`:'';
-      d.innerHTML=`<p class="pub__cite">${esc(p.c)}</p>
+      d.innerHTML=`<p class="pub__cite">${citeHTML(p.c)}</p>
         <div class="pub__meta">${tags}${doi}<button class="pub__copy" type="button">Copy citation</button></div>`;
       d.querySelector('.pub__copy').addEventListener('click',e=>{
         const btn=e.currentTarget;
