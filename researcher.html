@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Senior Researcher｜E-LAB 成大創業與創新管理實驗室</title>
 <meta name="description" content="Senior Researchers of E-LAB, NCKU Entrepreneurship &amp; Innovation Management Lab, Institute of International Management, National Cheng Kung University. 成大創業與創新管理實驗室（E-LAB）資深研究員。">
-<link rel="canonical" href="https://lab.entrepreneurship-lab.com/researcher.html">
+<!-- canonical 由下方 render() 依 ?m= 動態寫入；靜態 HTML 不放，避免五個 SR 網址被 Google 視為 researcher.html 的重複頁 -->
 <meta property="og:title" content="Senior Researchers｜E-LAB 成大創業與創新管理實驗室">
 <meta property="og:description" content="Senior Researchers of E-LAB, NCKU Entrepreneurship &amp; Innovation Management Lab, Institute of International Management, National Cheng Kung University.">
 <meta property="og:type" content="website">
@@ -345,7 +345,9 @@ wireReveals();
        Google 會執行 JS，故索引與 canonical 以此為準。*/
     const selfUrl='https://lab.entrepreneurship-lab.com/researcher.html?m='+encodeURIComponent(it.id||m);
     const setMeta=(sel,attr,val)=>{const el=document.querySelector(sel);if(el)el.setAttribute(attr,val);};
-    setMeta('link[rel=canonical]','href',selfUrl);
+    let canon=document.querySelector('link[rel=canonical]');
+    if(!canon){canon=document.createElement('link');canon.rel='canonical';document.head.appendChild(canon);}
+    canon.href=selfUrl;
     setMeta('meta[property="og:url"]','content',selfUrl);
     setMeta('meta[property="og:title"]','content',(name||'Researcher')+'｜E-LAB 成大創業與創新管理實驗室');
     const desc=(it.position||'')||(String(it.bio||'').slice(0,150));
