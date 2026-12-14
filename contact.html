@@ -306,21 +306,6 @@ function wireReveals(){
 if(!useIO){let last=0;addEventListener('scroll',()=>{const n=performance.now();if(n-last>80){last=n;wireReveals();}},{passive:true});}
 wireReveals();
 
-/* ============ 未來：CMS 驅動的實驗室聯絡人（現在無端點→靜默略過，欄位保持隱藏）============
-   之後在 Wix Velo 加一支 _functions/contact，回傳 {name, role, email, show:true} 即自動顯示。 */
-(function(){
-  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  fetch('https://www.entrepreneurship-lab.com/_functions/contact',{mode:'cors'})
-    .then(r=>r.ok?r.json():null).then(d=>{
-      if(!d||!d.name||!d.show)return;
-      const el=document.getElementById('labContact');if(!el)return;
-      const email=/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(d.email||'')?d.email:''; // 白名單驗證後才進 mailto
-      const mail=email?`<a class="ccard__link" href="mailto:${email}">${esc(email)} <span class="arr">→</span></a>`:'';
-      el.innerHTML=`<div class="ccard__k"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Lab contact</div>`+
-        `<div class="ccard__v">${esc(d.name)}</div>`+(d.role?`<div class="ccard__sub">${esc(d.role)}</div>`:'')+mail;
-      el.hidden=false; wireReveals();
-    }).catch(()=>{});
-})();
 </script>
 <script>/* 頁尾年份自動更新 */document.querySelectorAll('.js-yr').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 <script>/* 頁首字標：捲動後收成不含電碼條 */(function(){var n=document.querySelector('.nav');if(!n)return;function f(){n.classList.toggle('brand-compact',scrollY>40)}addEventListener('scroll',f,{passive:true});f();})();</script>
