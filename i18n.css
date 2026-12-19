@@ -8,6 +8,10 @@
    留在中文版裡的英文（專有名詞、原文內容）加 lang="en"
    ============================================================ */
 
+/* iPhone 橫向時 Safari 會自動放大內文字級，造成版面與直向不一致：關掉自動放大（訪客自己的縮放不受影響） */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+
 /* ---------- 顯示規則 ---------- */
 html[data-lang="en"] .zh,
 html[data-lang="en"] .zhonly,
@@ -47,19 +51,29 @@ html[data-lang="zh"]{
 html[data-lang="zh"] :is(p,li,dd,blockquote,figcaption,.stat__desc,.tnode__sub,.hrow__t) > :is(.zh,.zhonly){line-height:calc(1em + 12px)}
 /* 成員卡片的中文內容（第二階段）：短簡介、展開後的完整簡介、亮點。
    中文字面比拉丁字母滿，行距要比英文鬆；夾在中文裡的長英文（校名等）允許在單字間換行，不撐寬卡片 */
-html[data-lang="zh"] .card__blurb{line-height:1.72}
-html[data-lang="zh"] .card__full p{line-height:1.86}
-html[data-lang="zh"] .card__hl-i{line-height:1.7}
-html[data-lang="zh"] :is(.card__blurb,.card__full,.card__hl-i){overflow-wrap:break-word;text-wrap:pretty}
+/* 以下行距只套在「真的有中文」的內容上；沒有中文而退回英文的內容（標了 lang="en"）維持英文的行距 */
+html[data-lang="zh"] .card__blurb:not([lang="en"]){line-height:1.72;overflow-wrap:break-word}
+html[data-lang="zh"] .card__full .zh p{line-height:1.86;overflow-wrap:break-word;text-wrap:pretty}
+html[data-lang="zh"] .card__hl .zh .card__hl-i{line-height:1.7;overflow-wrap:break-word;text-wrap:balance}
+/* 短簡介不用 text-wrap:pretty：Safari 的 pretty 會提早斷行，四行的上限下有幾張卡會多出第五行而被截掉。
+   段尾孤字改由 zhText() 處理。中文版的行數上限放寬到五行，留一行餘裕給不同瀏覽器與字體的斷行差異。 */
+html[data-lang="zh"] .card:not(.card--sr) .card__blurb:not([lang="en"]){-webkit-line-clamp:5}
+/* 資深研究員的現職一行（英文機構名＋中文職稱）：各行長度接近，職稱不被拆成「助理教／授」 */
+html[data-lang="zh"] .card--sr .card__blurb:not([lang="en"]){text-wrap:balance}
 /* 資深研究員個人頁的中文內容：現職一行、簡介段落、亮點 */
-html[data-lang="zh"] .rprofile p{line-height:2;max-width:38em;overflow-wrap:break-word;text-wrap:pretty}
-html[data-lang="zh"] body.compact .rprofile p{line-height:2.05}
-html[data-lang="zh"] .rhero__pos{line-height:1.8;overflow-wrap:break-word}
-html[data-lang="zh"] .rhl__item{line-height:1.75}
+html[data-lang="zh"] .rprofile .zh p{line-height:2;max-width:38em;overflow-wrap:break-word;text-wrap:pretty}
+html[data-lang="zh"] body.compact .rprofile .zh p{line-height:2.05}
+html[data-lang="zh"] .rhero__pos:not([lang="en"]){line-height:1.8;overflow-wrap:break-word;text-wrap:balance}
+html[data-lang="zh"] .rhl__item.zh{line-height:1.75;text-wrap:balance}
+/* 個人頁的姓名是英文：不套中文標題的 balance（否則中英文版斷行不同，切換語言時姓名會跳）；極窄或字級放大時允許在字中斷開 */
+html[data-lang="zh"] #rName{text-wrap:wrap}
+#rName{overflow-wrap:anywhere}
 /* 首頁消息卡的中文內容 */
-html[data-lang="zh"] .rcard__title{line-height:1.42}
-html[data-lang="zh"] .rcard__desc{line-height:1.8;overflow-wrap:break-word;text-wrap:pretty}
+html[data-lang="zh"] .rcard__title{line-height:1.42;text-wrap:balance}
+html[data-lang="zh"] .rcard__desc{line-height:1.8;overflow-wrap:break-word;text-wrap:balance}
 html[data-lang="zh"] .rcard__meta{letter-spacing:.1em}
+/* 行首的全形括號、引號不內縮（支援的瀏覽器才生效） */
+html[data-lang="zh"] :is(.rcard__desc,.card__full .zh p,.card__blurb,.rprofile .zh p,.rhl__item.zh,.card__hl .zh .card__hl-i){text-spacing-trim:trim-start}
 
 /* 標題：英文大標用的負字距在中文會讓筆畫相黏 → 回到微正；多行時行距不低於 1.28 */
 html[data-lang="zh"] :is(h1,h2,h3,h4) :is(.zh,.zhonly),
@@ -70,9 +84,9 @@ html[data-lang="zh"] :is(h1,h2,h3,h4){text-wrap:balance}
 /* 標籤字距：英文大寫標籤的寬字距（.1–.3em）套在中文上會散掉 → 上限 .08em。
    新增這類標籤時把 class 加進來（量測工具會列出漏掉的）。 */
 html[data-lang="zh"] :is(.section-kicker,.hero__badge,.stat__label,.gallery__hint,.pill,.sect__n,.card__tag,.card__role,
-  .card__hl-k,.ccard__k,.ygroup__n,.count,.rpill,.rhl__k,.rpubs__k,.rrecent__k,.rconnect__k) :is(.zh,.zhonly),
+  .card__hl-k,.ccard__k,.ygroup__n,.count,.rpill,.rhl__k,.rpubs__k,.rrecent__k,.rconnect__k,.rcard__chip,.rcard__fliphint) :is(.zh,.zhonly),
 html[data-lang="zh"] :is(.section-kicker,.hero__badge,.stat__label,.gallery__hint,.pill,.sect__n,.card__tag,.card__role,
-  .card__hl-k,.ccard__k,.ygroup__n,.count,.rpill,.rhl__k,.rpubs__k,.rrecent__k,.rconnect__k):is(.zh,.zhonly){letter-spacing:.08em}
+  .card__hl-k,.ccard__k,.ygroup__n,.count,.rpill,.rhl__k,.rpubs__k,.rrecent__k,.rconnect__k,.rcard__chip,.rcard__fliphint):is(.zh,.zhonly){letter-spacing:.08em}
 
 /* 最小字級：中文筆畫多，小於 12px 難以辨認（只作用在單純的 <span class="zh">） */
 html[data-lang="zh"] [class="zh"]{font-size:max(1em,12px)}

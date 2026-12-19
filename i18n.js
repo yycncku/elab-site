@@ -225,8 +225,11 @@
     if (window.scrollY < 8) return null;
     var nav = document.querySelector('.nav');
     var top = nav ? nav.getBoundingClientRect().bottom : 0;
-    var vh = window.innerHeight, x = Math.round(window.innerWidth / 2), tall = null;
-    for (var y = top + 24; y < vh * 0.8; y += 28) {
+    var vh = window.innerHeight, w = window.innerWidth, tall = null;
+    /* 多欄卡片版面的正中央常常落在欄與欄的間距上（會錨到整個格線，切換語言後位置偏掉）：每個高度多試幾個橫向位置 */
+    var xs = [0.5, 0.35, 0.65, 0.2, 0.8].map(function (f) { return Math.round(w * f); });
+    for (var y = top + 24; y < vh * 0.8; y += 28) for (var k = 0; k < xs.length; k++) {
+      var x = xs[k];
       var stack = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [document.elementFromPoint(x, y)];
       for (var i = 0; i < stack.length; i++) {
         var el = stack[i];
@@ -369,10 +372,22 @@
     return zh && zh !== en ? '<span class="en">' + en + '</span><span class="zh">' + zh + '</span>' : String(en);
   }
   function biTerm(kind, en) { var z = term(kind, en); return bi(escHtml(en), z ? escHtml(z) : ''); }
+  /* 中文內文（資料庫來的純文字）→ 安全的 HTML，並處理兩個斷行問題：
+     · 段落最後一行只剩一兩個字：把結尾幾個字包成不拆開的片段（text-wrap:pretty 把每個中文字都當成可斷點，擋不住；Firefox 也不支援）
+     · 「E-LAB」在連字號被拆成兩行 */
+  function zhText(v) {
+    var s = String(v == null ? '' : v), n = s.length, W = /[A-Za-z0-9\-]/;
+    function head(t) { return escHtml(t).replace(/E-LAB/g, '<span class="nb">E-LAB</span>'); }
+    if (n < 14) return head(s);
+    var cut = n - 5;
+    while (cut > 0 && W.test(s.charAt(cut - 1)) && W.test(s.charAt(cut))) cut--;     // 不從英文單字中間切
+    if (n - cut > 24) return head(s);
+    return head(s.slice(0, cut)) + '<span class="nb">' + escHtml(s.slice(cut)) + '</span>';
+  }
 
   window.ELabLang = {
     get lang() { return cur(); },
-    bi: bi, term: term, biTerm: biTerm,
+    bi: bi, term: term, biTerm: biTerm, zhText: zhText,
     t: function (en, zh) { return cur() === 'zh' && zh != null ? zh : en; },
     set: set,
     toggle: function () { set(cur() === 'zh' ? 'en' : 'zh'); },

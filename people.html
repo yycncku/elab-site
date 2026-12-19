@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁／下一頁回來時以這個分頁最後看到的語言為準。第二階段起 AUTO＝true（爬蟲不帶語言偏好，仍拿到英文版；中文版靠中文網址收錄）。 -->
-<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=true;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false,t=null;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}try{t=n(sessionStorage.getItem('elab-lang-tab'))}catch(x){}l=b?(t||s||q):(q||s);}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';try{sessionStorage.setItem('elab-lang-tab',l)}catch(x){}window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
+<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=true;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false,t=null;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}try{t=n(sessionStorage.getItem('elab-lang-tab'))}catch(x){}l=b?(t||s||q):(q||s);}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';try{sessionStorage.setItem('elab-lang-tab',l)}catch(x){}window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}};window.ELabLang.zhText=function(a){return window.ELabLang.biTerm('',a)}})();</script>
 <style>html[data-lang="en"] .zh,html[data-lang="en"] .zhonly,html[data-lang="zh"] .en,html[data-lang="zh"] .enonly{display:none!important}</style>
 <!-- /elab:lang -->
 <title data-zh="團隊成員｜E-LAB 成大創業與創新管理實驗室">People 團隊成員｜E-LAB 成大創業與創新管理實驗室</title>
 <!-- canonical 由 i18n.js 依語言寫入（同一個檔案服務中英文兩個網址，不放靜態 canonical） -->
-<meta name="description" content="The researchers of E-LAB, NCKU Entrepreneurship &amp; Innovation Management Lab, Institute of International Management, National Cheng Kung University. 成大創業與創新管理實驗室（E-LAB）團隊成員。">
-<meta property="og:title" content="People 團隊成員｜E-LAB 成大創業與創新管理實驗室">
-<meta property="og:description" content="The researchers of E-LAB, NCKU Entrepreneurship &amp; Innovation Management Lab, Institute of International Management, National Cheng Kung University.">
+<meta name="description" content="The researchers of E-LAB, NCKU Entrepreneurship &amp; Innovation Management Lab, Institute of International Management, National Cheng Kung University. 成大創業與創新管理實驗室（E-LAB）團隊成員。" data-zh-content="成大創業與創新管理實驗室（E-LAB）的團隊成員：國立成功大學國際經營管理研究所的資深研究員、博士生與碩士生，以及各自的研究主題。">
+<meta property="og:title" content="People 團隊成員｜E-LAB 成大創業與創新管理實驗室" data-zh-content="團隊成員｜E-LAB 成大創業與創新管理實驗室">
+<meta property="og:description" content="The researchers of E-LAB, NCKU Entrepreneurship &amp; Innovation Management Lab, Institute of International Management, National Cheng Kung University." data-zh-content="成大創業與創新管理實驗室（E-LAB）的團隊成員與各自的研究主題。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="E-LAB 成大創業與創新管理實驗室">
 <meta property="og:image" content="https://lab.entrepreneurship-lab.com/og.png">
@@ -172,15 +172,15 @@ html.presweep .card--sr .card__figure::after{animation:none!important} /* 暫存
 }
 </script>
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
-<link rel="stylesheet" href="chrome.css?v=20261219m">
-<link rel="stylesheet" href="i18n.css?v=20261219m">
+<link rel="stylesheet" href="chrome.css?v=20261220a">
+<link rel="stylesheet" href="i18n.css?v=20261220a">
 <link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/people.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/people.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/people.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
-<script src="i18n.js?v=20261219m"></script>
-<script src="chrome.js?v=20261219m" defer></script>
+<script src="i18n.js?v=20261220a"></script>
+<script src="chrome.js?v=20261220a" defer></script>
 <!-- /elab:head -->
 </head>
 <body>
@@ -266,7 +266,7 @@ html.presweep .card--sr .card__figure::after{animation:none!important} /* 暫存
 </footer>
 <!-- /elab:footer -->
 
-<script src="members-core.js"></script>
+<script src="members-core.js?v=20261220a"></script>
 <script>
 
 

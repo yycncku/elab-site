@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁／下一頁回來時以這個分頁最後看到的語言為準。第二階段起 AUTO＝true（爬蟲不帶語言偏好，仍拿到英文版；中文版靠中文網址收錄）。 -->
-<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=true;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false,t=null;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}try{t=n(sessionStorage.getItem('elab-lang-tab'))}catch(x){}l=b?(t||s||q):(q||s);}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';try{sessionStorage.setItem('elab-lang-tab',l)}catch(x){}window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
+<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=true;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false,t=null;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}try{t=n(sessionStorage.getItem('elab-lang-tab'))}catch(x){}l=b?(t||s||q):(q||s);}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';try{sessionStorage.setItem('elab-lang-tab',l)}catch(x){}window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}};window.ELabLang.zhText=function(a){return window.ELabLang.biTerm('',a)}})();</script>
 <style>html[data-lang="en"] .zh,html[data-lang="en"] .zhonly,html[data-lang="zh"] .en,html[data-lang="zh"] .enonly{display:none!important}</style>
 <!-- /elab:lang -->
 <title>Senior Researcher｜E-LAB 成大創業與創新管理實驗室</title>
@@ -164,12 +164,12 @@ body.compact .rprofile{padding-top:clamp(18px,3vh,32px)}
 
 </style>
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
-<link rel="stylesheet" href="chrome.css?v=20261219m">
-<link rel="stylesheet" href="i18n.css?v=20261219m">
+<link rel="stylesheet" href="chrome.css?v=20261220a">
+<link rel="stylesheet" href="i18n.css?v=20261220a">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
-<script src="i18n.js?v=20261219m"></script>
-<script src="chrome.js?v=20261219m" defer></script>
+<script src="i18n.js?v=20261220a"></script>
+<script src="chrome.js?v=20261220a" defer></script>
 <!-- /elab:head -->
 </head>
 <body>
@@ -323,8 +323,17 @@ wireReveals();
 
   function render(it){
     it=it||{};
+    const tz=v=>String(v==null?'':v).trim();     /* 中文欄位只含空白視同沒有中文 */
+    it=Object.assign({},it,{positionZh:tz(it.positionZh),bioZh:tz(it.bioZh),highlightsZh:tz(it.highlightsZh)});
     const name=it.name||'';
-    document.title=(name?name:'Researcher')+'｜E-LAB 成大創業與創新管理實驗室';
+    const isSR=(it.role||'')==='Senior Researcher';
+    const isAlum=(it.status||'')==='alumni';
+    /* 分頁標題：中英各一份，由 i18n.js 依語言切換 */
+    const titleEl=document.querySelector('title');
+    const tEn=(name||'Researcher')+' | E-LAB, NCKU Entrepreneurship & Innovation Management Lab';
+    const tZh=(name||'研究員')+'｜E-LAB 成大創業與創新管理實驗室';
+    if(titleEl){titleEl.setAttribute('data-en',tEn);titleEl.setAttribute('data-zh',tZh);}
+    document.title=ELabLang.t(tEn,tZh);
 
     /* 每位成員各自的 canonical / OG（否則 58 個網址共用一組 meta：
        Google 只索引一頁、分享預覽全部顯示同一個標題）。
@@ -341,7 +350,9 @@ wireReveals();
       if(descZh) el.setAttribute('data-zh-content',descZh); else el.removeAttribute('data-zh-content');
     });
     /* 這位成員有中文簡介，這一頁才算有中文版（中文網址、語言對應標記才會輸出） */
-    if(it.bioZh) document.documentElement.setAttribute('data-zh','1'); else document.documentElement.removeAttribute('data-zh');
+    if(it.bioZh) document.documentElement.setAttribute('data-zh','1');
+    else{ document.documentElement.removeAttribute('data-zh');
+          document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(l=>l.remove()); }   /* 先前依內建資料寫入的語言對應標記不留下 */
     ELabLang.syncMeta({m:it.id||m});
 
     /* 肖像：mediaId 白名單 → 組固定尺寸 URL；photoCrop（"x,y,w,h"）存在且格式合法時優先套非破壞性裁切 */
@@ -361,8 +372,6 @@ wireReveals();
     else{ pos.setAttribute('lang','en'); pos.textContent=it.position||''; }
 
     /* kicker：依身份動態（SR / 校友 / 現任角色）*/
-    const isSR=(it.role||'')==='Senior Researcher';
-    const isAlum=(it.status||'')==='alumni';
     document.getElementById('rKicker').innerHTML =
       ELabLang.biTerm('role', isSR ? 'Senior Researcher' : (isAlum ? 'Alumni' : (it.role || 'Researcher')));
 
@@ -378,12 +387,14 @@ wireReveals();
 
     /* Profile：\n\n 切段 */
     const prof=document.getElementById('rProfile');prof.textContent='';
-    const addParas=(txt,parent)=>splitParas(txt).forEach(par=>{const p=document.createElement('p');p.textContent=par;parent.appendChild(p);});
+    /* 中文段落用 zhText（轉義＋避免段尾只剩一兩個字）；英文段落維持 textContent */
+    const addParas=(txt,parent,zh)=>splitParas(txt).forEach(par=>{const p=document.createElement('p');
+      if(zh&&ELabLang.zhText) p.innerHTML=ELabLang.zhText(par); else p.textContent=par; parent.appendChild(p);});
     if(it.bioZh){
       prof.removeAttribute('lang');
       const en=document.createElement('div'),zh=document.createElement('div');
       en.className='en';en.lang='en';zh.className='zh';
-      addParas(it.bio,en);addParas(it.bioZh,zh);prof.appendChild(en);prof.appendChild(zh);
+      addParas(it.bio,en);addParas(it.bioZh,zh,true);prof.appendChild(en);prof.appendChild(zh);
     }else{ prof.setAttribute('lang','en'); addParas(it.bio,prof); }
 
     /* 版式：短 bio（<250 字）→ 緊湊版（放大行距、加大段落間距，避免空蕩）*/
@@ -437,12 +448,23 @@ wireReveals();
     const conSec=document.getElementById('rConnect');
     if(links.length){document.getElementById('rConnectRow').innerHTML=links.join('');conSec.hidden=false;}else{conSec.hidden=true;}
 
+    /* 校友的個人頁：導覽列亮「校友」、返回連結回校友頁 */
+    const backTo=isAlum?'alumni.html':'people.html';
+    document.querySelectorAll('.nav a[href], .mobile-menu a[href]').forEach(a=>{
+      let file='';try{file=new URL(a.href,location.href).pathname.split('/').pop();}catch(e){}
+      if(file===backTo) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    const back=document.querySelector('.rback a');
+    if(back){ back.setAttribute('href',ELabLang.href(backTo));
+      back.innerHTML='<span class="arr">&#8592;</span> '+(isAlum?ELabLang.bi('All alumni','回到校友'):ELabLang.bi('All people','回到團隊')); }
+
     wireReveals(); /* 新顯示的節點（highlights/connect）補接動畫 */
   }
 
   /* 端點未上線時的備援＝內建現任名單。
      ⚠ 找不到該 id 時回 null（絕不退回名單第一筆——那會讓每個人都顯示成同一個人）。*/
   const fb=()=>FALLBACK[m]||null;
+  if(FALLBACK[m]&&String(FALLBACK[m].bioZh||'').trim()){ document.documentElement.setAttribute('data-zh','1'); ELabLang.syncMeta({m:m}); }
 
   /* 2) fetch 端點；3) 失敗或非 ok → fallback */
   fetch('https://www.entrepreneurship-lab.com/_functions/people',{mode:'cors'})

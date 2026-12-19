@@ -43,7 +43,8 @@
   var MORE = bi('Read more', '閱讀更多'), LESS = bi('Show less', '收合');
   function splitParas(v) { return String(v || '').split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean); }
   function splitList(v) { return String(v || '').split(/\s*[;·]\s*/).map(function (s) { return s.trim(); }).filter(Boolean); }
-  function pHTML(list, lang) { var a = lang ? ' lang="' + lang + '"' : ''; return list.map(function (p) { return '<p' + a + '>' + esc(p) + '</p>'; }).join(''); }
+  var zhText = L.zhText || esc;      /* 中文內文：轉義＋避免段尾孤字（i18n.js 沒載到時退回單純轉義） */
+  function pHTML(list, lang, zh) { var a = lang ? ' lang="' + lang + '"' : ''; return list.map(function (p) { return '<p' + a + '>' + (zh ? zhText(p) : esc(p)) + '</p>'; }).join(''); }
   function hlHTML(list, lang) { var a = lang ? ' lang="' + lang + '"' : ''; return list.map(function (h) { return '<div class="card__hl-i"' + a + '>' + esc(h) + '</div>'; }).join(''); }
   function cardHTML(it) {
     var img = photoUrl(it.photo, it.photoCrop);
@@ -67,7 +68,7 @@
       '" aria-label="Email ' + esc(it.name) + '" data-zh-aria-label="寄信給 ' + esc(it.name) + '">&#9993;&nbsp;' + esc(it.email) + '</a>' : '';
     /* 中文內容（第二階段）：有中文就中英並存、由語言切換決定顯示哪一份；沒有中文就只輸出英文並標明語言 */
     var blurb = !it.blurb ? '' : it.blurbZh
-      ? '<div class="card__blurb">' + bi(esc(it.blurb), esc(it.blurbZh)) + '</div>'
+      ? '<div class="card__blurb">' + bi(esc(it.blurb), isSR ? esc(it.blurbZh) : zhText(it.blurbZh)) + '</div>'
       : '<div class="card__blurb" lang="en">' + esc(it.blurb) + '</div>';
 
     if (isSR && it.showProfile !== false) {
@@ -83,7 +84,7 @@
        （否則等於換個方式把完整 bio 攤開，違反該欄位的原意）*/
     var hasMore = it.showProfile !== false && (paras.length > 0 || hl.length > 0);
     var full = hasMore ? '<div class="card__full">' +
-      (parasZh.length ? '<div class="en">' + pHTML(paras) + '</div><div class="zh">' + pHTML(parasZh) + '</div>' : pHTML(paras, 'en')) +
+      (parasZh.length ? '<div class="en">' + pHTML(paras) + '</div><div class="zh">' + pHTML(parasZh, '', true) + '</div>' : pHTML(paras, 'en')) +
       (hl.length ? '<div class="card__hl"><span class="card__hl-k">' + bi('Highlights', '亮點') + '</span>' +
         (hlZh.length ? '<div class="en">' + hlHTML(hl) + '</div><div class="zh">' + hlHTML(hlZh) + '</div>' : hlHTML(hl, 'en')) + '</div>' : '') +
       '</div>' : '';
@@ -171,11 +172,13 @@
   }
 
   /* ---------- 資料 ---------- */
+  function zs(v) { return String(v == null ? '' : v).trim(); }
   function normalize(x) {
     return {
       id: x.id, name: x.name, role: x.role, program: x.program, status: x.status,
       blurb: x.blurb, bio: x.bio, highlights: x.highlights, photo: x.photo,
-      blurbZh: x.blurbZh || '', bioZh: x.bioZh || '', highlightsZh: x.highlightsZh || '',
+      /* 中文欄位只含空白（資料庫儲存格留了一個空格）視同沒有中文，退回英文 */
+      blurbZh: zs(x.blurbZh), bioZh: zs(x.bioZh), highlightsZh: zs(x.highlightsZh),
       nationality: x.nationality, gradYear: x.gradYear, gradLabel: x.gradLabel,
       order: x.order, showProfile: x.showProfile, email: x.email, photoCrop: x.photoCrop
     };

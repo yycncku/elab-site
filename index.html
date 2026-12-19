@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁／下一頁回來時以這個分頁最後看到的語言為準。第二階段起 AUTO＝true（爬蟲不帶語言偏好，仍拿到英文版；中文版靠中文網址收錄）。 -->
-<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=true;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false,t=null;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}try{t=n(sessionStorage.getItem('elab-lang-tab'))}catch(x){}l=b?(t||s||q):(q||s);}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';try{sessionStorage.setItem('elab-lang-tab',l)}catch(x){}window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
+<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=true;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false,t=null;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}try{t=n(sessionStorage.getItem('elab-lang-tab'))}catch(x){}l=b?(t||s||q):(q||s);}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';try{sessionStorage.setItem('elab-lang-tab',l)}catch(x){}window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}};window.ELabLang.zhText=function(a){return window.ELabLang.biTerm('',a)}})();</script>
 <style>html[data-lang="en"] .zh,html[data-lang="en"] .zhonly,html[data-lang="zh"] .en,html[data-lang="zh"] .enonly{display:none!important}</style>
 <!-- /elab:lang -->
 <title data-zh="E-LAB 成大創業與創新管理實驗室｜創業家精神與創新研究">E-LAB 成大創業與創新管理實驗室｜NCKU Entrepreneurship &amp; Innovation Management Lab</title>
@@ -321,9 +321,14 @@ body.loaded .hero__actions{opacity:1;transform:none;transition-delay:.52s}
   line-height:1;letter-spacing:-.01em;color:var(--gold);margin-bottom:10px;
 }
 .rcard__fliphint{
-  position:absolute;right:16px;bottom:12px;font-size:10.5px;letter-spacing:.18em;
+  position:absolute;right:8px;bottom:4px;font:inherit;font-size:10.5px;letter-spacing:.18em;
   text-transform:uppercase;color:var(--ink-soft);opacity:.7;
+  background:none;border:0;cursor:pointer;padding:8px;border-radius:8px;min-height:32px;
 }
+.rcard__fliphint:hover{opacity:1}
+.rcard__fliphint:focus-visible{opacity:1;outline:2px solid var(--coral);outline-offset:1px}
+.rcard--flip{padding-bottom:calc(clamp(24px,2.6vw,36px) + 18px)}   /* 留位置給右下角的翻頁鈕，不壓到最後一行 */
+@media (prefers-reduced-motion:reduce){.flipinner{transition:none}}
 
 /* ---------- gallery（自動漂移膠卷）---------- */
 .gallery{background:var(--night);padding:clamp(80px,12vh,140px) 0;overflow:hidden;position:relative}
@@ -570,15 +575,15 @@ body.loaded .hero__actions{opacity:1;transform:none;transition-delay:.52s}
 }
 </script>
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
-<link rel="stylesheet" href="chrome.css?v=20261219m">
-<link rel="stylesheet" href="i18n.css?v=20261219m">
+<link rel="stylesheet" href="chrome.css?v=20261220a">
+<link rel="stylesheet" href="i18n.css?v=20261220a">
 <link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/">
 <link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
-<script src="i18n.js?v=20261219m"></script>
-<script src="chrome.js?v=20261219m" defer></script>
+<script src="i18n.js?v=20261220a"></script>
+<script src="chrome.js?v=20261220a" defer></script>
 <!-- /elab:head -->
 </head>
 <body>
@@ -1203,24 +1208,34 @@ function recogCard(n){
 }
 /* 消息的中文（第二階段）：有中文就中英並存、由語言切換決定顯示哪一份；沒有中文就只輸出英文並標明語言 */
 const TY_ZH={Award:'獲獎',News:'消息',Grant:'計畫',Milestone:'里程碑'};
-function tyLabel(ty){return ELabLang.bi(esc(ty),esc(TY_ZH[ty]||ty));}
-function biText(en,zh){return zh?ELabLang.bi(esc(en),esc(zh)):`<span lang="en">${esc(en)}</span>`;}
-function fmtDateZh(d){const m=parseInt(d.slice(5,7),10);return d.slice(0,4)+' 年'+(m?' '+m+' 月':'');}
-/* 里程碑翻頁卡：疊頁 + 每 6 秒（或點擊）翻到下一則往事 */
-let flipTimer=null;
-function milestoneCard(pool){
+function tyLabel(ty){const zh=Object.prototype.hasOwnProperty.call(TY_ZH,ty)?TY_ZH[ty]:ty;return ELabLang.bi(esc(ty),esc(zh));}
+function biText(en,zh){zh=String(zh==null?'':zh).trim();return zh?ELabLang.bi(esc(en),esc(zh)):`<span lang="en">${esc(en)}</span>`;}   /* 只含空白的中文視同沒有 */
+function fmtDateZh(d){if(!d)return '';const m=parseInt(d.slice(5,7),10);return d.slice(0,4)+' 年'+(m?' '+m+' 月':'');}
+/* 里程碑翻頁卡：疊頁 + 每 6 秒自動翻到下一則往事。
+   · 「翻頁」是真正的按鈕（鍵盤可操作）；整張卡片也可以點
+   · 滑鼠停在卡片上、焦點在卡片內、分頁在背景時暫停；手動翻頁後重新計時
+   · 訪客偏好減少動態：不自動翻頁、不做翻轉動畫
+   · 卡片高度固定為最長那一則的高度，換內容時不推擠下方版面 */
+let flipCtl=null;
+document.addEventListener('visibilitychange',()=>{ if(flipCtl) flipCtl.sync(); });
+window.addEventListener('resize',()=>{ if(flipCtl) flipCtl.fitSoon(); });
+ELabLang.onChange(()=>{ if(flipCtl) flipCtl.fitSoon(); });
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ if(flipCtl) flipCtl.fitSoon(); });
+function milestoneCard(pool,startKey){
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const div=document.createElement('div');
   div.className='rcard rcard--flip';
-  div.setAttribute('role','button');
-  const flipEn='Milestones — click to flip',flipZh='里程碑：點一下翻到下一則';
-  div.setAttribute('data-en-aria-label',flipEn);div.setAttribute('data-zh-aria-label',flipZh);
-  div.setAttribute('aria-label',ELabLang.t(flipEn,flipZh));
-  let i=Math.floor(Math.random()*pool.length);
+  let i=pool.findIndex(n=>newsKey(n)===startKey);
+  if(i<0) i=Math.floor(Math.random()*pool.length);
   const inner=document.createElement('div');
   inner.className='flipinner';
   div.appendChild(inner);
-  const hint=document.createElement('span');
-  hint.className='rcard__fliphint';hint.innerHTML=ELabLang.bi('Flip ↻','翻頁 ↻');
+  const hint=document.createElement('button');
+  hint.type='button';hint.className='rcard__fliphint';
+  const lblEn='Next milestone',lblZh='下一則里程碑';
+  hint.setAttribute('data-en-aria-label',lblEn);hint.setAttribute('data-zh-aria-label',lblZh);
+  hint.setAttribute('aria-label',ELabLang.t(lblEn,lblZh));
+  hint.innerHTML=ELabLang.bi('Flip ↻','翻頁 ↻');
   div.appendChild(hint);
   function setContent(n){
     inner.innerHTML=`<span class="rcard__chip rcard__chip--award">${tyLabel('Milestone')}</span>
@@ -1228,27 +1243,57 @@ function milestoneCard(pool){
       <div class="rcard__title">${biText(n.t,n.tZh)}</div>
       <div class="rcard__desc">${biText(n.b||'',n.bZh)}</div>`;
   }
+  function next(){ i=(i+1)%pool.length; setContent(pool[i]); }
   function flip(){
+    if(reduced||pool.length<2){ next(); return; }
     div.classList.add('flipping');
-    setTimeout(()=>{
-      i=(i+1)%pool.length;
-      setContent(pool[i]);
-      div.classList.remove('flipping');
-    },340);
+    setTimeout(()=>{ next(); div.classList.remove('flipping'); },340);
+  }
+  /* 量出最長那一則的高度（依目前的語言與寬度），固定卡片內容區的最小高度 */
+  function fit(){
+    if(!div.isConnected) return;
+    inner.style.minHeight='';
+    let max=0;
+    pool.forEach(n=>{ setContent(n); max=Math.max(max,inner.offsetHeight); });
+    setContent(pool[i]);
+    if(max) inner.style.minHeight=max+'px';
+  }
+  let timer=null,hover=false,focus=false,fitT=null;
+  function stop(){ if(timer){clearInterval(timer);timer=null;} }
+  function sync(){
+    const run=!reduced&&pool.length>1&&!hover&&!focus&&!document.hidden&&div.isConnected;
+    if(run&&!timer) timer=setInterval(flip,6000);
+    if(!run) stop();
   }
   setContent(pool[i]);
-  div.addEventListener('click',flip);
-  if(flipTimer)clearInterval(flipTimer);
-  flipTimer=setInterval(flip,6000);
-  return div;
+  div.addEventListener('click',()=>{ flip(); stop(); sync(); });          /* 手動翻頁後重新計時 */
+  div.addEventListener('mouseenter',()=>{hover=true;sync();});
+  div.addEventListener('mouseleave',()=>{hover=false;sync();});
+  div.addEventListener('focusin',e=>{let kb=true;try{kb=e.target.matches(':focus-visible');}catch(x){}  /* 滑鼠點擊造成的焦點不算，否則點過一次就永遠不再自動翻頁 */
+    if(!kb)return;focus=true;inner.setAttribute('aria-live','polite');sync();});
+  div.addEventListener('focusout',()=>{focus=false;inner.removeAttribute('aria-live');sync();});
+  return { el:div, sync, stop, fit, key:()=>newsKey(pool[i]),
+           fitSoon(){ clearTimeout(fitT); fitT=setTimeout(fit,120); } };
 }
+function newsKey(n){ return (n.d||'')+'|'+(n.t||''); }
+let recogSig='';
 function renderRecog(items){
+  /* 線上資料與內建資料相同時不重畫（否則翻頁卡會突然換成另一則） */
+  const sig=JSON.stringify(items.map(n=>[n.d,n.t,n.b,n.ty,n.tZh||'',n.bZh||'']));
+  if(sig===recogSig) return;
+  recogSig=sig;
   const grid=document.getElementById('recogGrid');
   const vis=items.slice().sort((a,b)=>(b.d||'').localeCompare(a.d||''));
   const latest=vis.slice(0,2), pool=vis.slice(2);
+  const keep=flipCtl?flipCtl.key():null;
+  if(flipCtl){ flipCtl.stop(); flipCtl=null; }
   grid.innerHTML='';
   latest.forEach(n=>grid.appendChild(recogCard(n)));
-  if(pool.length)grid.appendChild(milestoneCard(pool));
+  if(pool.length){
+    flipCtl=milestoneCard(pool,keep);
+    grid.appendChild(flipCtl.el);
+    flipCtl.fit(); flipCtl.sync();
+  }
 }
 renderRecog(NEWS_FALLBACK);
 fetch(NEWS_ENDPOINT).then(r=>r.ok?r.json():null).then(d=>{
