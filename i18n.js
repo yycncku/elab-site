@@ -3,44 +3,78 @@
    語言狀態存在 <html data-lang="en|zh">，由各頁 <head> 的內嵌程式在
    畫面繪製前決定；本檔負責切換、網址、站內連結、搜尋引擎標記。
 
-   判斷順序：網址 ?lang= → 訪客上次的選擇 →（第二階段啟用）瀏覽器語言 → 英文
+   判斷順序：網址 ?lang= → 訪客上次按切換鈕的選擇 →（第二階段啟用）瀏覽器語言 → 英文
+   （按瀏覽器「上一頁／下一頁」回來時，以訪客最後的選擇為準）
 
-   給各頁程式用的介面：
-     ELAB.lang                目前語言 'en' | 'zh'
-     ELAB.t(en, zh)           依目前語言回傳其中一個
-     ELAB.set('zh') / ELAB.toggle()
-     ELAB.onChange(fn)        語言改變時呼叫 fn(lang)（重繪由程式產生的內容）
-     ELAB.url(lang)           本頁在該語言的正式網址
-     ELAB.syncMeta()          重寫 canonical / hreflang（頁面自己改過網址參數後呼叫）
+   <html> 上由 scripts/site_chrome.py 寫入的設定：
+     data-page="/pi.html"   本頁的正式路徑（canonical 用，不看實際網址怎麼打）
+     data-zh="1"            本頁內文已有中文版 → 中文網址可獨立被搜尋引擎收錄
+
+   給各頁程式用的介面（window.ELabLang；注意 window.ELab 是成員卡片的另一支程式）：
+     ELabLang.lang              目前語言 'en' | 'zh'
+     ELabLang.t(en, zh)         依目前語言回傳其中一個
+     ELabLang.set('zh') / ELabLang.toggle()
+     ELabLang.onChange(fn)      語言改變時呼叫 fn(lang)（重繪由程式產生的內容）
+     ELabLang.href('people.html')  程式要換頁時用：回傳帶著目前語言的網址
+     ELabLang.url(lang)         本頁在該語言的正式網址
+     ELabLang.syncMeta({m:id})  重寫 canonical / hreflang（researcher.html 解析出成員後呼叫）
    標記：
-     <button data-lang-toggle>         切換鈕
+     <button data-lang-toggle>         切換鈕（顯示另一個語言）
      <button data-lang-set="zh">       指定語言鈕
      data-zh-aria-label / data-zh-placeholder / data-zh-title / data-zh-alt
                                        中文模式下替換的屬性值（英文值照常寫在原屬性）
+     <option data-zh="碩士生">Master Student</option>   下拉選項的中文（送出的值不變）
+     <title data-en="…" data-zh="…">   分頁標題
    ============================================================ */
 (function () {
   'use strict';
   var KEY = 'elab-lang';
   var ORIGIN = 'https://lab.entrepreneurship-lab.com';
-  var KEEP_PARAMS = ['m'];                 // 屬於「不同頁面」的參數（SR 個人頁）
   var ATTRS = ['aria-label', 'placeholder', 'title', 'alt'];
   var root = document.documentElement;
   var listeners = [];
+  var memberId = null;                     // researcher.html 的 ?m=（只在那一頁保留）
+  var live = null;
 
   function cur() { return root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en'; }
+  function stored() { try { var s = localStorage.getItem(KEY); return s === 'zh' || s === 'en' ? s : null; } catch (e) { return null; } }
   function store(l) { try { localStorage.setItem(KEY, l); } catch (e) {} }
+  function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
-  /* 本頁在指定語言下的正式網址（canonical / hreflang 用） */
-  function pageUrl(lang) {
-    var path = location.pathname.replace(/\/index\.html$/, '/');
-    var sp = new URLSearchParams(location.search), keep = new URLSearchParams();
-    KEEP_PARAMS.forEach(function (k) { var v = sp.get(k); if (v) keep.set(k, v); });
-    if (lang === 'zh') keep.set('lang', 'zh');
-    var q = keep.toString();
-    return ORIGIN + path + (q ? '?' + q : '');
+  /* 不帶 ?lang 的網址，這位訪客會看到哪個語言 */
+  function plain() {
+    var s = stored();
+    if (s) return s;
+    return (window.__elabAuto && /^zh/i.test(navigator.language || '')) ? 'zh' : 'en';
+  }
+  /* 網址與站內連結要帶的 lang 值：中文一律帶 zh（中文版的正式網址）；
+     英文只有在「不帶就會變中文」時才帶 en，讓別人給的英文連結一路維持英文 */
+  function param(lang) { return lang === 'zh' ? 'zh' : (plain() === 'zh' ? 'en' : null); }
+
+  function pagePath() { return root.getAttribute('data-page') || location.pathname.replace(/\/index\.html$/, '/'); }
+  function zhReady() { return root.getAttribute('data-zh') === '1'; }
+  function noindex() {
+    var m = document.querySelector('meta[name="robots"]');
+    return !!(m && /noindex/i.test(m.getAttribute('content') || ''));
   }
 
-  /* 站內連結帶上語言：中文加 ?lang=zh，英文拿掉 */
+  /* 本頁在指定語言下的正式網址（canonical / hreflang 用）。
+     內文還沒有中文版的頁面，中文模式的正式網址仍是英文那一個。 */
+  function pageUrl(lang) {
+    var q = [];
+    if (memberId) q.push('m=' + encodeURIComponent(memberId));
+    if (lang === 'zh' && zhReady()) q.push('lang=zh');
+    return ORIGIN + pagePath() + (q.length ? '?' + q.join('&') : '');
+  }
+
+  function withLang(u, lang) {
+    var want = param(lang), had = u.searchParams.get('lang');
+    if ((had || null) === want) return false;
+    if (want) u.searchParams.set('lang', want); else u.searchParams.delete('lang');
+    return true;
+  }
+
+  /* 站內連結帶上語言 */
   function rewriteLink(a, lang) {
     var raw = a.getAttribute('href');
     if (!raw || raw.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(raw)) return;
@@ -48,40 +82,54 @@
     try { u = new URL(raw, location.href); } catch (e) { return; }
     if (u.origin !== location.origin) return;
     if (!/(\.html|\/)$/.test(u.pathname)) return;
-    var had = u.searchParams.get('lang');
-    if (lang === 'zh') { if (had === 'zh') return; u.searchParams.set('lang', 'zh'); }
-    else { if (had === null) return; u.searchParams.delete('lang'); }
+    if (!withLang(u, lang)) return;
     var here = location.pathname.substring(0, location.pathname.lastIndexOf('/') + 1);
     var there = u.pathname.substring(0, u.pathname.lastIndexOf('/') + 1);
     var file = u.pathname.substring(u.pathname.lastIndexOf('/') + 1);
-    a.setAttribute('href', here === there ? (file || './') + u.search + u.hash : u.pathname + u.search + u.hash);
+    var rootAbs = raw.charAt(0) === '/';
+    a.setAttribute('href', (!rootAbs && here === there) ? (file || './') + u.search + u.hash : u.pathname + u.search + u.hash);
   }
   function rewriteLinks(scope) {
     var lang = cur();
-    var list = (scope.querySelectorAll ? scope.querySelectorAll('a[href]') : []);
+    var list = scope.querySelectorAll ? scope.querySelectorAll('a[href]') : [];
     for (var i = 0; i < list.length; i++) rewriteLink(list[i], lang);
-    if (scope.matches && scope.matches('a[href]')) rewriteLink(scope, lang);
+  }
+  function href(raw) {
+    try {
+      var u = new URL(raw, location.href);
+      withLang(u, cur());
+      return u.origin === location.origin ? u.pathname + u.search + u.hash : u.href;
+    } catch (e) { return raw; }
   }
 
-  /* 中文模式下替換的屬性（無障礙標示、輸入提示、替代文字） */
+  /* 中文模式下替換的屬性（無障礙標示、輸入提示、替代文字）與下拉選項文字 */
   function applyAttrs(scope) {
-    var zh = cur() === 'zh';
+    var zh = cur() === 'zh', i, list, el;
+    if (!scope.querySelectorAll) return;
     ATTRS.forEach(function (a) {
-      var list = scope.querySelectorAll ? scope.querySelectorAll('[data-zh-' + a + ']') : [];
-      for (var i = 0; i < list.length; i++) {
-        var el = list[i];
+      list = scope.querySelectorAll('[data-zh-' + a + ']');
+      for (i = 0; i < list.length; i++) {
+        el = list[i];
         if (!el.hasAttribute('data-en-' + a)) el.setAttribute('data-en-' + a, el.getAttribute(a) || '');
-        el.setAttribute(a, zh ? el.getAttribute('data-zh-' + a) : el.getAttribute('data-en-' + a));
+        var v = zh ? el.getAttribute('data-zh-' + a) : el.getAttribute('data-en-' + a);
+        if (el.getAttribute(a) !== v) el.setAttribute(a, v);
       }
     });
+    list = scope.querySelectorAll('option[data-zh]');
+    for (i = 0; i < list.length; i++) {
+      el = list[i];
+      if (!el.hasAttribute('data-en')) el.setAttribute('data-en', el.textContent);
+      if (!el.hasAttribute('value')) el.setAttribute('value', el.getAttribute('data-en'));   // 送出的值維持英文
+      var t = zh ? el.getAttribute('data-zh') : el.getAttribute('data-en');
+      if (el.textContent !== t) el.textContent = t;
+    }
   }
 
   function updateToggles() {
     var zh = cur() === 'zh', i, list;
     list = document.querySelectorAll('[data-lang-toggle]');
     for (i = 0; i < list.length; i++) {
-      list[i].setAttribute('aria-label', zh ? '切換為英文（English）' : 'Switch to Chinese（中文）');
-      list[i].removeAttribute('aria-pressed');
+      list[i].setAttribute('aria-label', zh ? 'EN · 切換為英文' : '中文 · Switch to Chinese');
     }
     list = document.querySelectorAll('[data-lang-set]');
     for (i = 0; i < list.length; i++) {
@@ -89,57 +137,138 @@
     }
   }
 
-  function noindex() {
-    var m = document.querySelector('meta[name="robots"]');
-    return !!(m && /noindex/i.test(m.getAttribute('content') || ''));
-  }
-
-  /* canonical 與 hreflang：中文頁指向自己的 ?lang=zh 網址，否則會被視為英文頁的重複頁 */
-  function syncMeta() {
-    var lang = cur();
-    root.lang = lang === 'zh' ? 'zh-Hant' : 'en';
-    if (!noindex()) {
-      var c = document.querySelector('link[rel="canonical"]');
-      if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); }
-      c.href = pageUrl(lang);
+  /* canonical 與 hreflang：有中文內文的頁面，中文頁指向自己的 ?lang=zh 網址 */
+  function syncMeta(opts) {
+    if (opts && Object.prototype.hasOwnProperty.call(opts, 'm')) {
+      memberId = /^MEM-\d{3}$/.test(String(opts.m || '')) ? String(opts.m) : null;
     }
+    var lang = cur(), zh = lang === 'zh', i;
+    root.lang = zh ? 'zh-Hant' : 'en';
+    var t = document.querySelector('title');
+    if (t && t.getAttribute('data-' + lang)) document.title = t.getAttribute('data-' + lang);
+    if (noindex()) return;
+    var c = document.querySelector('link[rel="canonical"]');
+    if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); }
+    c.href = pageUrl(lang);
     var alts = document.querySelectorAll('link[rel="alternate"][hreflang]');
-    for (var i = 0; i < alts.length; i++) {
-      alts[i].href = pageUrl(alts[i].getAttribute('hreflang') === 'zh-Hant' ? 'zh' : 'en');
+    if (zhReady()) {
+      if (!alts.length) {
+        ['en', 'zh-Hant', 'x-default'].forEach(function (h) {
+          var l = document.createElement('link'); l.rel = 'alternate'; l.hreflang = h; document.head.appendChild(l);
+        });
+        alts = document.querySelectorAll('link[rel="alternate"][hreflang]');
+      }
+      for (i = 0; i < alts.length; i++) alts[i].href = pageUrl(alts[i].getAttribute('hreflang') === 'zh-Hant' ? 'zh' : 'en');
     }
+    var real = zh && zhReady();
     var og = document.querySelector('meta[property="og:url"]');
     if (og) og.setAttribute('content', pageUrl(lang));
     var ol = document.querySelector('meta[property="og:locale"]');
-    if (ol) ol.setAttribute('content', lang === 'zh' ? 'zh_TW' : 'en_US');
+    if (ol) ol.setAttribute('content', real ? 'zh_TW' : 'en_US');
+    var oa = document.querySelector('meta[property="og:locale:alternate"]');
+    if (oa) oa.setAttribute('content', real ? 'en_US' : 'zh_TW');
   }
 
   function syncUrl() {
     try {
       var u = new URL(location.href);
-      if (cur() === 'zh') u.searchParams.set('lang', 'zh'); else u.searchParams.delete('lang');
-      var next = u.pathname + u.search + u.hash;
-      if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', next);
+      if (!withLang(u, cur())) return;
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
     } catch (e) {}
   }
 
-  /* 切換前記住畫面最上方的段落，切換後捲回同一段（中英文頁面長度不同） */
-  function anchor() {
+  /* ---------- 切換時停在同一段 ----------
+     中英文頁面長度不同。切換前記住導覽列下方正在讀的那一塊，切換後捲回去。
+     略過固定在畫面上的元素（導覽列、篩選工具列、手機選單）；
+     清單被程式重畫時，用「最近的 id ＋ 第幾個子元素」重新找到同一塊。 */
+  function pinned(el) {
+    for (; el && el !== document.body && el.nodeType === 1; el = el.parentElement) {
+      var p = getComputedStyle(el).position;
+      if (p === 'fixed' || p === 'sticky') return true;
+    }
+    return false;
+  }
+  function keyOf(el) {
+    var path = [], n = el;
+    while (n && n !== document.body && !n.id) {
+      var p = n.parentElement;
+      if (!p) return null;
+      path.unshift(Array.prototype.indexOf.call(p.children, n));
+      n = p;
+    }
+    return { id: (n && n !== document.body) ? n.id : null, path: path };
+  }
+  function resolve(k) {
+    if (!k) return null;
+    var n = k.id ? document.getElementById(k.id) : document.body;
+    for (var i = 0; n && i < k.path.length; i++) n = n.children[k.path[i]];
+    return n || null;
+  }
+  function probe() {
     if (window.scrollY < 8) return null;
     var nav = document.querySelector('.nav');
-    var y = Math.min((nav ? nav.getBoundingClientRect().bottom : 0) + 24, window.innerHeight - 1);
-    var el = document.elementFromPoint(Math.round(window.innerWidth / 2), y);
-    if (!el) return null;
-    var l = el.closest('.en,.zh,.enonly,.zhonly');
-    if (l) el = l.parentElement;
-    if (!el || el === document.body || el === root) return null;
-    if (el.closest('.nav,.mobile-menu')) return null;
-    return { el: el, top: el.getBoundingClientRect().top };
+    var top = nav ? nav.getBoundingClientRect().bottom : 0;
+    var vh = window.innerHeight, x = Math.round(window.innerWidth / 2), tall = null;
+    for (var y = top + 24; y < vh * 0.8; y += 28) {
+      var stack = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [document.elementFromPoint(x, y)];
+      for (var i = 0; i < stack.length; i++) {
+        var el = stack[i];
+        if (!el || el === document.body || el === root) break;
+        if (el.closest('.nav,.mobile-menu') || pinned(el)) continue;
+        if (el.getBoundingClientRect().height > vh * 1.2 && !el.closest('.en,.zh')) { if (!tall) tall = { el: el, y: y }; break; }
+        return { el: el, y: y };
+      }
+    }
+    return tall;
+  }
+  function langKids(parent, cls) {
+    return Array.prototype.filter.call(parent.children, function (c) { return c.classList.contains(cls); });
+  }
+  function anchor() {
+    var p = probe();
+    if (!p) return null;
+    var L = p.el.closest('.en,.zh');
+    if (L) {
+      /* 正在讀的是一段雙語文字：記住讀到這段的幾成，切換後對到另一個語言那段的同一比例 */
+      var P = L.parentElement;
+      if (!P || P === document.body) return null;
+      var cls = L.classList.contains('en') ? 'en' : 'zh';
+      var r = L.getBoundingClientRect();
+      return { el: P, key: keyOf(P), top: P.getBoundingClientRect().top, y: p.y, cls: cls,
+               idx: langKids(P, cls).indexOf(L), frac: r.height ? Math.min(1, Math.max(0, (p.y - r.top) / r.height)) : 0 };
+    }
+    return { el: p.el, key: keyOf(p.el), top: p.el.getBoundingClientRect().top };
   }
   function restore(a) {
-    if (!a || !a.el.isConnected) return;
-    var d = a.el.getBoundingClientRect().top - a.top;
-    if (Math.abs(d) > 1) window.scrollBy({ top: d, left: 0, behavior: 'instant' });
+    if (!a) return;
+    var el = a.el.isConnected ? a.el : resolve(a.key);
+    if (!el) return;
+    var d = null;
+    if (a.cls && a.idx >= 0) {
+      var sib = langKids(el, a.cls === 'en' ? 'zh' : 'en')[a.idx];
+      if (sib && sib.getClientRects().length) {
+        var r = sib.getBoundingClientRect();
+        d = r.top + a.frac * r.height - a.y;
+      }
+    }
+    if (d === null) d = el.getBoundingClientRect().top - a.top;
+    if (Math.abs(d) <= 1) return;
+    try { window.scrollBy({ top: d, left: 0, behavior: 'instant' }); } catch (e) { window.scrollBy(0, d); }
   }
+
+  function announce(lang) {
+    if (!live) {
+      live = document.createElement('div');
+      live.className = 'elab-live';
+      live.setAttribute('aria-live', 'polite');
+      live.setAttribute('role', 'status');
+      document.body.appendChild(live);
+    }
+    live.textContent = '';
+    setTimeout(function () { live.textContent = lang === 'zh' ? '已切換為中文' : 'Language: English'; }, 60);
+  }
+
+  function refresh() { syncUrl(); syncMeta(); applyAttrs(document); rewriteLinks(document); updateToggles(); }
 
   function set(lang, opts) {
     opts = opts || {};
@@ -148,13 +277,16 @@
     var a = changed ? anchor() : null;
     root.setAttribute('data-lang', lang);
     if (opts.store !== false) store(lang);
-    syncUrl(); syncMeta(); applyAttrs(document); rewriteLinks(document); updateToggles();
+    refresh();
     if (!changed) return;
     for (var i = 0; i < listeners.length; i++) { try { listeners[i](lang); } catch (e) { if (window.console) console.error(e); } }
     document.dispatchEvent(new CustomEvent('elab:langchange', { detail: { lang: lang } }));
     restore(a);
     requestAnimationFrame(function () { restore(a); });
-    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    setTimeout(function () { restore(a); }, 140);          // 有些頁面切換後會延後重排（跑馬燈、時間軸）
+    if (opts.quiet) return;
+    announce(lang);
+    if (!reduced()) {
       root.classList.remove('lang-switching');
       void root.offsetWidth;
       root.classList.add('lang-switching');
@@ -162,12 +294,13 @@
     }
   }
 
-  window.ELAB = {
+  window.ELabLang = {
     get lang() { return cur(); },
     t: function (en, zh) { return cur() === 'zh' && zh != null ? zh : en; },
     set: set,
     toggle: function () { set(cur() === 'zh' ? 'en' : 'zh'); },
     onChange: function (fn) { listeners.push(fn); },
+    href: href,
     url: pageUrl,
     syncMeta: syncMeta
   };
@@ -176,11 +309,23 @@
     var t = e.target.closest ? e.target.closest('[data-lang-toggle],[data-lang-set]') : null;
     if (!t) return;
     e.preventDefault();
-    if (t.hasAttribute('data-lang-set')) set(t.getAttribute('data-lang-set')); else window.ELAB.toggle();
+    if (t.hasAttribute('data-lang-set')) set(t.getAttribute('data-lang-set')); else window.ELabLang.toggle();
+  });
+
+  /* 從瀏覽器的頁面快取回來（上一頁／下一頁）：畫面是離開時的樣子，改以訪客最後的選擇為準 */
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    var s = stored();
+    if (s && s !== cur()) set(s, { store: false, quiet: true }); else refresh();
   });
 
   function init() {
-    syncUrl(); syncMeta(); applyAttrs(document); rewriteLinks(document); updateToggles();
+    if (pagePath() === '/researcher.html') {
+      var m = null;
+      try { m = new URLSearchParams(location.search).get('m'); } catch (e) {}
+      if (/^MEM-\d{3}$/.test(m || '')) memberId = m;
+    }
+    refresh();
     /* 之後由程式產生的內容（成員卡片、論文列）也要帶語言與屬性 */
     if (window.MutationObserver) {
       var pending = false;
