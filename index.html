@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁／下一頁回來時以這個分頁最後看到的語言為準。第二階段完成後把 AUTO 改成 true。 -->
-<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false,t=null;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}try{t=n(sessionStorage.getItem('elab-lang-tab'))}catch(x){}l=b?(t||s||q):(q||s);}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';try{sessionStorage.setItem('elab-lang-tab',l)}catch(x){}window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
+<!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁／下一頁回來時以這個分頁最後看到的語言為準。第二階段起 AUTO＝true（爬蟲不帶語言偏好，仍拿到英文版；中文版靠中文網址收錄）。 -->
+<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=true;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false,t=null;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}try{t=n(sessionStorage.getItem('elab-lang-tab'))}catch(x){}l=b?(t||s||q):(q||s);}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';try{sessionStorage.setItem('elab-lang-tab',l)}catch(x){}window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
 <style>html[data-lang="en"] .zh,html[data-lang="en"] .zhonly,html[data-lang="zh"] .en,html[data-lang="zh"] .enonly{display:none!important}</style>
 <!-- /elab:lang -->
 <title data-zh="E-LAB 成大創業與創新管理實驗室｜創業家精神與創新研究">E-LAB 成大創業與創新管理實驗室｜NCKU Entrepreneurship &amp; Innovation Management Lab</title>
@@ -570,15 +570,15 @@ body.loaded .hero__actions{opacity:1;transform:none;transition-delay:.52s}
 }
 </script>
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
-<link rel="stylesheet" href="chrome.css?v=20261219k">
-<link rel="stylesheet" href="i18n.css?v=20261219k">
+<link rel="stylesheet" href="chrome.css?v=20261219m">
+<link rel="stylesheet" href="i18n.css?v=20261219m">
 <link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/">
 <link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
-<script src="i18n.js?v=20261219k"></script>
-<script src="chrome.js?v=20261219k" defer></script>
+<script src="i18n.js?v=20261219m"></script>
+<script src="chrome.js?v=20261219m" defer></script>
 <!-- /elab:head -->
 </head>
 <body>
@@ -1172,16 +1172,16 @@ fetch(GALLERY_ENDPOINT,{mode:'cors'}).then(r=>r.ok?r.json():null).then(d=>{
 
 /* ============ recognition：2 最新 + 1 隨機往事（CMS LabNews 驅動）============ */
 const NEWS_FALLBACK=[
- {t:'5 × Thesis Awards in 2026',ty:'Award',d:'2026-09-12',b:"Fubon Life Management Thesis Award 2026 — Dr. Una Chen (Excellent PhD). 19th TSC Thesis Award — Dr. Una Chen (Excellent PhD), Dr. Raj Yeshwant (Meritorious PhD), Eugene (Distinguished Master's) and Pearl (Excellent Master's)."},
- {t:'Dr. Raj Yeshwant appointed Assistant Professor at Tunghai University',ty:'News',d:'2026-08-01',b:'Congratulations to Dr. Raj Yeshwant on joining Tunghai University as Assistant Professor.'},
- {t:'Congratulations, Batch 2026 — all defenses passed',ty:'News',d:'2026-07-27',b:"Dr. Una Chen successfully defended her doctoral dissertation, and Eugene, Sandy, Pearl and Stella completed their master's defenses. Congratulations to Batch 2026 on graduating!"},
- {t:'New lab website goes live',ty:'News',d:'2026-06-18',b:'People and alumni pages are now driven by our new CMS — updated in one click.'},
- {t:'Two new members join the lab',ty:'News',d:'2026-06-18',b:'Welcome Teju (India) and Jady (Vietnam) to the IMBA cohort.'},
- {t:"3 × Master's Thesis Awards",ty:'Award',d:'2024-07-01',b:'TSC Dissertation Competition 2024 — Novilia & One (Distinguished), Poupae (Outstanding, top of Business Strategy).'},
- {t:"3 × Master's Thesis Awards",ty:'Award',d:'2023-07-01',b:'TSC Dissertation Competition 2023 — Dora (Distinguished), Cherie & Nidnoi (Excellent).'},
- {t:"4 × Distinguished Master's Thesis Awards",ty:'Award',d:'2022-07-01',b:'TSC Dissertation Competition 2022 — Tar, Tee, Aileen & Tingting.'},
- {t:"Outstanding Master's Thesis Award",ty:'Award',d:'2021-12-01',b:'Chinese Society for Management of Technology — Una Huei-Ying Chen.'},
- {t:'Best Paper Award',ty:'Award',d:'2021-09-01',b:'British Academy of Management Conference — research on creativity, entrepreneurship and organizational behavior.'},
+ {t:'5 × Thesis Awards in 2026',ty:'Award',d:'2026-09-12',b:"Fubon Life Management Thesis Award 2026 — Dr. Una Chen (Excellent PhD). 19th TSC Thesis Award — Dr. Una Chen (Excellent PhD), Dr. Raj Yeshwant (Meritorious PhD), Eugene (Distinguished Master's) and Pearl (Excellent Master's).",tZh:"2026 年共獲 5 項論文獎",bZh:"2026 富邦人壽管理博碩士論文獎：Una Chen 博士（博士論文優等獎）。第 19 屆崇越論文大賞：Una Chen 博士（博士論文優等獎）、Raj Yeshwant 博士（博士論文佳作獎）、Eugene（碩士論文特優獎）、Pearl（碩士論文優等獎）。"},
+ {t:'Dr. Raj Yeshwant appointed Assistant Professor at Tunghai University',ty:'News',d:'2026-08-01',b:'Congratulations to Dr. Raj Yeshwant on joining Tunghai University as Assistant Professor.',tZh:"Raj Yeshwant 博士獲聘為東海大學助理教授",bZh:"恭喜 Raj Yeshwant 博士加入東海大學，擔任助理教授。"},
+ {t:'Congratulations, Batch 2026 — all defenses passed',ty:'News',d:'2026-07-27',b:"Dr. Una Chen successfully defended her doctoral dissertation, and Eugene, Sandy, Pearl and Stella completed their master's defenses. Congratulations to Batch 2026 on graduating!",tZh:"恭喜 2026 年畢業生全員通過學位口試",bZh:"Una Chen 博士順利通過博士論文口試，Eugene、Sandy、Pearl 與 Stella 也完成碩士論文口試。恭喜大家順利畢業！"},
+ {t:'New lab website goes live',ty:'News',d:'2026-06-18',b:'People and alumni pages are now driven by our new CMS — updated in one click.',tZh:"實驗室新網站上線",bZh:"團隊頁與校友頁改用新的內容管理系統，一鍵就能更新。"},
+ {t:'Two new members join the lab',ty:'News',d:'2026-06-18',b:'Welcome Teju (India) and Jady (Vietnam) to the IMBA cohort.',tZh:"兩位新成員加入實驗室",bZh:"歡迎來自印度的 Teju 與來自越南的 Jady 加入 IMBA。"},
+ {t:"3 × Master's Thesis Awards",ty:'Award',d:'2024-07-01',b:'TSC Dissertation Competition 2024 — Novilia & One (Distinguished), Poupae (Outstanding, top of Business Strategy).',tZh:"獲 3 項碩士論文獎",bZh:"2024 崇越論文大賞：Novilia 與 One（特優）、Poupae（經營策略領域最佳）。"},
+ {t:"3 × Master's Thesis Awards",ty:'Award',d:'2023-07-01',b:'TSC Dissertation Competition 2023 — Dora (Distinguished), Cherie & Nidnoi (Excellent).',tZh:"獲 3 項碩士論文獎",bZh:"2023 崇越論文大賞：Dora（特優）、Cherie 與 Nidnoi（優等）。"},
+ {t:"4 × Distinguished Master's Thesis Awards",ty:'Award',d:'2022-07-01',b:'TSC Dissertation Competition 2022 — Tar, Tee, Aileen & Tingting.',tZh:"獲 4 項碩士論文特優獎",bZh:"2022 崇越論文大賞：Tar、Tee、Aileen 與 Tingting。"},
+ {t:"Outstanding Master's Thesis Award",ty:'Award',d:'2021-12-01',b:'Chinese Society for Management of Technology — Una Huei-Ying Chen.',tZh:"獲科技管理學會碩士論文獎",bZh:"Una Huei-Ying Chen 獲中華民國科技管理學會碩士論文獎。"},
+ {t:'Best Paper Award',ty:'Award',d:'2021-09-01',b:'British Academy of Management Conference — research on creativity, entrepreneurship and organizational behavior.',tZh:"獲最佳論文獎",bZh:"在 British Academy of Management Conference 獲獎，研究主題是創造力、創業與組織行為。"},
 ];
 const NEWS_ENDPOINT='https://www.entrepreneurship-lab.com/_functions/news';
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -1195,31 +1195,38 @@ function recogCard(n){
   const div=document.createElement('div');
   div.className='rcard';
   const cls='rcard__chip--'+String(n.ty||'news').toLowerCase().replace(/[^a-z0-9_-]/g,'');
-  div.innerHTML=`<span class="rcard__chip ${cls}">${esc(n.ty||'News')}</span>
-    <div class="rcard__title">${esc(n.t)}</div>
-    <div class="rcard__meta">${esc(fmtDate(n.d,false))}</div>
-    <div class="rcard__desc">${esc(n.b||'')}</div>`;
+  div.innerHTML=`<span class="rcard__chip ${cls}">${tyLabel(n.ty||'News')}</span>
+    <div class="rcard__title">${biText(n.t,n.tZh)}</div>
+    <div class="rcard__meta">${ELabLang.bi(esc(fmtDate(n.d,false)),esc(fmtDateZh(n.d)))}</div>
+    <div class="rcard__desc">${biText(n.b||'',n.bZh)}</div>`;
   return div;
 }
+/* 消息的中文（第二階段）：有中文就中英並存、由語言切換決定顯示哪一份；沒有中文就只輸出英文並標明語言 */
+const TY_ZH={Award:'獲獎',News:'消息',Grant:'計畫',Milestone:'里程碑'};
+function tyLabel(ty){return ELabLang.bi(esc(ty),esc(TY_ZH[ty]||ty));}
+function biText(en,zh){return zh?ELabLang.bi(esc(en),esc(zh)):`<span lang="en">${esc(en)}</span>`;}
+function fmtDateZh(d){const m=parseInt(d.slice(5,7),10);return d.slice(0,4)+' 年'+(m?' '+m+' 月':'');}
 /* 里程碑翻頁卡：疊頁 + 每 6 秒（或點擊）翻到下一則往事 */
 let flipTimer=null;
 function milestoneCard(pool){
   const div=document.createElement('div');
   div.className='rcard rcard--flip';
   div.setAttribute('role','button');
-  div.setAttribute('aria-label','Milestones — click to flip');
+  const flipEn='Milestones — click to flip',flipZh='里程碑：點一下翻到下一則';
+  div.setAttribute('data-en-aria-label',flipEn);div.setAttribute('data-zh-aria-label',flipZh);
+  div.setAttribute('aria-label',ELabLang.t(flipEn,flipZh));
   let i=Math.floor(Math.random()*pool.length);
   const inner=document.createElement('div');
   inner.className='flipinner';
   div.appendChild(inner);
   const hint=document.createElement('span');
-  hint.className='rcard__fliphint';hint.textContent='Flip ↻';
+  hint.className='rcard__fliphint';hint.innerHTML=ELabLang.bi('Flip ↻','翻頁 ↻');
   div.appendChild(hint);
   function setContent(n){
-    inner.innerHTML=`<span class="rcard__chip rcard__chip--award">Milestone</span>
+    inner.innerHTML=`<span class="rcard__chip rcard__chip--award">${tyLabel('Milestone')}</span>
       <div class="rcard__year">${esc((n.d||'').slice(0,4))}</div>
-      <div class="rcard__title">${esc(n.t)}</div>
-      <div class="rcard__desc">${esc(n.b||'')}</div>`;
+      <div class="rcard__title">${biText(n.t,n.tZh)}</div>
+      <div class="rcard__desc">${biText(n.b||'',n.bZh)}</div>`;
   }
   function flip(){
     div.classList.add('flipping');

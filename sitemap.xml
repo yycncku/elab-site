@@ -22,7 +22,16 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/pi.html?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/pi.html"/>
   </url>
-  <url><loc>https://lab.entrepreneurship-lab.com/people.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lab.entrepreneurship-lab.com/people.html</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/people.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/people.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/people.html"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/people.html?lang=zh</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/people.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/people.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/people.html"/>
+  </url>
   <url><loc>https://lab.entrepreneurship-lab.com/alumni.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://lab.entrepreneurship-lab.com/publications.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://lab.entrepreneurship-lab.com/grants.html</loc><lastmod>2026-12-19</lastmod>
@@ -45,9 +54,54 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/contact.html?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/contact.html"/>
   </url>
-  <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-001</loc><lastmod>2026-08-05</lastmod></url>
-  <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-002</loc><lastmod>2026-08-05</lastmod></url>
-  <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-005</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-007</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-004</loc><lastmod>2026-09-20</lastmod></url>
+  <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-001</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-001"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-001&amp;lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-001"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-001&amp;lang=zh</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-001"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-001&amp;lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-001"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-002</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-002"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-002&amp;lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-002"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-002&amp;lang=zh</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-002"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-002&amp;lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-002"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-005</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-005"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-005&amp;lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-005"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-005&amp;lang=zh</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-005"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-005&amp;lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-005"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-007</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-007"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-007&amp;lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-007"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-007&amp;lang=zh</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-007"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-007&amp;lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-007"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-004</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-004"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-004&amp;lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-004"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-004&amp;lang=zh</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-004"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-004&amp;lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-004"/>
+  </url>
 </urlset>

@@ -51,6 +51,15 @@ html[data-lang="zh"] .card__blurb{line-height:1.72}
 html[data-lang="zh"] .card__full p{line-height:1.86}
 html[data-lang="zh"] .card__hl-i{line-height:1.7}
 html[data-lang="zh"] :is(.card__blurb,.card__full,.card__hl-i){overflow-wrap:break-word;text-wrap:pretty}
+/* 資深研究員個人頁的中文內容：現職一行、簡介段落、亮點 */
+html[data-lang="zh"] .rprofile p{line-height:2;max-width:38em;overflow-wrap:break-word;text-wrap:pretty}
+html[data-lang="zh"] body.compact .rprofile p{line-height:2.05}
+html[data-lang="zh"] .rhero__pos{line-height:1.8;overflow-wrap:break-word}
+html[data-lang="zh"] .rhl__item{line-height:1.75}
+/* 首頁消息卡的中文內容 */
+html[data-lang="zh"] .rcard__title{line-height:1.42}
+html[data-lang="zh"] .rcard__desc{line-height:1.8;overflow-wrap:break-word;text-wrap:pretty}
+html[data-lang="zh"] .rcard__meta{letter-spacing:.1em}
 
 /* 標題：英文大標用的負字距在中文會讓筆畫相黏 → 回到微正；多行時行距不低於 1.28 */
 html[data-lang="zh"] :is(h1,h2,h3,h4) :is(.zh,.zhonly),
