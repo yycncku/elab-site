@@ -41,6 +41,10 @@
      SR：連個人頁（對外代表，獨立網址有價值）
      其他：就地展開完整 bio（不跳頁、無獨立網址）        */
   var MORE = bi('Read more', '閱讀更多'), LESS = bi('Show less', '收合');
+  function splitParas(v) { return String(v || '').split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean); }
+  function splitList(v) { return String(v || '').split(/\s*[;·]\s*/).map(function (s) { return s.trim(); }).filter(Boolean); }
+  function pHTML(list, lang) { var a = lang ? ' lang="' + lang + '"' : ''; return list.map(function (p) { return '<p' + a + '>' + esc(p) + '</p>'; }).join(''); }
+  function hlHTML(list, lang) { var a = lang ? ' lang="' + lang + '"' : ''; return list.map(function (h) { return '<div class="card__hl-i"' + a + '>' + esc(h) + '</div>'; }).join(''); }
   function cardHTML(it) {
     var img = photoUrl(it.photo, it.photoCrop);
     var rl = String(it.role || ''), pg = String(it.program || '');
@@ -61,7 +65,10 @@
     /* Lab Manager 為行政聯絡窗口：卡片顯示 email（mailto 可點；其他角色端點不回傳 email）*/
     var mail = (isLM && it.email) ? '<a class="card__mail" href="mailto:' + esc(it.email) +
       '" aria-label="Email ' + esc(it.name) + '" data-zh-aria-label="寄信給 ' + esc(it.name) + '">&#9993;&nbsp;' + esc(it.email) + '</a>' : '';
-    var blurb = it.blurb ? '<div class="card__blurb" lang="en">' + esc(it.blurb) + '</div>' : '';
+    /* 中文內容（第二階段）：有中文就中英並存、由語言切換決定顯示哪一份；沒有中文就只輸出英文並標明語言 */
+    var blurb = !it.blurb ? '' : it.blurbZh
+      ? '<div class="card__blurb">' + bi(esc(it.blurb), esc(it.blurbZh)) + '</div>'
+      : '<div class="card__blurb" lang="en">' + esc(it.blurb) + '</div>';
 
     if (isSR && it.showProfile !== false) {
       return '<a class="card card--sr" href="' + PROFILE + encodeURIComponent(it.id) +
@@ -70,15 +77,15 @@
         '<div class="card__cta"><span class="card__cta-t">' + bi('View profile', '查看個人頁') + '</span> <span class="arr">&#8594;</span></div></div></a>';
     }
 
-    var paras = String(it.bio || '').split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
-    var hl = String(it.highlights || '').split(/\s*[;·]\s*/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var paras = splitParas(it.bio), parasZh = splitParas(it.bioZh);
+    var hl = splitList(it.highlights), hlZh = splitList(it.highlightsZh);
     /* show_profile=false ＝「不公開此人詳細資料」：既不給個人頁連結，也不可就地展開
        （否則等於換個方式把完整 bio 攤開，違反該欄位的原意）*/
     var hasMore = it.showProfile !== false && (paras.length > 0 || hl.length > 0);
     var full = hasMore ? '<div class="card__full">' +
-      paras.map(function (p) { return '<p lang="en">' + esc(p) + '</p>'; }).join('') +
+      (parasZh.length ? '<div class="en">' + pHTML(paras) + '</div><div class="zh">' + pHTML(parasZh) + '</div>' : pHTML(paras, 'en')) +
       (hl.length ? '<div class="card__hl"><span class="card__hl-k">' + bi('Highlights', '亮點') + '</span>' +
-        hl.map(function (h) { return '<div class="card__hl-i" lang="en">' + esc(h) + '</div>'; }).join('') + '</div>' : '') +
+        (hlZh.length ? '<div class="en">' + hlHTML(hl) + '</div><div class="zh">' + hlHTML(hlZh) + '</div>' : hlHTML(hl, 'en')) + '</div>' : '') +
       '</div>' : '';
     var toggle = hasMore ? '<div class="card__cta"><span class="card__cta-t">' + MORE + '</span> <span class="arr">&#8595;</span></div>' : '';
 
@@ -168,6 +175,7 @@
     return {
       id: x.id, name: x.name, role: x.role, program: x.program, status: x.status,
       blurb: x.blurb, bio: x.bio, highlights: x.highlights, photo: x.photo,
+      blurbZh: x.blurbZh || '', bioZh: x.bioZh || '', highlightsZh: x.highlightsZh || '',
       nationality: x.nationality, gradYear: x.gradYear, gradLabel: x.gradLabel,
       order: x.order, showProfile: x.showProfile, email: x.email, photoCrop: x.photoCrop
     };

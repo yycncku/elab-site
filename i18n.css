@@ -45,6 +45,12 @@ html[data-lang="zh"]{
 /* 行高：中文字填滿整個字框，需要比英文鬆。目標 = 字級 + 12px
   （16px → 1.75、14px → 1.86；字越小比例越大），原設計已經更鬆的維持原設計。 */
 html[data-lang="zh"] :is(p,li,dd,blockquote,figcaption,.stat__desc,.tnode__sub,.hrow__t) > :is(.zh,.zhonly){line-height:calc(1em + 12px)}
+/* 成員卡片的中文內容（第二階段）：短簡介、展開後的完整簡介、亮點。
+   中文字面比拉丁字母滿，行距要比英文鬆；夾在中文裡的長英文（校名等）允許在單字間換行，不撐寬卡片 */
+html[data-lang="zh"] .card__blurb{line-height:1.72}
+html[data-lang="zh"] .card__full p{line-height:1.86}
+html[data-lang="zh"] .card__hl-i{line-height:1.7}
+html[data-lang="zh"] :is(.card__blurb,.card__full,.card__hl-i){overflow-wrap:break-word;text-wrap:pretty}
 
 /* 標題：英文大標用的負字距在中文會讓筆畫相黏 → 回到微正；多行時行距不低於 1.28 */
 html[data-lang="zh"] :is(h1,h2,h3,h4) :is(.zh,.zhonly),
