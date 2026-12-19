@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁回來時以訪客上次的選擇為準。第二階段完成後把 AUTO 改成 true。sw 參數為切換鈕樣式預覽用，定案後移除。 -->
-<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}l=b?(s||q):(q||s);var w=p.get('sw');if(w)sessionStorage.setItem('elab-sw',w);if(sessionStorage.getItem('elab-sw')==='pill')d.classList.add('sw-pill')}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
+<!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁／下一頁回來時以這個分頁最後看到的語言為準。第二階段完成後把 AUTO 改成 true。sw 參數為切換鈕樣式預覽用，定案後移除。 -->
+<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false,t=null;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}try{t=n(sessionStorage.getItem('elab-lang-tab'))}catch(x){}l=b?(t||s||q):(q||s);var w=p.get('sw');if(w)sessionStorage.setItem('elab-sw',w);if(sessionStorage.getItem('elab-sw')==='pill')d.classList.add('sw-pill')}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';try{sessionStorage.setItem('elab-lang-tab',l)}catch(x){}window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
+<style>html[data-lang="en"] .zh,html[data-lang="en"] .zhonly,html[data-lang="zh"] .en,html[data-lang="zh"] .enonly{display:none!important}</style>
 <!-- /elab:lang -->
 <title data-zh="E-LAB 成大創業與創新管理實驗室｜創業家精神與創新研究">E-LAB 成大創業與創新管理實驗室｜NCKU Entrepreneurship &amp; Innovation Management Lab</title>
 <!-- canonical 由 i18n.js 依語言寫入（同一個檔案服務中英文兩個網址，不放靜態 canonical） -->
@@ -13,7 +14,6 @@
 <meta property="og:description" content="Research on entrepreneurship, user innovation, and work curiosity & creativity — at National Cheng Kung University, Tainan, Taiwan." data-zh-content="研究創業家精神、使用者創新、工作好奇心與創造力。國立成功大學，臺南。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="E-LAB 成大創業與創新管理實驗室">
-<meta property="og:url" content="https://lab.entrepreneurship-lab.com/">
 <meta property="og:image" content="https://lab.entrepreneurship-lab.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://static.wixstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Serif+TC:wght@500..700&family=Noto+Sans+TC:wght@400..700&display=swap" rel="stylesheet">
 <noscript><style>
   .hero__title .line>span{transform:none}
   .hero__kicker,.hero__sub,.hero__badge,.hero__actions{opacity:1;transform:none}
@@ -570,15 +570,15 @@ body.loaded .hero__actions{opacity:1;transform:none;transition-delay:.52s}
 }
 </script>
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
-<link rel="stylesheet" href="chrome.css?v=20261219f">
-<link rel="stylesheet" href="i18n.css?v=20261219f">
+<link rel="stylesheet" href="chrome.css?v=20261219h">
+<link rel="stylesheet" href="i18n.css?v=20261219h">
 <link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/">
 <link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
-<script src="i18n.js?v=20261219f"></script>
-<script src="chrome.js?v=20261219f" defer></script>
+<script src="i18n.js?v=20261219h"></script>
+<script src="chrome.js?v=20261219h" defer></script>
 <!-- /elab:head -->
 </head>
 <body>
@@ -617,8 +617,8 @@ body.loaded .hero__actions{opacity:1;transform:none;transition-delay:.52s}
 <header class="hero" id="top">
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="hero__inner">
-    <p class="hero__kicker">Entrepreneurship: The Lab</p>
-    <h1 class="hero__title">
+    <p class="hero__kicker" lang="en">Entrepreneurship: The Lab</p>
+    <h1 class="hero__title" lang="en">
       <span class="line"><span>Where ventures</span></span>
       <span class="line"><span><em>reshape</em> industries.</span></span>
     </h1>
@@ -726,7 +726,7 @@ body.loaded .hero__actions{opacity:1;transform:none;transition-delay:.52s}
 <!-- ================= STATS ================= -->
 <section class="stats" id="impact">
   <div class="stats__inner">
-    <p class="section-kicker reveal">Impact</p>
+    <p class="section-kicker reveal" lang="en">Impact</p>
     <h2 class="stats__title reveal"><span class="en">Our footprint.</span><span class="zh">我們的足跡</span></h2>
     <div class="stats__grid">
       <div class="stat reveal"><div class="stat__num" data-count="68" data-key="members">68</div><div class="stat__label"><span class="en">Researchers &amp; Alumni</span><span class="zh">研究者與校友</span></div><div class="stat__desc"><span class="en">One connected community of current members and graduates, since the lab's founding.</span><span class="zh">現任成員與畢業校友構成一個緊密相連的社群。</span></div></div>
@@ -740,7 +740,7 @@ body.loaded .hero__actions{opacity:1;transform:none;transition-delay:.52s}
 <!-- ================= RECOGNITION ================= -->
 <section class="recog" id="recognition">
   <div class="recog__inner">
-    <p class="section-kicker reveal">Recognition</p>
+    <p class="section-kicker reveal" lang="en">Recognition</p>
     <h2 class="recog__title reveal"><span class="en">Work that gets noticed.</span><span class="zh">新消息以及那些被記下的里程碑</span></h2>
     <div class="recog__grid reveal" id="recogGrid"><!-- 2 最新 + 1 隨機往事，由 JS 渲染（CMS LabNews 驅動）--></div>
   </div>
@@ -751,7 +751,7 @@ body.loaded .hero__actions{opacity:1;transform:none;transition-delay:.52s}
   <div class="gallery__head">
     <div>
       <p class="section-kicker reveal"><span class="en">Life at the lab</span><span class="zh">實驗室日常</span></p>
-      <h2 class="gallery__title reveal"><span class="en">Beyond the papers.</span><span class="zh">研究之外的我們。</span></h2>
+      <h2 class="gallery__title reveal"><span class="en">Beyond the papers.</span><span class="zh">研究之外的<span class="nb">我們<span class="h1-dot">。</span></span></span></h2>
     </div>
     <span class="gallery__hint reveal"><span class="en">Drag ↔</span><span class="zh">拖著看 ↔</span></span>
   </div>
@@ -763,19 +763,19 @@ body.loaded .hero__actions{opacity:1;transform:none;transition-delay:.52s}
 <section class="people" id="people">
   <div class="people__head">
     <div>
-      <p class="section-kicker reveal">The crew</p>
-      <h2 class="people__title reveal"><span id="crewCount">Sixty-eight</span> stories, one lab.</h2>
+      <p class="section-kicker reveal" lang="en">The crew</p>
+      <h2 class="people__title reveal" lang="en"><span id="crewCount">Sixty-eight</span> stories, one lab.</h2>
     </div>
-    <a class="people__link reveal" href="people.html">Meet everyone <span class="arr">→</span></a>
+    <a class="people__link reveal" href="people.html" lang="en">Meet everyone <span class="arr">→</span></a>
   </div>
-  <div class="people__rows" id="peopleRows"><!-- rows injected by JS --></div>
+  <div class="people__rows" id="peopleRows" lang="en"><!-- rows injected by JS --></div>
 </section>
 
 <!-- ================= CTA ================= -->
 <section class="cta">
   <canvas id="ctanet" aria-hidden="true"></canvas>
   <div class="cta__inner">
-    <h2 class="cta__title reveal">Curious minds,<br><em>wanted.</em></h2>
+    <h2 class="cta__title reveal" lang="en">Curious minds,<br><em>wanted.</em></h2>
     <p class="cta__sub reveal"><span class="en">Whether you want to research venturing, build something new, or join a lab that feels like a crew — we'd love to hear from you.</span><span class="zh">無論你想研究創業、動手打造新東西，或加入一個像夥伴一樣的實驗室，我們都想認識你。</span></p>
     <div class="cta__actions reveal">
       <a class="btn btn--paper" href="people.html"><span class="en">Meet the people</span><span class="zh">認識我們</span></a>

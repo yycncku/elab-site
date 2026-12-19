@@ -62,9 +62,17 @@
     html.classList.remove('nav-collapse');
     var links = nav.querySelector('.nav__links');
     if (!links || getComputedStyle(links).display === 'none') return;
+    /* .nav__right 可以被壓縮（min-width:0），放不下時是「裡面的東西凸出去」而不是它自己變寬，
+       所以量內容：內容比框寬、最右邊的項目超出導覽列、或左邊頂到標誌，都算放不下 */
     var pad = parseFloat(getComputedStyle(nav).paddingRight) || 0;
-    var r = right.getBoundingClientRect();
-    if (r.right > nav.clientWidth - pad + 1 || r.left < brand.getBoundingClientRect().right + 16) html.classList.add('nav-collapse');
+    var limit = nav.getBoundingClientRect().left + nav.clientWidth - pad + 1;
+    var r = right.getBoundingClientRect(), maxRight = r.right, kids = right.children, i, k;
+    for (i = 0; i < kids.length; i++) {
+      k = kids[i].getBoundingClientRect();
+      if (k.width && k.right > maxRight) maxRight = k.right;
+    }
+    if (right.scrollWidth > right.clientWidth + 1 || links.scrollWidth > links.clientWidth + 1 || maxRight > limit ||
+        r.left < brand.getBoundingClientRect().right + 16) html.classList.add('nav-collapse');
   }
   fit();
   window.addEventListener('resize', fit);

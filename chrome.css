@@ -67,15 +67,21 @@ html[data-lang="zh"] .nav__links a{font-size:14px;letter-spacing:.08em;text-tran
 .nav .langtoggle:focus-visible,.nav .langseg button:focus-visible{border-radius:999px;outline-offset:3px}
 
 /* ---------- 語言切換鈕：EN｜中文 兩格（目前語言反白） ---------- */
-.langseg{display:inline-flex;flex:none;border:1px solid rgba(24,42,68,.38);border-radius:999px;padding:2px}
+.langseg{display:inline-grid;grid-template-columns:1fr 1fr;flex:none;border:1px solid rgba(24,42,68,.55);border-radius:999px;padding:2px}
+/* 字體固定用系統中文字體：英文版只為了「中文」兩個字去下載中文網頁字體不划算，而且兩種語言下按鈕長得一樣 */
 .langseg button{
   position:relative;cursor:pointer;min-width:44px;border:0;border-radius:999px;background:none;color:var(--ink,#182A44);
-  font-family:var(--font-tech);font-size:12px;font-weight:700;letter-spacing:.06em;line-height:1.5;
+  font-family:'Space Grotesk',system-ui,'PingFang TC','Microsoft JhengHei',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;line-height:1.5;
   padding:5px 11px;transition:background .2s,color .2s;
 }
 .langseg button::after{content:'';position:absolute;inset:-9px 0}   /* 觸控範圍補到 44px 高 */
-.langseg button[aria-pressed="true"]{background:var(--ink,#182A44);color:var(--paper,#F6F1E7)}
-@media (hover:hover){.langseg button[aria-pressed="false"]:hover{background:rgba(24,42,68,.09)}}
+/* 反白跟著 <html data-lang> 走（繪製前就決定），不必等程式更新 aria-pressed */
+html[data-lang="en"] .langseg [data-lang-set="en"],
+html[data-lang="zh"] .langseg [data-lang-set="zh"]{background:var(--ink,#182A44);color:var(--paper,#F6F1E7)}
+@media (hover:hover){
+  html[data-lang="en"] .langseg [data-lang-set="zh"]:hover,
+  html[data-lang="zh"] .langseg [data-lang-set="en"]:hover{background:rgba(24,42,68,.09)}
+}
 
 /* ---------- 備選樣式：地球膠囊（顯示另一個語言）。網址加 ?sw=pill 預覽；定案後只留一種 ---------- */
 .langtoggle{
@@ -112,6 +118,9 @@ html.sw-pill .langseg{display:none}
   color:var(--ink,#182A44);text-decoration:none;text-align:center;
 }
 .mobile-menu a:active,.mobile-menu a[aria-current]{color:var(--text-red,#C2410C)}
+/* 目前所在頁：下方一個珊瑚紅的點（和桌機導覽列一致，不只靠顏色分辨） */
+.mobile-menu a{position:relative}
+.mobile-menu a[aria-current]::after{content:'';position:absolute;left:50%;bottom:-1px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--coral,#E4572E)}
 
 /* 桌機導覽列 → 漢堡選單的寬度門檻：英文標籤長、中文標籤短，各用各的 */
 @media (max-width:1180px){
@@ -137,16 +146,27 @@ html.nav-collapse .nav__right{gap:10px}
 }
 
 /* ---------- 頁尾版面（顏色與寬度仍由各頁決定，對齊各頁自己的內容欄） ---------- */
-.footer__inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px clamp(24px,4vw,56px)}
-.footer__inner>:last-child{justify-self:end}
+.footer__inner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.5fr);align-items:center;gap:28px clamp(20px,3.2vw,48px)}
+.footer__inner>:last-child{justify-self:end;min-width:0}
 .footer__links{list-style:none;margin:0 0 0 -1.25em;padding:0;display:flex;flex-wrap:wrap;clip-path:inset(-6px -6px -6px 1.25em)}
 .footer__links li{position:relative;padding-left:1.25em}
 .footer__links li::before{content:'·';position:absolute;left:.45em;top:4px;opacity:.7}   /* 換行後落在行首的分隔點會被裁掉 */
 .footer__links a{display:inline-block;padding:4px 0}
 html[data-lang="zh"] .footer__inner{font-size:14px}
-@media (max-width:820px){
+/* 寬螢幕：連結排成一行，欄寬跟著內容走（不壓到校徽） */
+@media (min-width:1240px){.footer__inner{grid-template-columns:minmax(0,1fr) auto auto}.footer__links{flex-wrap:nowrap;white-space:nowrap}}
+/* 中寬螢幕：地址在左、校徽在右，連結與版權另起一列 */
+@media (max-width:980px){
+  .footer__inner{grid-template-columns:minmax(0,1fr) auto}
+  .footer__inner>:last-child{grid-column:1/-1;justify-self:start}
+}
+@media (max-width:560px){
   .footer__inner{grid-template-columns:1fr;justify-items:start}
-  .footer__inner>:last-child{justify-self:start}
+}
+@media (max-width:480px){
+  html[data-lang="zh"] .footer__links{margin-left:-1em;clip-path:inset(-6px -6px -6px 1em)}
+  html[data-lang="zh"] .footer__links li{padding-left:1em}
+  html[data-lang="zh"] .footer__links li::before{left:.3em}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -156,5 +176,14 @@ html[data-lang="zh"] .footer__inner{font-size:14px}
 @media print{
   .nav{position:static;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   .nav__links,.nav__toggle,.langseg,.langtoggle,.mobile-menu,.skip{display:none!important}
-  .reveal{opacity:1!important;transform:none!important}
+  .reveal,.card{opacity:1!important;transform:none!important}     /* 還沒捲到的內容也要印出來 */
+  .footer,.footer *{color:#182A44!important;background:none!important}
+}
+/* 高對比模式（Windows）：系統會拿掉背景色，靠背景色表示的狀態要另外給 */
+@media (forced-colors:active){
+  .nav__toggle span{background:CanvasText}
+  .langseg{border-color:CanvasText}
+  html[data-lang="en"] .langseg [data-lang-set="en"],
+  html[data-lang="zh"] .langseg [data-lang-set="zh"]{background:Highlight;color:HighlightText;forced-color-adjust:none}
+  .nav__links a[aria-current]::after,.mobile-menu a[aria-current]::after{background:Highlight}
 }

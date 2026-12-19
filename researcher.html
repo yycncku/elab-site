@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁回來時以訪客上次的選擇為準。第二階段完成後把 AUTO 改成 true。sw 參數為切換鈕樣式預覽用，定案後移除。 -->
-<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}l=b?(s||q):(q||s);var w=p.get('sw');if(w)sessionStorage.setItem('elab-sw',w);if(sessionStorage.getItem('elab-sw')==='pill')d.classList.add('sw-pill')}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
+<!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁／下一頁回來時以這個分頁最後看到的語言為準。第二階段完成後把 AUTO 改成 true。sw 參數為切換鈕樣式預覽用，定案後移除。 -->
+<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false,t=null;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}try{t=n(sessionStorage.getItem('elab-lang-tab'))}catch(x){}l=b?(t||s||q):(q||s);var w=p.get('sw');if(w)sessionStorage.setItem('elab-sw',w);if(sessionStorage.getItem('elab-sw')==='pill')d.classList.add('sw-pill')}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';try{sessionStorage.setItem('elab-lang-tab',l)}catch(x){}window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
+<style>html[data-lang="en"] .zh,html[data-lang="en"] .zhonly,html[data-lang="zh"] .en,html[data-lang="zh"] .enonly{display:none!important}</style>
 <!-- /elab:lang -->
 <title>Senior Researcher｜E-LAB 成大創業與創新管理實驗室</title>
 <!-- canonical 由 i18n.js 依語言寫入（同一個檔案服務中英文兩個網址，不放靜態 canonical） -->
@@ -14,7 +15,6 @@
 <meta property="og:description" content="Senior Researchers of E-LAB, NCKU Entrepreneurship &amp; Innovation Management Lab, Institute of International Management, National Cheng Kung University.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="E-LAB 成大創業與創新管理實驗室">
-<meta property="og:url" content="https://lab.entrepreneurship-lab.com/researcher.html">
 <meta property="og:image" content="https://lab.entrepreneurship-lab.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://static.wixstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Serif+TC:wght@500..700&family=Noto+Sans+TC:wght@400..700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    E-LAB SENIOR RESEARCHER — single template, ?m=MEM-001 deep-link
@@ -165,12 +165,12 @@ body.compact .rprofile{padding-top:clamp(18px,3vh,32px)}
 
 </style>
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
-<link rel="stylesheet" href="chrome.css?v=20261219f">
-<link rel="stylesheet" href="i18n.css?v=20261219f">
+<link rel="stylesheet" href="chrome.css?v=20261219h">
+<link rel="stylesheet" href="i18n.css?v=20261219h">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
-<script src="i18n.js?v=20261219f"></script>
-<script src="chrome.js?v=20261219f" defer></script>
+<script src="i18n.js?v=20261219h"></script>
+<script src="chrome.js?v=20261219h" defer></script>
 <!-- /elab:head -->
 </head>
 <body>

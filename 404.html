@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁回來時以訪客上次的選擇為準。第二階段完成後把 AUTO 改成 true。sw 參數為切換鈕樣式預覽用，定案後移除。 -->
-<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}l=b?(s||q):(q||s);var w=p.get('sw');if(w)sessionStorage.setItem('elab-sw',w);if(sessionStorage.getItem('elab-sw')==='pill')d.classList.add('sw-pill')}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
+<!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁／下一頁回來時以這個分頁最後看到的語言為準。第二階段完成後把 AUTO 改成 true。sw 參數為切換鈕樣式預覽用，定案後移除。 -->
+<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false,t=null;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}try{t=n(sessionStorage.getItem('elab-lang-tab'))}catch(x){}l=b?(t||s||q):(q||s);var w=p.get('sw');if(w)sessionStorage.setItem('elab-sw',w);if(sessionStorage.getItem('elab-sw')==='pill')d.classList.add('sw-pill')}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';try{sessionStorage.setItem('elab-lang-tab',l)}catch(x){}window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
+<style>html[data-lang="en"] .zh,html[data-lang="en"] .zhonly,html[data-lang="zh"] .en,html[data-lang="zh"] .enonly{display:none!important}</style>
 <!-- /elab:lang -->
 <!-- 預覽用：?copy=1–4 選文案、?motion=once|loop 選動態。Alex 選定後，把選中的值寫死在 <html> 上並刪掉這段與頁尾的預覽列。 -->
 <script>(function(){try{var p=new URLSearchParams(location.search),d=document.documentElement,c=p.get('copy'),m=p.get('motion');if(/^[1-4]$/.test(c||''))d.setAttribute('data-copy',c);if(m==='once'||m==='loop')d.setAttribute('data-motion',m)}catch(e){}})();</script>
@@ -17,7 +18,7 @@
 <meta name="theme-color" content="#F6F1E7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Serif+TC:wght@500..700&family=Noto+Sans+TC:wght@400..700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    E-LAB 404 —「訊號中斷」
@@ -48,7 +49,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 /* ---------- 電碼：4 0 4 ----------
    單位 --u＝一個點的直徑。照摩斯電碼的比例：線＝3 點、同字元內間隔＝1 點、字元間隔＝3 點。
    全寬 47 單位，手機上依畫面寬度縮小。 */
-.tx{--u:clamp(5px,calc((100vw - 40px) / 48),19px);display:flex;align-items:flex-start;gap:calc(var(--u) * 3)}
+.tx{--u:clamp(5px,calc((100vw - 2 * clamp(20px,5vw,64px)) / 48),19px);display:flex;align-items:flex-start;gap:calc(var(--u) * 3)}
 .tx__g{display:flex;flex-direction:column;gap:calc(var(--u) * .7 + 8px)}
 .tx__c{display:flex;align-items:center;gap:var(--u)}
 .tx__c i{display:block;flex:none;width:var(--u);height:var(--u);border-radius:999px;background:var(--ink);opacity:.14}
@@ -66,9 +67,9 @@ html[data-motion="loop"] .tx__c i{animation:txLoop 12s linear calc(.5s + var(--t
   font-size:clamp(40px,7vw,88px);line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
 html[data-lang="zh"] .lost__h{letter-spacing:.01em;line-height:1.16}
 /* 句點就是那個點：珊瑚紅，沿用標誌的脈動節奏（1 → 1.18，1.6 秒） */
-.stop{display:inline-block;width:.19em;height:.19em;margin-left:.05em;border-radius:50%;background:var(--coral);
+.stop{display:inline-block;width:.17em;height:.17em;margin-left:.05em;border-radius:50%;background:var(--coral);
   animation:stopBeat 1.6s ease-in-out infinite}
-html[data-lang="zh"] .stop{margin-left:.12em;vertical-align:.02em}
+html[data-lang="zh"] .stop{margin-left:.1em;vertical-align:-.05em}
 @keyframes stopBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 .lost__lead{margin-top:clamp(16px,2vw,24px);max-width:34em;color:var(--ink-soft);font-size:clamp(16px,1.35vw,18px);line-height:1.7}
 html[data-lang="zh"] .lost__lead{max-width:30em;line-height:1.85}
@@ -94,6 +95,8 @@ html[data-lang="zh"] .exits a{font-size:15px;letter-spacing:.08em;text-transform
   .exits a:hover .arr{transform:translateX(4px)}
 }
 @media (max-width:480px){.exits{display:grid;grid-template-columns:1fr 1fr}.exits a{justify-content:center;padding:12px 10px}}
+/* 橫向手機：上方留白縮小，回首頁等出口留在第一個畫面內 */
+@media (max-height:480px){.lost{padding-top:84px;padding-bottom:28px;align-items:flex-start}.lost__h{margin-top:18px}.lost__lead{margin-top:10px}}
 
 /* ---------- 頁尾 ---------- */
 .footer{background:var(--night);color:rgba(246,241,231,.55);padding:48px clamp(20px,5vw,64px)}
@@ -121,10 +124,10 @@ html[data-lang="zh"] .exits a{font-size:15px;letter-spacing:.08em;text-transform
 .pv button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 </style>
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
-<link rel="stylesheet" href="/chrome.css?v=20261219f">
-<link rel="stylesheet" href="/i18n.css?v=20261219f">
-<script src="/i18n.js?v=20261219f"></script>
-<script src="/chrome.js?v=20261219f" defer></script>
+<link rel="stylesheet" href="/chrome.css?v=20261219h">
+<link rel="stylesheet" href="/i18n.css?v=20261219h">
+<script src="/i18n.js?v=20261219h"></script>
+<script src="/chrome.js?v=20261219h" defer></script>
 <!-- /elab:head -->
 </head>
 <body>

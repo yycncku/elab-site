@@ -18,11 +18,19 @@ html[data-lang="zh"] .enonly{display:none!important}
    英文字體在前、中文字體在後：同一句話裡英文字母與數字用網站的英文字體，
    中文字用 Noto。標題明體、內文與介面黑體（identity/README.md）。
    最後幾個是網頁字體沒載到時的系統字體（macOS 蘋方／宋體、Windows 微軟正黑體）。 */
+/* 英文版：英文字體缺的符號（→ ↗ · 等）退回系統字體，和改版前一樣，也不會為了幾個符號去下載中文字體；
+   英文版裡少數的中文字（主持人頁的中文姓名）才用到後面的中文字體。 */
 :root{
+  --font-display:'Fraunces',Georgia,'Noto Serif TC','Songti TC','Microsoft JhengHei',serif;
+  --font-tech:'Space Grotesk',system-ui,'PingFang TC','Microsoft JhengHei',sans-serif;
+  --font-mono:'Space Mono',ui-monospace,Menlo,Consolas,'PingFang TC','Microsoft JhengHei',monospace;
+  --font-zh:var(--font-display);   /* 既有規則沿用的名稱：中文標題 */
+}
+/* 中文版：中文字體緊接在英文字體之後 */
+html[data-lang="zh"]{
   --font-display:'Fraunces','Noto Serif TC',Georgia,'Songti TC','Microsoft JhengHei',serif;
   --font-tech:'Space Grotesk','Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;
   --font-mono:'Space Mono','Noto Sans TC','PingFang TC','Microsoft JhengHei',ui-monospace,monospace;
-  --font-zh:var(--font-display);   /* 既有規則沿用的名稱：中文標題 */
 }
 .zh,.zhonly{font-family:inherit}
 
@@ -36,7 +44,7 @@ html[data-lang="zh"]{
 
 /* 行高：中文字填滿整個字框，需要比英文鬆。目標 = 字級 + 12px
   （16px → 1.75、14px → 1.86；字越小比例越大），原設計已經更鬆的維持原設計。 */
-html[data-lang="zh"] :is(p,li,dd,blockquote,figcaption) > :is(.zh,.zhonly){line-height:calc(1em + 12px)}
+html[data-lang="zh"] :is(p,li,dd,blockquote,figcaption,.stat__desc,.tnode__sub,.hrow__t) > :is(.zh,.zhonly){line-height:calc(1em + 12px)}
 
 /* 標題：英文大標用的負字距在中文會讓筆畫相黏 → 回到微正；多行時行距不低於 1.28 */
 html[data-lang="zh"] :is(h1,h2,h3,h4) :is(.zh,.zhonly),
@@ -55,19 +63,31 @@ html[data-lang="zh"] :is(.section-kicker,.hero__badge,.stat__label,.gallery__hin
 html[data-lang="zh"] [class="zh"]{font-size:max(1em,12px)}
 
 /* 斷行：內文避免最後一行只剩一兩個字；置中的引言讓各行長度接近 */
-html[data-lang="zh"] :is(p,li,dd,blockquote){text-wrap:pretty}
-html[data-lang="zh"] :is(.hero__sub,.cta__sub,.phead__lead,.chead__lead,.lost__lead){text-wrap:balance}
+html[data-lang="zh"] :is(p,li,dd,blockquote,.stat__desc,.tnode__sub,.hrow__t){text-wrap:pretty}
+/* 引言短句：各行長度接近，而且只在標點處換行（中文沒有空格，瀏覽器會把「資料」「團隊」這種兩字詞拆到兩行）；
+   真的放不下（很窄的螢幕、很長的子句）才允許在字與字之間斷開 */
+html[data-lang="zh"] :is(.hero__sub,.cta__sub,.phead__lead,.chead__lead,.lost__lead,.success p){text-wrap:balance}
+html[data-lang="zh"] :is(.hero__sub,.cta__sub,.phead__lead,.chead__lead,.lost__lead,.success p) > :is(.zh,.zhonly),
+html[data-lang="zh"] :is(.lost__lead,.phead__lead,.chead__lead):is(.zh,.zhonly){word-break:keep-all;overflow-wrap:anywhere}
+/* 不拆開的片段（大標最後兩個字連同句點：避免句點或單一個字獨自落到下一行） */
+.nb{white-space:nowrap}
 
 /* 中文裡的英文原文內容，維持英文的斷行與斜體（書目裡的期刊名是斜體） */
 html[data-lang="zh"] [lang="en"]{line-break:auto;font-synthesis-style:auto}
 
 /* 標題句點：識別系統的珊瑚紅「點」。中文句號「。」是空心圈、左右還帶半格空白，
    放在大標會像另一個符號 → 畫成實心點（文字仍是「。」，複製與螢幕報讀不變）。 */
-html[data-lang="zh"] :is(.zh,.zhonly) > .h1-dot{
+html[data-lang="zh"] :is(.zh,.zhonly) .h1-dot{
   display:inline-block;width:.17em;height:.17em;margin-left:.07em;border-radius:50%;
   background:var(--coral,#E4572E);color:transparent;overflow:hidden;white-space:nowrap;
-  letter-spacing:0;line-height:1;vertical-align:baseline;user-select:none;
+  letter-spacing:0;line-height:1;vertical-align:-.05em;user-select:none;
 }
+@media (forced-colors:active){html[data-lang="zh"] :is(.zh,.zhonly) .h1-dot{background:CanvasText;forced-color-adjust:none}}
+
+/* 膠囊標籤裡的中文：中文字的視覺重心比英文高，往下修一點才會置中 */
+html[data-lang="zh"] :is(.hchip,.gtag,.rtag,.exits a) > :is(.zh,.zhonly){position:relative;top:.09em}
+/* 等寬字體的標籤：英文等寬字的空格與間隔號配上中文會顯得鬆散 → 中文版改用內文黑體 */
+html[data-lang="zh"] :is(.lost__code,.counter) :is(.zh,.zhonly){font-family:var(--font-tech);letter-spacing:.02em}
 
 /* ---------- 切換時的淡入（訪客設定減少動態時不出現） ---------- */
 @keyframes elabLangIn{from{opacity:.3}to{opacity:1}}

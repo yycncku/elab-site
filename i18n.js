@@ -43,6 +43,9 @@
   function cur() { return root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en'; }
   function stored() { try { var s = localStorage.getItem(KEY); return s === 'zh' || s === 'en' ? s : null; } catch (e) { return null; } }
   function store(l) { try { localStorage.setItem(KEY, l); } catch (e) {} }
+  /* 這個分頁最後看到的語言：按上一頁／下一頁回來時以它為準（head 的內嵌程式也讀這個值） */
+  function tabLang() { try { var s = sessionStorage.getItem('elab-lang-tab'); return s === 'zh' || s === 'en' ? s : null; } catch (e) { return null; } }
+  function setTab(l) { try { sessionStorage.setItem('elab-lang-tab', l); } catch (e) {} }
   function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
   /* 不帶 ?lang 的網址，這位訪客會看到哪個語言 */
@@ -175,7 +178,8 @@
     }
     var real = zh && zhReady();
     var og = document.querySelector('meta[property="og:url"]');
-    if (og) og.setAttribute('content', pageUrl(lang));
+    if (!og) { og = document.createElement('meta'); og.setAttribute('property', 'og:url'); document.head.appendChild(og); }
+    og.setAttribute('content', pageUrl(lang));
     var ol = document.querySelector('meta[property="og:locale"]');
     if (ol) ol.setAttribute('content', real ? 'zh_TW' : 'en_US');
     var oa = document.querySelector('meta[property="og:locale:alternate"]');
@@ -227,7 +231,7 @@
       for (var i = 0; i < stack.length; i++) {
         var el = stack[i];
         if (!el || el === document.body || el === root) break;
-        if (el.closest('.nav,.mobile-menu') || pinned(el)) continue;
+        if (el.closest('.nav,.mobile-menu') || pinned(el)) break;      // 這個高度被導覽列或黏住的篩選列蓋住，往下找
         if (el.getBoundingClientRect().height > vh * 1.2 && !el.closest('.en,.zh')) { if (!tall) tall = { el: el, y: y }; break; }
         return { el: el, y: y };
       }
@@ -250,7 +254,7 @@
       return { el: P, key: keyOf(P), top: P.getBoundingClientRect().top, y: p.y, cls: cls,
                idx: langKids(P, cls).indexOf(L), frac: r.height ? Math.min(1, Math.max(0, (p.y - r.top) / r.height)) : 0 };
     }
-    return { el: p.el, key: keyOf(p.el), top: p.el.getBoundingClientRect().top };
+    return { el: p.el, key: keyOf(p.el), top: p.el.getBoundingClientRect().top, y: p.y };
   }
   function restore(a) {
     if (!a) return;
@@ -265,7 +269,22 @@
       }
     }
     if (d === null) d = el.getBoundingClientRect().top - a.top;
-    if (Math.abs(d) <= 1) return;
+    if (Math.abs(d) > 1) jump(d);
+    /* 黏在頂端的篩選列在兩種語言高度不同：切換後如果蓋住正在讀的那一段，往下讓出來 */
+    var t = a.y;      // 切換前訪客正在看的高度（當時沒有被蓋住）
+    if (t == null) return;
+    var over = document.elementFromPoint(Math.round(window.innerWidth / 2), Math.max(1, Math.min(window.innerHeight - 1, t)));
+    for (; over && over !== document.body && over.nodeType === 1; over = over.parentElement) {
+      var pos = getComputedStyle(over).position;
+      if (pos === 'sticky' || pos === 'fixed') {
+        if (over.closest('.mobile-menu')) break;
+        var cover = over.getBoundingClientRect().bottom - t;
+        if (cover > 0 && cover < window.innerHeight * 0.5) jump(-(cover + 8));
+        break;
+      }
+    }
+  }
+  function jump(d) {
     try { window.scrollBy({ top: d, left: 0, behavior: 'instant' }); } catch (e) { window.scrollBy(0, d); }
   }
 
@@ -289,6 +308,7 @@
     var changed = lang !== cur();
     var a = changed ? anchor() : null;
     root.setAttribute('data-lang', lang);
+    setTab(lang);
     if (opts.store !== false) store(lang);
     refresh();
     if (!changed) return;
@@ -372,7 +392,7 @@
   /* 從瀏覽器的頁面快取回來（上一頁／下一頁）：畫面是離開時的樣子，改以訪客最後的選擇為準 */
   window.addEventListener('pageshow', function (e) {
     if (!e.persisted) return;
-    var s = stored();
+    var s = tabLang() || stored();
     if (s && s !== cur()) set(s, { store: false, quiet: true }); else refresh();
   });
 

@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁回來時以訪客上次的選擇為準。第二階段完成後把 AUTO 改成 true。sw 參數為切換鈕樣式預覽用，定案後移除。 -->
-<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}l=b?(s||q):(q||s);var w=p.get('sw');if(w)sessionStorage.setItem('elab-sw',w);if(sessionStorage.getItem('elab-sw')==='pill')d.classList.add('sw-pill')}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
+<!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁／下一頁回來時以這個分頁最後看到的語言為準。第二階段完成後把 AUTO 改成 true。sw 參數為切換鈕樣式預覽用，定案後移除。 -->
+<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false,t=null;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}try{t=n(sessionStorage.getItem('elab-lang-tab'))}catch(x){}l=b?(t||s||q):(q||s);var w=p.get('sw');if(w)sessionStorage.setItem('elab-sw',w);if(sessionStorage.getItem('elab-sw')==='pill')d.classList.add('sw-pill')}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';try{sessionStorage.setItem('elab-lang-tab',l)}catch(x){}window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
+<style>html[data-lang="en"] .zh,html[data-lang="en"] .zhonly,html[data-lang="zh"] .en,html[data-lang="zh"] .enonly{display:none!important}</style>
 <!-- /elab:lang -->
 <title data-zh="研究計畫｜E-LAB 成大創業與創新管理實驗室">Funded Research 研究計畫｜E-LAB 成大創業與創新管理實驗室</title>
 <!-- canonical 由 i18n.js 依語言寫入（同一個檔案服務中英文兩個網址，不放靜態 canonical） -->
@@ -13,7 +14,6 @@
 <meta property="og:description" content="Competitive research grants of E-LAB, NCKU Entrepreneurship &amp; Innovation Management Lab, National Cheng Kung University." data-zh-content="成大創業與創新管理實驗室（E-LAB）歷年執行的研究計畫。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="E-LAB 成大創業與創新管理實驗室">
-<meta property="og:url" content="https://lab.entrepreneurship-lab.com/grants.html">
 <meta property="og:image" content="https://lab.entrepreneurship-lab.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://static.wixstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Serif+TC:wght@500..700&family=Noto+Sans+TC:wght@400..700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    E-LAB FUNDED RESEARCH — editorial「資助檔案」＋主題脈絡線
@@ -173,6 +173,8 @@ html[data-lang="zh"] .ygroup__n{font-size:12px;letter-spacing:.06em}
 
 /* ===== 頁首電碼條：頁面頂端顯示含電碼條字標（≥40px），捲動後收成不含電碼條（identity-preview v2）===== */
 
+/* 很矮的畫面（橫向手機、放大 400%）：篩選列不黏在頂端，否則會佔掉大半個畫面 */
+@media (max-height:520px){.toolbar{position:static}}
 </style>
 <script type="application/ld+json">
 {
@@ -195,15 +197,15 @@ html[data-lang="zh"] .ygroup__n{font-size:12px;letter-spacing:.06em}
 }
 </script>
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
-<link rel="stylesheet" href="chrome.css?v=20261219f">
-<link rel="stylesheet" href="i18n.css?v=20261219f">
+<link rel="stylesheet" href="chrome.css?v=20261219h">
+<link rel="stylesheet" href="i18n.css?v=20261219h">
 <link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/grants.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/grants.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/grants.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
-<script src="i18n.js?v=20261219f"></script>
-<script src="chrome.js?v=20261219f" defer></script>
+<script src="i18n.js?v=20261219h"></script>
+<script src="chrome.js?v=20261219h" defer></script>
 <!-- /elab:head -->
 </head>
 <body>
@@ -238,14 +240,14 @@ html[data-lang="zh"] .ygroup__n{font-size:12px;letter-spacing:.06em}
 <!-- /elab:nav -->
 
 <header class="phead">
-  <p class="section-kicker"><span class="en">Entrepreneurship: The Lab</span><span class="zh">創業：實驗室</span></p>
-  <h1><span class="en">Funded Research<span class="h1-dot">.</span></span><span class="zh">研究計畫<span class="h1-dot">。</span></span></h1>
+  <p class="section-kicker" lang="en">Entrepreneurship: The Lab</p>
+  <h1><span class="en">Funded Research<span class="h1-dot">.</span></span><span class="zh">研究<span class="nb">計畫<span class="h1-dot">。</span></span></span></h1>
 </header>
 
 <div class="toolbar">
   <div class="toolbar__row toolbar__row--fund">
     <span class="tlabel"><span class="en">Funder</span><span class="zh">資助單位</span></span>
-    <div class="chips" id="fundChips" role="group" aria-label="Filter by funder">
+    <div class="chips" id="fundChips" role="group" aria-label="Filter by funder" data-zh-aria-label="依補助單位篩選">
       <button class="chip fchip on" data-f="all" aria-pressed="true"><span class="en">All</span><span class="zh">全部</span> <small id="fAll"></small></button>
       <button class="chip fchip" data-f="national" aria-pressed="false"><span class="en">National · NSTC / MOST</span><span class="zh">國科會／科技部</span> <small id="fnational"></small></button>
       <button class="chip fchip" data-f="moe" aria-pressed="false"><span class="en">Ministry of Education</span><span class="zh">教育部</span> <small id="fmoe"></small></button>
@@ -255,7 +257,7 @@ html[data-lang="zh"] .ygroup__n{font-size:12px;letter-spacing:.06em}
   </div>
   <div class="toolbar__row toolbar__row--theme">
     <span class="tlabel"><span class="en">Theme</span><span class="zh">研究主題</span></span>
-    <div class="chips" id="themeChips" role="group" aria-label="Filter by research theme">
+    <div class="chips" id="themeChips" role="group" aria-label="Filter by research theme" data-zh-aria-label="依研究主題篩選">
       <button class="chip tchip on" data-t="all" aria-pressed="true"></button>
       <button class="chip tchip" data-t="mkr" aria-pressed="false"></button>
       <button class="chip tchip" data-t="edu" aria-pressed="false"></button>
@@ -263,7 +265,7 @@ html[data-lang="zh"] .ygroup__n{font-size:12px;letter-spacing:.06em}
       <button class="chip tchip" data-t="cci" aria-pressed="false"></button>
       <button class="chip tchip" data-t="dig" aria-pressed="false"></button>
     </div>
-    <span class="count" id="count"></span>
+    <span class="count" id="count" role="status" aria-live="polite"></span>
   </div>
 </div>
 
@@ -427,7 +429,9 @@ const gF=g=>LANG==='zh'?(g.fu_zh||g.fu):g.fu;
 /* ---------- 篩選狀態 ---------- */
 let curFund='all', curTheme='all';
 
-function render(){
+function render(instant){
+  /* instant：切換語言時重畫，內容直接出現（不重播進場動畫，位置才對得回去） */
+  const rv=instant?'reveal in':'reveal';
   const list=document.getElementById('plist');
   const vis=GRANTS.filter(g=>(curFund==='all'||g.fc===curFund)&&(curTheme==='all'||g.th===curTheme));
   const years=[...new Set(vis.map(g=>g.y))].sort((a,b)=>b-a);
@@ -435,10 +439,10 @@ function render(){
   years.forEach(y=>{
     const items=vis.filter(g=>g.y===y);
     const sec=document.createElement('section');sec.className='ygroup';
-    sec.innerHTML=`<div class="ygroup__head reveal"><span class="ygroup__year">${y}</span><span class="ygroup__rule"></span><span class="ygroup__n">${L().grants(items.length)}</span></div>`;
+    sec.innerHTML=`<div class="ygroup__head ${rv}"><span class="ygroup__year">${y}</span><span class="ygroup__rule"></span><span class="ygroup__n">${L().grants(items.length)}</span></div>`;
     items.forEach((g,gi)=>{
       const th=THEMES[g.th];
-      const art=document.createElement('article');art.className='grant reveal'+(gi>0?' d'+Math.min(gi,3):'');art.style.setProperty('--gc',th.c);
+      const art=document.createElement('article');art.className='grant '+rv+(gi>0&&!instant?' d'+Math.min(gi,3):'');art.style.setProperty('--gc',th.c);
       const num=g.n?`<span class="gnum">${g.n}</span>`:'';
       art.innerHTML=`<div class="grant__top"><span class="gtag">${GLYPH[g.th]}${themeShort(g.th)}</span>${num}</div>
         <h3 class="grant__title">${gT(g)}</h3>
@@ -487,7 +491,7 @@ document.getElementById('themeChips').addEventListener('click',e=>{const b=e.tar
   curTheme=b.dataset.t;document.querySelectorAll('#themeChips .tchip').forEach(c=>{const on=c===b;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);});render();});
 
 /* ---------- 語言切換 ---------- */
-ELabLang.onChange(l=>{LANG=l;buildThemeChips();render();});
+ELabLang.onChange(l=>{LANG=l;buildThemeChips();render(true);});
 
 /* ---------- reveal：嵌入用 IO（母頁捲動）、直連用 scroll ---------- */
 const useIO=false;  /* 原本只在嵌入 Wix 時啟用；嵌入模式已於 2026-12 移除 */
