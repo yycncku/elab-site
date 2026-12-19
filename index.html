@@ -74,7 +74,7 @@ body::after{ /* paper grain */
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 :focus-visible{outline:2.5px solid var(--coral);outline-offset:3px;border-radius:4px}
-section{scroll-margin-top:70px}
+section{scroll-margin-top:76px}
 
 /* ---------- nav ---------- */
 
@@ -490,28 +490,6 @@ body.loaded .hero__actions{opacity:1;transform:none;transition-delay:.52s}
   .viz-pulse{opacity:0!important}
   #vizsvg.finale .node--hub,.tnode--now.in::before{animation:none!important}
 }
-/* ---------- 嵌入 Wix 時（Option B）：保留自帶 nav；僅收束 100vh hero（iframe 內會爆高）---------- */
-.framed .hero{min-height:640px}
-/* 嵌入時 nav 一直可見（不靠 scroll 加背景）→ 近實心底避免疊字看不清。
-   不用 backdrop-filter：hero 粒子 canvas 在 nav 正後方逐幀重繪，模糊得每幀重算、成本極高（絲滑修正 B2）*/
-.framed .nav{background:rgba(246,241,231,.97);box-shadow:0 1px 0 var(--line)}
-/* 釘住捲動劇場依賴 iframe 自身捲動（嵌入時不捲）→ 改用手機版的靜態展開版面 */
-.framed .pillars{height:auto}
-.framed .pillars__sticky{position:static;height:auto;overflow:visible;grid-template-columns:1fr;padding-top:80px}
-/* 嵌入桌機：卡片改由捲動進度切換高亮（.pillar:not(.is-active) 的 .42 淡出生效）；
-   內文一律展開以固定高度，避免 iframe 內版面跳動 —— 只用透明度做劇場感 */
-.framed .pillar .pillar__body{max-height:none;opacity:1}
-.framed .mobile-menu{position:fixed;top:0;left:0;right:0;bottom:auto;height:auto;min-height:0;justify-content:flex-start;gap:16px;padding:80px 24px 56px}
-/* 嵌入時：框高>內容 → footer 下方空白以深色填滿（與 footer 同色），消除中英/展開留白差異 */
-.tailfill{display:none}
-.framed body{display:flex;flex-direction:column;min-height:100vh}
-.framed .tailfill{display:block;flex:1 0 auto;background:var(--night)}
-/* 桌機嵌入：珊瑚 viz 回到柱子右側（雙欄靜態；畫線動畫由 IO 觸發）。手機仍隱藏（太窄）。*/
-@media(min-width:961px){
-  .framed .pillars__sticky{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto}
-  .framed .pillars__viz{display:flex}
-}
-/* 2026-12 全站統一：桌機導覽列 ≤1100px 改漢堡選單（原本各頁 640/820/900 不一，961–1180px 會斷行） */
 
 /* 2026-12 A 方向減法：章節小標改句首大寫、收字距（全大寫寬字距只留首屏 hero kicker） */
 .section-kicker{font-size:14px;letter-spacing:.02em;text-transform:none;font-weight:600}
@@ -592,15 +570,15 @@ body.loaded .hero__actions{opacity:1;transform:none;transition-delay:.52s}
 }
 </script>
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
-<link rel="stylesheet" href="chrome.css?v=20261219b">
-<link rel="stylesheet" href="i18n.css?v=20261219b">
+<link rel="stylesheet" href="chrome.css?v=20261219c">
+<link rel="stylesheet" href="i18n.css?v=20261219c">
 <link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/">
 <link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
-<script src="i18n.js?v=20261219b"></script>
-<script src="chrome.js?v=20261219b" defer></script>
+<script src="i18n.js?v=20261219c"></script>
+<script src="chrome.js?v=20261219c" defer></script>
 <!-- /elab:head -->
 </head>
 <body>
@@ -833,51 +811,11 @@ body.loaded .hero__actions{opacity:1;transform:none;transition-delay:.52s}
   </div>
 </footer>
 <!-- /elab:footer -->
-<div class="tailfill" aria-hidden="true"></div>
 
 <script>
-/* ============ 嵌入 Wix iframe 時：站內連結改導父頁對應 Wix 頁面（否則只在框內跳轉）============ */
-(function(){
-  if(window.top===window.self)return;
-  document.documentElement.classList.add('framed'); // 被 Wix 嵌入 → 隱藏自帶 nav、收 hero 高
-  /* D40 母站收束：被嵌入（Wix 舊頁）→ 把外層整頁帶去子網域直出版。?embed=1 豁免（測試/合法嵌入）。
-     外層沙箱若禁止自動導航則靜默失敗 → 1.2s 後浮出前往連結（使用者點擊導航必被允許）。 */
-  var _leaf=location.pathname.split('/').pop()||'index.html';
-  var _full='https://lab.entrepreneurship-lab.com/'+(_leaf==='index.html'?'':_leaf);
-  if(!/[?&]embed=1(?:&|$)/.test(location.search)){
-    try{window.top.location.replace(_full);}catch(e){}
-    setTimeout(function(){
-      var b=document.createElement('a');
-      b.href=_full;b.target='_top';b.textContent='Open the full experience ↗';
-      b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;display:block;text-align:center;padding:11px 16px;background:#182A44;color:#F6F1E7;font:600 12.5px/1.4 "Space Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none';
-      document.body.appendChild(b);
-    },1200);
-  }
-  const MAP={'index.html':'https://www.entrepreneurship-lab.com/',
-             'publications.html':'https://www.entrepreneurship-lab.com/publications',
-             'pi.html':'https://www.entrepreneurship-lab.com/principal-investigator',
-             'grants.html':'https://www.entrepreneurship-lab.com/research',
-             'contact.html':'https://www.entrepreneurship-lab.com/contact','people.html':'https://lab.entrepreneurship-lab.com/people.html','alumni.html':'https://lab.entrepreneurship-lab.com/alumni.html'};
-  document.querySelectorAll('a[href]').forEach(a=>{
-    const base=(a.getAttribute('href')||'').split('#')[0].split('?')[0];
-    if(MAP[base]){a.setAttribute('href',MAP[base]);a.setAttribute('target','_top');}
-  });
-})();
-/* ============ 嵌入 Wix 時回報自身高度 → Wix HtmlComponent 自動調高（免手動設高度）============ */
-(function(){
-  if(window.parent===window)return;
-  function report(){try{window.parent.postMessage({elabHeight:Math.ceil(document.documentElement.scrollHeight)},'https://www.entrepreneurship-lab.com');}catch(e){}}
-  addEventListener('load',report);addEventListener('resize',report);
-  if(window.ResizeObserver){try{new ResizeObserver(report).observe(document.body);}catch(e){}}
-  [400,1000,2200,4000].forEach(t=>setTimeout(report,t));
-})();
 /* ============ load-in ============ */
 addEventListener('load', () => document.body.classList.add('loaded'));
 setTimeout(() => document.body.classList.add('loaded'), 1200); // fallback
-
-/* external links escape the iframe when embedded in Wix */
-document.querySelectorAll('a[href^="https://www.entrepreneurship-lab.com"]')
-  .forEach(a => a.target = '_top');
 
 /* 導覽列：手機選單、捲動後的底色與字標縮小，由共用的 chrome.js 處理 */
 
@@ -970,7 +908,7 @@ function setPillar(idx,prog){
 }
 const vizsvg=document.getElementById('vizsvg');
 function onScrollPillars(){
-  if(innerWidth<=960 || document.documentElement.classList.contains('framed'))return; // 嵌入用靜態展開，不跑捲動劇場
+  if(innerWidth<=960)return; // 窄螢幕用靜態展開，不跑捲動劇場
   const rect=pillarsSec.getBoundingClientRect();
   const total=rect.height-innerHeight;
   const passed=Math.min(Math.max(-rect.top,0),total);
@@ -993,7 +931,7 @@ function onScrollPillars(){
 addEventListener('scroll',onScrollPillars,{passive:true});
 addEventListener('resize',onScrollPillars);
 onScrollPillars();
-const _framed=document.documentElement.classList.contains('framed');
+const _framed=false;  /* 嵌入模式已於 2026-12 移除 */
 if(innerWidth<=960)pillars.forEach(p=>p.classList.add('is-active')); // 手機：三根全展開（viz 隱藏、無劇場）
 /* 嵌入桌機：iframe 收不到 scroll（母頁在捲）→ 直接觀察「三張卡片本身」，
    root 以 rootMargin 裁到視窗上方 65%（＝閱讀線）。卡片的 intersectionRatio ＝
@@ -1365,7 +1303,7 @@ function checkReveals(){
 }
 /* 嵌入 Wix 時：iframe innerHeight=整框高（vh 檢查載入即全亮）且捲動在母頁（scroll 不觸發）
    → 改用 IntersectionObserver（以訪客實際螢幕計算，跨 iframe 有效）驅動漸進亮起與 count-up。 */
-const useIO=document.documentElement.classList.contains('framed') && 'IntersectionObserver' in window;
+const useIO=false;  /* 原本只在嵌入 Wix 時啟用；嵌入模式已於 2026-12 移除 */
 let lastReveal=0;
 addEventListener('scroll',()=>{
   const n=performance.now();

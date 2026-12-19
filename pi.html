@@ -48,7 +48,7 @@ html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-size:16px;line-height:1.6;overflow-x:hidden}
 ::selection{background:var(--coral);color:var(--paper)}
 :focus-visible{outline:2.5px solid var(--coral);outline-offset:3px;border-radius:4px}
-section{scroll-margin-top:70px}
+section{scroll-margin-top:76px}
 
 /* ---------- i18n 切換 ---------- */
 
@@ -66,6 +66,8 @@ html[data-lang="zh"] .h2 .zh,html[data-lang="zh"] .hn__t .zh,html[data-lang="zh"
 .section-kicker::before{content:'';width:34px;height:1.5px;background:var(--coral);flex:none}
 html[data-lang="zh"] .section-kicker{letter-spacing:.14em}
 .hero h1{font-family:var(--font-display);font-weight:600;font-size:clamp(38px,5.4vw,68px);line-height:1.05;letter-spacing:-.015em}
+/* 中文版大標：張佑宇（Alex Chang）——中文語境裡大家也叫 Alex，括號內縮小一級 */
+.hero h1 .h1-alt{font-size:.5em;font-weight:500;color:var(--ink-soft);letter-spacing:0;white-space:nowrap;margin-left:.04em}
 .hero__zhname{font-family:var(--font-zh);font-weight:600;font-size:clamp(22px,2.6vw,32px);color:var(--ink-soft);margin-top:8px;letter-spacing:.35em}
 .hero__chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
 .hchip{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;border-radius:999px;padding:7px 16px;
@@ -251,13 +253,6 @@ body.hfull-open .honors__toggle .chev{transform:rotate(180deg)}
   .reveal,.tnode{opacity:1!important;transform:none!important;transition:none}
   .tnode--now.in::before,.hn::after{animation:none}
 }
-/* ---------- 嵌入 Wix 時（Option B）：保留自帶 nav 與語言鈕、原版面（僅連結導父頁）---------- */
-.framed .mobile-menu{position:fixed;top:0;left:0;right:0;bottom:auto;height:auto;min-height:0;justify-content:flex-start;gap:16px;padding:80px 24px 56px}
-/* 嵌入時：框高>內容 → footer 下方的空白以深色填滿（與 footer 同色），消除中英留白差異 */
-.tailfill{display:none}
-.framed body{display:flex;flex-direction:column;min-height:100vh}
-.framed .tailfill{display:block;flex:1 0 auto;background:var(--night)}
-/* 2026-12 全站統一：桌機導覽列 ≤1100px 改漢堡選單（原本各頁 640/820/900 不一，961–1180px 會斷行） */
 
 /* 2026-12 A 方向減法：章節小標改句首大寫、收字距（全大寫寬字距只留首屏 hero kicker） */
 .section-kicker{font-size:14px;letter-spacing:.02em;text-transform:none;font-weight:600}
@@ -337,15 +332,15 @@ body.hfull-open .honors__toggle .chev{transform:rotate(180deg)}
 }
 </script>
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
-<link rel="stylesheet" href="chrome.css?v=20261219b">
-<link rel="stylesheet" href="i18n.css?v=20261219b">
+<link rel="stylesheet" href="chrome.css?v=20261219c">
+<link rel="stylesheet" href="i18n.css?v=20261219c">
 <link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/pi.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/pi.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/pi.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
-<script src="i18n.js?v=20261219b"></script>
-<script src="chrome.js?v=20261219b" defer></script>
+<script src="i18n.js?v=20261219c"></script>
+<script src="chrome.js?v=20261219c" defer></script>
 <!-- /elab:head -->
 </head>
 <body>
@@ -383,8 +378,8 @@ body.hfull-open .honors__toggle .chev{transform:rotate(180deg)}
 <header class="hero">
   <div>
     <p class="section-kicker"><span class="en">Principal Investigator</span><span class="zh">實驗室主持人</span></p>
-    <h1>Alex Yu-Yu Chang</h1>
-    <div class="hero__zhname">張佑宇</div>
+    <h1><span class="en">Alex Yu-Yu Chang</span><span class="zh">張佑宇<span class="h1-alt" lang="en">（Alex Chang）</span></span></h1>
+    <div class="hero__zhname en" lang="zh-Hant">張佑宇</div>
     <div class="hero__chips">
       <span class="hchip"><span class="en">Professor</span><span class="zh">教授</span></span>
       <span class="hchip"><span class="en">Director · IMBA</span><span class="zh">國經所 所長</span></span>
@@ -540,44 +535,8 @@ body.hfull-open .honors__toggle .chev{transform:rotate(180deg)}
   </div>
 </footer>
 <!-- /elab:footer -->
-<div class="tailfill" aria-hidden="true"></div>
 
 <script>
-/* ============ 嵌入 Wix iframe 時：站內連結改導父頁對應 Wix 頁面 ============ */
-(function(){
-  if(window.top===window.self)return;
-  document.documentElement.classList.add('framed');
-  /* D40 母站收束：被嵌入（Wix 舊頁）→ 把外層整頁帶去子網域直出版。?embed=1 豁免（測試/合法嵌入）。
-     外層沙箱若禁止自動導航則靜默失敗 → 1.2s 後浮出前往連結（使用者點擊導航必被允許）。 */
-  var _leaf=location.pathname.split('/').pop()||'index.html';
-  var _full='https://lab.entrepreneurship-lab.com/'+(_leaf==='index.html'?'':_leaf);
-  if(!/[?&]embed=1(?:&|$)/.test(location.search)){
-    try{window.top.location.replace(_full);}catch(e){}
-    setTimeout(function(){
-      var b=document.createElement('a');
-      b.href=_full;b.target='_top';b.textContent='Open the full experience ↗';
-      b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;display:block;text-align:center;padding:11px 16px;background:#182A44;color:#F6F1E7;font:600 12.5px/1.4 "Space Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none';
-      document.body.appendChild(b);
-    },1200);
-  }
-  const MAP={'index.html':'https://www.entrepreneurship-lab.com/',
-             'publications.html':'https://www.entrepreneurship-lab.com/publications',
-             'pi.html':'https://www.entrepreneurship-lab.com/principal-investigator',
-             'grants.html':'https://www.entrepreneurship-lab.com/research',
-             'contact.html':'https://www.entrepreneurship-lab.com/contact','people.html':'https://lab.entrepreneurship-lab.com/people.html','alumni.html':'https://lab.entrepreneurship-lab.com/alumni.html'};
-  document.querySelectorAll('a[href]').forEach(a=>{
-    const base=(a.getAttribute('href')||'').split('#')[0].split('?')[0];
-    if(MAP[base]){a.setAttribute('href',MAP[base]);a.setAttribute('target','_top');}
-  });
-})();
-/* ---------- 嵌入 Wix 時回報自身高度 → HtmlComponent 自動調高 ---------- */
-(function(){
-  if(window.parent===window)return;
-  function report(){try{window.parent.postMessage({elabHeight:Math.ceil(document.documentElement.scrollHeight)},'https://www.entrepreneurship-lab.com');}catch(e){}}
-  addEventListener('load',report);addEventListener('resize',report);
-  if(window.ResizeObserver){try{new ResizeObserver(report).observe(document.body);}catch(e){}}
-  [400,1000,2200,4000].forEach(t=>setTimeout(report,t));
-})();
 
 /* ---------- 語言切換 ---------- */
 /* 語言切換、?lang= 深連結由共用的 i18n.js 處理；這裡只負責切換後重算版位 */
@@ -634,7 +593,7 @@ function check(){
 /* 嵌入 Wix 時：iframe 的 innerHeight=整框高（vh 檢查會「載入即全亮」）、且捲動發生在
    母頁（iframe 永不觸發 scroll）→ 改用 IntersectionObserver：它以「訪客實際螢幕」
    （頂層視窗）計算可視，跨 iframe 有效 → 漸進亮起/珊瑚線生長效果完整恢復。 */
-const useIO=document.documentElement.classList.contains('framed') && 'IntersectionObserver' in window;
+const useIO=false;  /* 原本只在嵌入 Wix 時啟用；嵌入模式已於 2026-12 移除 */
 window.__useIO=useIO;
 let last=0;
 addEventListener('scroll',()=>{const n=performance.now();if(n-last>70){last=n;if(!useIO)check();}},{passive:true});

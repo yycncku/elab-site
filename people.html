@@ -136,8 +136,6 @@ html.presweep .card--sr .card__figure::after{animation:none!important} /* 暫存
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.33,1,.68,1),transform .8s cubic-bezier(.33,1,.68,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal,.card{opacity:1;transform:none}}
-.framed .mobile-menu{position:fixed;top:0;left:0;right:0;bottom:auto;height:auto;min-height:0;justify-content:flex-start;gap:16px;padding:80px 24px 56px}
-/* 2026-12 全站統一：桌機導覽列 ≤1100px 改漢堡選單（原本各頁 640/820/900 不一，961–1180px 會斷行） */
 
 /* 2026-12 A 方向減法：章節小標改句首大寫、收字距（全大寫寬字距只留首屏 hero kicker） */
 .section-kicker{font-size:14px;letter-spacing:.02em;text-transform:none;font-weight:600}
@@ -173,12 +171,12 @@ html.presweep .card--sr .card__figure::after{animation:none!important} /* 暫存
 }
 </script>
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
-<link rel="stylesheet" href="chrome.css?v=20261219b">
-<link rel="stylesheet" href="i18n.css?v=20261219b">
+<link rel="stylesheet" href="chrome.css?v=20261219c">
+<link rel="stylesheet" href="i18n.css?v=20261219c">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
-<script src="i18n.js?v=20261219b"></script>
-<script src="chrome.js?v=20261219b" defer></script>
+<script src="i18n.js?v=20261219c"></script>
+<script src="chrome.js?v=20261219c" defer></script>
 <!-- /elab:head -->
 </head>
 <body>
@@ -266,22 +264,6 @@ html.presweep .card--sr .card__figure::after{animation:none!important} /* 暫存
 
 <script src="members-core.js"></script>
 <script>
-/* ============ 嵌入 Wix 時：站內連結導父頁 + D40 自我轉向 ============ */
-(function(){
-  if(window.top===window.self)return;
-  document.documentElement.classList.add('framed');
-  var _leaf=location.pathname.split('/').pop()||'index.html';
-  var _full='https://lab.entrepreneurship-lab.com/'+(_leaf==='index.html'?'':_leaf);
-  if(!/[?&]embed=1(?:&|$)/.test(location.search)){
-    try{window.top.location.replace(_full);}catch(e){}
-    setTimeout(function(){
-      var b=document.createElement('a');
-      b.href=_full;b.target='_top';b.textContent='Open the full experience ↗';
-      b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;display:block;text-align:center;padding:11px 16px;background:#182A44;color:#F6F1E7;font:600 12.5px/1.4 "Space Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none';
-      document.body.appendChild(b);
-    },1200);
-  }
-})();
 
 
 /* ============ reveal ============ */

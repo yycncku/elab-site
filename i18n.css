@@ -16,27 +16,55 @@ html[data-lang="zh"] .enonly{display:none!important}
 
 /* ---------- 字體：逐字退回 ----------
    英文字體在前、中文字體在後：同一句話裡英文字母與數字用網站的英文字體，
-   中文字用 Noto。標題明體、內文與介面黑體（identity/README.md）。 */
+   中文字用 Noto。標題明體、內文與介面黑體（identity/README.md）。
+   最後幾個是網頁字體沒載到時的系統字體（macOS 蘋方／宋體、Windows 微軟正黑體）。 */
 :root{
-  --font-display:'Fraunces','Noto Serif TC',Georgia,serif;
-  --font-tech:'Space Grotesk','Noto Sans TC',system-ui,sans-serif;
-  --font-mono:'Space Mono','Noto Sans TC',ui-monospace,monospace;
-  --font-zh:'Fraunces','Noto Serif TC',Georgia,serif;   /* 既有規則沿用的名稱：中文標題 */
-  --zh-track:.04em;        /* 中文標籤、按鈕的字距上限 .08em；一般 .04em */
-  --zh-leading:1.85;       /* 中文內文行高 */
+  --font-display:'Fraunces','Noto Serif TC',Georgia,'Songti TC','Microsoft JhengHei',serif;
+  --font-tech:'Space Grotesk','Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;
+  --font-mono:'Space Mono','Noto Sans TC','PingFang TC','Microsoft JhengHei',ui-monospace,monospace;
+  --font-zh:var(--font-display);   /* 既有規則沿用的名稱：中文標題 */
 }
 .zh,.zhonly{font-family:inherit}
 
-/* ---------- 中文排版 ---------- */
+/* ---------- 中文排版 ----------
+   原則：只調中文字本身，不動版面。同一個元素切到英文時維持原設計；
+   留在中文版裡的英文內容（成員簡介、論文題目）也不受影響。 */
 html[data-lang="zh"]{
   font-synthesis-style:none;   /* Noto 沒有斜體，不讓瀏覽器硬把中文壓斜 */
-  line-break:strict;
+  line-break:strict;           /* 標點不落在行首 */
 }
-html[data-lang="zh"] body{line-height:1.75}
+
+/* 行高：中文字填滿整個字框，需要比英文鬆。目標 = 字級 + 12px
+  （16px → 1.75、14px → 1.86；字越小比例越大），原設計已經更鬆的維持原設計。 */
+html[data-lang="zh"] :is(p,li,dd,blockquote,figcaption) > :is(.zh,.zhonly){line-height:calc(1em + 12px)}
+
+/* 標題：英文大標用的負字距在中文會讓筆畫相黏 → 回到微正；多行時行距不低於 1.28 */
+html[data-lang="zh"] :is(h1,h2,h3,h4) :is(.zh,.zhonly),
+html[data-lang="zh"] :is(h1,h2,h3,h4):is(.zh,.zhonly){letter-spacing:.01em}
+html[data-lang="zh"] :is(h1,h2,h3,h4) > :is(.zh,.zhonly){line-height:1.28}
 html[data-lang="zh"] :is(h1,h2,h3,h4){text-wrap:balance}
+
+/* 標籤字距：英文大寫標籤的寬字距（.14–.3em）套在中文上會散掉 → 上限 .08em */
+html[data-lang="zh"] :is(.section-kicker,.hero__badge,.stat__label,.gallery__hint,.clabel,.flabel) :is(.zh,.zhonly),
+html[data-lang="zh"] :is(.section-kicker,.hero__badge,.stat__label,.gallery__hint,.clabel,.flabel):is(.zh,.zhonly){letter-spacing:.08em}
+
+/* 最小字級：中文筆畫多，小於 12px 難以辨認（只作用在單純的 <span class="zh">） */
+html[data-lang="zh"] [class="zh"]{font-size:max(1em,12px)}
+
+/* 斷行：內文避免最後一行只剩一兩個字；置中的引言讓各行長度接近 */
 html[data-lang="zh"] :is(p,li,dd,blockquote){text-wrap:pretty}
-/* 中文裡的英文原文內容，維持英文的斷行與字距 */
+html[data-lang="zh"] :is(.hero__sub,.cta__sub,.phead__lead,.chead__lead,.lost__lead){text-wrap:balance}
+
+/* 中文裡的英文原文內容，維持英文的斷行 */
 html[data-lang="zh"] [lang="en"]{line-break:auto}
+
+/* 標題句點：識別系統的珊瑚紅「點」。中文句號「。」是空心圈、左右還帶半格空白，
+   放在大標會像另一個符號 → 畫成實心點（文字仍是「。」，複製與螢幕報讀不變）。 */
+html[data-lang="zh"] :is(.zh,.zhonly) > .h1-dot{
+  display:inline-block;width:.17em;height:.17em;margin-left:.07em;border-radius:50%;
+  background:var(--coral,#E4572E);color:transparent;overflow:hidden;white-space:nowrap;
+  letter-spacing:0;line-height:1;vertical-align:baseline;user-select:none;
+}
 
 /* ---------- 切換時的淡入（訪客設定減少動態時不出現） ---------- */
 @keyframes elabLangIn{from{opacity:.3}to{opacity:1}}

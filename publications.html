@@ -146,14 +146,6 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
   .pub__meta{padding-left:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-/* ---------- 嵌入 Wix 時（Option B）：保留自帶 nav 與原版面（僅連結導父頁）---------- */
-/* 嵌入時 iframe 很高 → 手機選單改頂部緊湊面板（否則 fixed 撐滿高框、選項被拉開）*/
-.framed .mobile-menu{position:fixed;top:0;left:0;right:0;bottom:auto;height:auto;min-height:0;justify-content:flex-start;gap:16px;padding:80px 24px 56px}
-/* 嵌入時：框高>內容 → footer 下方空白以深色填滿（消除留白差異）*/
-.tailfill{display:none}
-.framed body{display:flex;flex-direction:column;min-height:100vh}
-.framed .tailfill{display:block;flex:1 0 auto;background:var(--night)}
-/* 2026-12 全站統一：桌機導覽列 ≤1100px 改漢堡選單（原本各頁 640/820/900 不一，961–1180px 會斷行） */
 
 /* 2026-12 A 方向減法：章節小標改句首大寫、收字距（全大寫寬字距只留首屏 hero kicker） */
 .section-kicker{font-size:14px;letter-spacing:.02em;text-transform:none;font-weight:600}
@@ -193,12 +185,12 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 }
 </script>
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
-<link rel="stylesheet" href="chrome.css?v=20261219b">
-<link rel="stylesheet" href="i18n.css?v=20261219b">
+<link rel="stylesheet" href="chrome.css?v=20261219c">
+<link rel="stylesheet" href="i18n.css?v=20261219c">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
-<script src="i18n.js?v=20261219b"></script>
-<script src="chrome.js?v=20261219b" defer></script>
+<script src="i18n.js?v=20261219c"></script>
+<script src="chrome.js?v=20261219c" defer></script>
 <!-- /elab:head -->
 </head>
 <body>
@@ -280,44 +272,8 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
   </div>
 </footer>
 <!-- /elab:footer -->
-<div class="tailfill" aria-hidden="true"></div>
 
 <script>
-/* ============ 嵌入 Wix iframe 時：站內連結改導父頁對應 Wix 頁面 ============ */
-(function(){
-  if(window.top===window.self)return;
-  document.documentElement.classList.add('framed');
-  /* D40 母站收束：被嵌入（Wix 舊頁）→ 把外層整頁帶去子網域直出版。?embed=1 豁免（測試/合法嵌入）。
-     外層沙箱若禁止自動導航則靜默失敗 → 1.2s 後浮出前往連結（使用者點擊導航必被允許）。 */
-  var _leaf=location.pathname.split('/').pop()||'index.html';
-  var _full='https://lab.entrepreneurship-lab.com/'+(_leaf==='index.html'?'':_leaf);
-  if(!/[?&]embed=1(?:&|$)/.test(location.search)){
-    try{window.top.location.replace(_full);}catch(e){}
-    setTimeout(function(){
-      var b=document.createElement('a');
-      b.href=_full;b.target='_top';b.textContent='Open the full experience ↗';
-      b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;display:block;text-align:center;padding:11px 16px;background:#182A44;color:#F6F1E7;font:600 12.5px/1.4 "Space Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none';
-      document.body.appendChild(b);
-    },1200);
-  }
-  const MAP={'index.html':'https://www.entrepreneurship-lab.com/',
-             'publications.html':'https://www.entrepreneurship-lab.com/publications',
-             'pi.html':'https://www.entrepreneurship-lab.com/principal-investigator',
-             'grants.html':'https://www.entrepreneurship-lab.com/research',
-             'contact.html':'https://www.entrepreneurship-lab.com/contact','people.html':'https://lab.entrepreneurship-lab.com/people.html','alumni.html':'https://lab.entrepreneurship-lab.com/alumni.html'};
-  document.querySelectorAll('a[href]').forEach(a=>{
-    const base=(a.getAttribute('href')||'').split('#')[0].split('?')[0];
-    if(MAP[base]){a.setAttribute('href',MAP[base]);a.setAttribute('target','_top');}
-  });
-})();
-/* 嵌入 Wix 時回報自身高度 → HtmlComponent 自動調高 */
-(function(){
-  if(window.parent===window)return;
-  function report(){try{window.parent.postMessage({elabHeight:Math.ceil(document.documentElement.scrollHeight)},'https://www.entrepreneurship-lab.com');}catch(e){}}
-  addEventListener('load',report);addEventListener('resize',report);
-  if(window.ResizeObserver){try{new ResizeObserver(report).observe(document.body);}catch(e){}}
-  [400,1000,2200,4000].forEach(t=>setTimeout(report,t));
-})();
 /* 篩選列 sticky 位置跟著導覽列實高（手機漢堡列較高，寫死 57px 會被蓋住上緣）*/
 (function(){
   const nav=document.querySelector('.nav'),tb=document.querySelector('.toolbar');
