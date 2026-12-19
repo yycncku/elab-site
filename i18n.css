@@ -1,0 +1,44 @@
+/* ============================================================
+   i18n.css — E-LAB 語言顯示規則與中文排版系統（雙語第一階段，2026-12）
+   語言狀態：<html data-lang="en|zh">（由各頁 <head> 內嵌程式在繪製前設定）
+
+   寫法：每段文字放兩份
+     <span class="en">People</span><span class="zh">團隊</span>
+   只在單一語言出現的內容用 .enonly / .zhonly
+   留在中文版裡的英文（專有名詞、原文內容）加 lang="en"
+   ============================================================ */
+
+/* ---------- 顯示規則 ---------- */
+html[data-lang="en"] .zh,
+html[data-lang="en"] .zhonly,
+html[data-lang="zh"] .en,
+html[data-lang="zh"] .enonly{display:none!important}
+
+/* ---------- 字體：逐字退回 ----------
+   英文字體在前、中文字體在後：同一句話裡英文字母與數字用網站的英文字體，
+   中文字用 Noto。標題明體、內文與介面黑體（identity/README.md）。 */
+:root{
+  --font-display:'Fraunces','Noto Serif TC',Georgia,serif;
+  --font-tech:'Space Grotesk','Noto Sans TC',system-ui,sans-serif;
+  --font-mono:'Space Mono','Noto Sans TC',ui-monospace,monospace;
+  --font-zh:'Fraunces','Noto Serif TC',Georgia,serif;   /* 既有規則沿用的名稱：中文標題 */
+  --zh-track:.04em;        /* 中文標籤、按鈕的字距上限 .08em；一般 .04em */
+  --zh-leading:1.85;       /* 中文內文行高 */
+}
+.zh,.zhonly{font-family:inherit}
+
+/* ---------- 中文排版 ---------- */
+html[data-lang="zh"]{
+  font-synthesis-style:none;   /* Noto 沒有斜體，不讓瀏覽器硬把中文壓斜 */
+  line-break:strict;
+}
+html[data-lang="zh"] body{line-height:1.75}
+html[data-lang="zh"] :is(h1,h2,h3,h4){text-wrap:balance}
+html[data-lang="zh"] :is(p,li,dd,blockquote){text-wrap:pretty}
+/* 中文裡的英文原文內容，維持英文的斷行與字距 */
+html[data-lang="zh"] [lang="en"]{line-break:auto}
+
+/* ---------- 切換時的淡入（訪客設定減少動態時不出現） ---------- */
+@keyframes elabLangIn{from{opacity:.3}to{opacity:1}}
+html.lang-switching body{animation:elabLangIn .18s ease-out}
+@media (prefers-reduced-motion:reduce){html.lang-switching body{animation:none}}

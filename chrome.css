@@ -1,0 +1,106 @@
+/* ============================================================
+   chrome.css — E-LAB 全站共用：導覽列、手機選單、語言切換鈕
+   九頁共用同一份；各頁內嵌樣式不再定義這些元件。
+   導覽列的 HTML 由 wix-automation/scripts/site_chrome.py 寫入各頁。
+   ============================================================ */
+
+/* ---------- 導覽列 ---------- */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px clamp(20px,4vw,56px);
+  background:rgba(246,241,231,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--line,rgba(24,42,68,.14));
+}
+/* 首頁：頁面頂端透明，捲動後才出現底色 */
+.nav--overlay{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;transition:background .35s,box-shadow .35s}
+.nav--overlay.scrolled{background:rgba(246,241,231,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line,rgba(24,42,68,.14))}
+
+/* 字標：頁面頂端含電碼條（≥40px），捲動後收成不含電碼條 */
+.nav__brand{display:flex;align-items:flex-start;flex:none;height:44px;overflow:hidden;text-decoration:none;color:var(--ink,#182A44);transition:height .35s ease}
+.nav__logo{display:block;height:44px;width:auto;color:var(--ink,#182A44);transition:height .35s ease}
+.nav__logo .brand-dot{transform-box:fill-box;transform-origin:center;animation:dotBeat 1.6s ease-in-out infinite}
+.nav__logo .brand-strip{transition:opacity .25s ease}
+.nav.brand-compact .nav__brand{height:26px}
+.nav.brand-compact .nav__logo{height:33px}
+.nav.brand-compact .nav__logo .brand-strip{opacity:0}
+@keyframes dotBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+
+.nav__right{display:flex;align-items:center;gap:clamp(12px,2vw,26px);min-width:0}
+.nav__links{display:flex;align-items:center;gap:clamp(12px,2vw,26px);list-style:none;margin:0;padding:0}
+/* 上下留白加大可點範圍（約 43px），負邊界抵銷，不撐高導覽列 */
+.nav__links a{
+  display:block;padding:13px 0;margin:-13px 0;white-space:nowrap;
+  text-decoration:none;color:var(--ink-soft,#41546F);
+  font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  transition:color .2s;
+}
+.nav__links a:hover,.nav__links a[aria-current]{color:var(--text-red,#C2410C)}
+html[data-lang="zh"] .nav__links a{font-size:14px;letter-spacing:.08em;text-transform:none}
+
+.nav__toggle{display:none;flex:none;background:none;border:0;cursor:pointer;padding:10px;margin-right:-10px;z-index:102}
+.nav__toggle span{display:block;width:24px;height:2px;background:var(--ink,#182A44);margin:5px 0;transition:transform .3s,opacity .3s}
+.nav__toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav__toggle.open span:nth-child(2){opacity:0}
+.nav__toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.nav a:focus-visible,.nav button:focus-visible,.mobile-menu a:focus-visible,.mobile-menu button:focus-visible{
+  outline:2px solid var(--text-red,#C2410C);outline-offset:4px;border-radius:6px;
+}
+
+/* ---------- 語言切換鈕（地球膠囊） ---------- */
+.langtoggle{
+  position:relative;flex:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  border:1.5px solid var(--ink,#182A44);border-radius:999px;background:none;color:var(--ink,#182A44);
+  font-family:var(--font-tech);font-size:12px;font-weight:700;letter-spacing:.08em;line-height:1.5;
+  padding:7px 15px;
+  transition:background .25s,color .25s,transform .25s;
+}
+.langtoggle::after{content:'';position:absolute;inset:-6px -4px}   /* 觸控範圍補到 44px 高 */
+.langtoggle .globe{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+@media (hover:hover){.langtoggle:hover{background:var(--ink,#182A44);color:var(--paper,#F6F1E7);transform:translateY(-1px)}}
+.langtoggle:active{background:var(--ink,#182A44);color:var(--paper,#F6F1E7)}
+
+/* ---------- 語言切換鈕（備選：EN｜中文 兩格）。預覽用，定案後只留一種 ---------- */
+.langseg{display:none;flex:none;border:1.5px solid var(--ink,#182A44);border-radius:999px;padding:2px}
+.langseg button{
+  position:relative;cursor:pointer;border:0;border-radius:999px;background:none;color:var(--ink,#182A44);
+  font-family:var(--font-tech);font-size:12px;font-weight:700;letter-spacing:.06em;line-height:1.5;
+  padding:5px 12px;transition:background .2s,color .2s;
+}
+.langseg button::after{content:'';position:absolute;inset:-8px 0}
+.langseg button[aria-pressed="true"]{background:var(--ink,#182A44);color:var(--paper,#F6F1E7)}
+html.sw-seg .langseg{display:inline-flex}
+html.sw-seg .langtoggle{display:none}
+
+/* ---------- 手機選單 ---------- */
+.mobile-menu{
+  position:fixed;inset:0;z-index:99;background:var(--paper,#F6F1E7);
+  display:flex;flex-direction:column;justify-content:safe center;align-items:center;
+  gap:clamp(16px,4.2vh,38px);padding:92px 24px 36px;overflow-y:auto;
+  opacity:0;pointer-events:none;visibility:hidden;transition:opacity .35s,visibility 0s .35s;
+}
+.mobile-menu.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .35s}
+.mobile-menu a{
+  font-family:var(--font-display);font-size:clamp(26px,7vw,38px);font-weight:600;line-height:1.15;
+  color:var(--ink,#182A44);text-decoration:none;text-align:center;max-width:92%;
+}
+.mobile-menu a:active,.mobile-menu a[aria-current]{color:var(--text-red,#C2410C)}
+.mobile-menu__lang{margin-top:clamp(6px,1.6vh,18px)}
+
+@media (max-width:1100px){
+  .nav__links{display:none}
+  .nav__toggle{display:block}
+  .nav__right{gap:6px}
+}
+@media (max-width:600px){
+  .nav__brand{height:40px}
+  .nav__logo{height:40px}
+  .nav.brand-compact .nav__brand{height:22px}
+  .nav.brand-compact .nav__logo{height:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  .nav__brand,.nav__logo,.nav__logo .brand-strip,.nav--overlay,.langtoggle,.mobile-menu,.mobile-menu.open{transition:none}
+  .nav__logo .brand-dot{animation:none}
+}
