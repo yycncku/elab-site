@@ -1,14 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-page="/404.html" data-copy="1" data-motion="once">
+<html lang="en" data-lang="en" data-page="/404.html">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁／下一頁回來時以這個分頁最後看到的語言為準。第二階段完成後把 AUTO 改成 true。sw 參數為切換鈕樣式預覽用，定案後移除。 -->
-<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false,t=null;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}try{t=n(sessionStorage.getItem('elab-lang-tab'))}catch(x){}l=b?(t||s||q):(q||s);var w=p.get('sw');if(w)sessionStorage.setItem('elab-sw',w);if(sessionStorage.getItem('elab-sw')==='pill')d.classList.add('sw-pill')}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';try{sessionStorage.setItem('elab-lang-tab',l)}catch(x){}window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
+<!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁／下一頁回來時以這個分頁最後看到的語言為準。第二階段完成後把 AUTO 改成 true。 -->
+<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false,t=null;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}try{t=n(sessionStorage.getItem('elab-lang-tab'))}catch(x){}l=b?(t||s||q):(q||s);}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';try{sessionStorage.setItem('elab-lang-tab',l)}catch(x){}window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
 <style>html[data-lang="en"] .zh,html[data-lang="en"] .zhonly,html[data-lang="zh"] .en,html[data-lang="zh"] .enonly{display:none!important}</style>
 <!-- /elab:lang -->
-<!-- 預覽用：?copy=1–4 選文案、?motion=once|loop 選動態。Alex 選定後，把選中的值寫死在 <html> 上並刪掉這段與頁尾的預覽列。 -->
-<script>(function(){try{var p=new URLSearchParams(location.search),d=document.documentElement,c=p.get('copy'),m=p.get('motion');if(/^[1-4]$/.test(c||''))d.setAttribute('data-copy',c);if(m==='once'||m==='loop')d.setAttribute('data-motion',m)}catch(e){}})();</script>
 <title data-zh="找不到頁面｜E-LAB 成大創業與創新管理實驗室">Page not found 找不到頁面｜E-LAB 成大創業與創新管理實驗室</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="This page could not be found. 找不到這個頁面。E-LAB, NCKU Entrepreneurship &amp; Innovation Management Lab.">
@@ -57,10 +55,8 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 .tx__n{font-family:var(--font-mono);font-size:clamp(11px,1.1vw,13px);line-height:1;letter-spacing:.08em;color:var(--ink-soft)}
 
 /* 發報：點與線依電碼的節奏逐一亮起（一單位 0.11 秒，全長約 5 秒） */
-html[data-motion="once"] .tx__c i{animation:txOn .22s cubic-bezier(.16,1,.3,1) calc(.5s + var(--t) * .11s) forwards}
-html[data-motion="loop"] .tx__c i{animation:txLoop 12s linear calc(.5s + var(--t) * .11s) infinite}
+.tx__c i{animation:txOn .22s cubic-bezier(.16,1,.3,1) calc(.5s + var(--t) * .11s) forwards}
 @keyframes txOn{to{opacity:1}}
-@keyframes txLoop{0%{opacity:.14}1.6%,60%{opacity:1}62%,100%{opacity:.14}}
 
 /* ---------- 文案 ---------- */
 .lost__h{margin-top:clamp(34px,5.4vw,64px);font-family:var(--font-display);font-weight:600;
@@ -74,11 +70,6 @@ html[data-lang="zh"] .stop{margin-left:.1em;vertical-align:-.05em}
 .lost__lead{margin-top:clamp(16px,2vw,24px);max-width:34em;color:var(--ink-soft);font-size:clamp(16px,1.35vw,18px);line-height:1.7}
 html[data-lang="zh"] .lost__lead{max-width:30em;line-height:1.85}
 .lost__code{margin-top:14px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;color:var(--ink-soft)}
-
-/* 四組文案擇一顯示（預覽用；定案後只留一組） */
-[data-c]{display:none}
-html[data-copy="1"] [data-c="1"],html[data-copy="2"] [data-c="2"],
-html[data-copy="3"] [data-c="3"],html[data-copy="4"] [data-c="4"]{display:revert}
 
 /* ---------- 出口 ---------- */
 .exits{margin-top:clamp(28px,3.6vw,42px);display:flex;flex-wrap:wrap;gap:12px}
@@ -111,23 +102,16 @@ html[data-lang="zh"] .exits a{font-size:15px;letter-spacing:.08em;text-transform
 /* ---------- 減少動態：靜態版本（電碼全亮、點不脈動） ---------- */
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important}
-  html[data-motion] .tx__c i{animation:none;opacity:1}
+  .tx__c i{animation:none;opacity:1}
   .stop{animation:none}
 }
 
-/* ---------- 預覽列（只在本機預覽出現；上線前整段刪除） ---------- */
-.pv{position:fixed;left:12px;bottom:12px;z-index:200;display:none;gap:14px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 24px);
-  padding:8px 12px;border-radius:12px;background:var(--paper-3);border:1px solid var(--line);box-shadow:0 8px 24px rgba(24,42,68,.12);
-  font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
-.pv.on{display:flex}
-.pv button{font:inherit;cursor:pointer;min-width:30px;padding:5px 9px;margin-left:4px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink)}
-.pv button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 </style>
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
-<link rel="stylesheet" href="/chrome.css?v=20261219h">
-<link rel="stylesheet" href="/i18n.css?v=20261219h">
-<script src="/i18n.js?v=20261219h"></script>
-<script src="/chrome.js?v=20261219h" defer></script>
+<link rel="stylesheet" href="/chrome.css?v=20261219j">
+<link rel="stylesheet" href="/i18n.css?v=20261219j">
+<script src="/i18n.js?v=20261219j"></script>
+<script src="/chrome.js?v=20261219j" defer></script>
 <!-- /elab:head -->
 </head>
 <body>
@@ -145,7 +129,7 @@ html[data-lang="zh"] .exits a{font-size:15px;letter-spacing:.08em;text-transform
       <li><a href="/grants.html"><span class="en">Projects/Grants</span><span class="zh">研究計畫</span></a></li>
       <li><a href="/contact.html"><span class="en">Contact</span><span class="zh">聯絡</span></a></li>
     </ul>
-    <span class="langseg" role="group" aria-label="Language" data-zh-aria-label="語言"><button type="button" data-lang-set="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang-set="zh" lang="zh-Hant" aria-pressed="false">中文</button></span><button class="langtoggle" type="button" data-lang-toggle aria-label="中文 · Switch to Chinese"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4 4 14 0 18M12 3c-4 4-4 14 0 18"/></svg><span class="en" lang="zh-Hant">中文</span><span class="zh" lang="en">EN</span></button>
+    <span class="langseg" role="group" aria-label="Language" data-zh-aria-label="語言"><button type="button" data-lang-set="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang-set="zh" lang="zh-Hant" aria-pressed="false">中文</button></span>
     <button class="nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -179,21 +163,11 @@ html[data-lang="zh"] .exits a{font-size:15px;letter-spacing:.08em;text-transform
     </div>
 
     <h1 class="lost__h">
-      <span class="en"><span data-c="1">Signal lost</span><span data-c="2">This page pivoted</span><span data-c="3">No product–market fit</span><span data-c="4">Hypothesis not supported</span></span><span class="zh"><span data-c="1">訊號中斷</span><span data-c="2">這一頁 <span lang="en">pivot</span> 了</span><span data-c="3">這裡沒有 <span lang="en">product–market fit</span></span><span data-c="4">假設不成立</span></span><span class="stop" aria-hidden="true"></span><span class="vh"><span class="en">.</span><span class="zh">。</span></span>
+      <span class="en">Signal lost</span><span class="zh">訊號中斷</span><span class="stop" aria-hidden="true"></span><span class="vh"><span class="en">.</span><span class="zh">。</span></span>
     </h1>
 
-    <p class="lost__lead en">
-      <span data-c="1">Nothing is transmitting from this address. The page may have moved, or the link lost a character on its way here.</span>
-      <span data-c="2">It left for a better opportunity and gave no forwarding address. The rest of the lab is still on course.</span>
-      <span data-c="3">We looked for a page to match this address and found no demand. The four below have been validated.</span>
-      <span data-c="4">H1: there is a page at this address. The data disagree. The sample is one visit, yours, but we are fairly confident.</span>
-    </p>
-    <p class="lost__lead zh">
-      <span data-c="1">這個網址目前收不到訊號。頁面可能搬家了，也可能是連結在半路上掉了幾個字。</span>
-      <span data-c="2">它看到更好的機會，沒留新地址就走了。實驗室其他的頁面，都還在原本的路上。</span>
-      <span data-c="3">這個網址對不上任何一頁。下面四個入口，都通過驗證了。</span>
-      <span data-c="4">H1：這個網址有一頁。資料並不支持。樣本只有你這一次造訪，但我們相當有把握。</span>
-    </p>
+    <p class="lost__lead en">Nothing is transmitting from this address. The page may have moved, or the link lost a character on its way here.</p>
+    <p class="lost__lead zh">這個網址目前收不到訊號。頁面可能搬家了，也可能是連結在半路上掉了幾個字。</p>
     <p class="lost__code"><span class="en">Error 404 · Page not found</span><span class="zh">錯誤 404 · 找不到頁面</span></p>
 
     <nav class="exits" aria-label="Ways back" data-zh-aria-label="回到網站">
@@ -233,24 +207,5 @@ html[data-lang="zh"] .exits a{font-size:15px;letter-spacing:.08em;text-transform
 </footer>
 <!-- /elab:footer -->
 
-<!-- 預覽列：只在本機預覽顯示，上線前刪除 -->
-<div class="pv" id="pv" lang="zh-Hant">
-  <span>文案<button data-k="copy" data-v="1">1</button><button data-k="copy" data-v="2">2</button><button data-k="copy" data-v="3">3</button><button data-k="copy" data-v="4">4</button></span>
-  <span>動態<button data-k="motion" data-v="once">發一次</button><button data-k="motion" data-v="loop">循環</button></span>
-</div>
-<script>
-(function(){
-  var pv=document.getElementById('pv'),d=document.documentElement;
-  if(!pv||!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return;
-  pv.classList.add('on');
-  function mark(){pv.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(d.getAttribute('data-'+b.dataset.k)===b.dataset.v));});}
-  pv.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-    var m=b.dataset.k==='motion'?b.dataset.v:d.getAttribute('data-motion');
-    d.setAttribute('data-'+b.dataset.k,b.dataset.v);
-    d.removeAttribute('data-motion');void d.offsetWidth;d.setAttribute('data-motion',m);   /* 重播發報 */
-    mark();});
-  mark();
-})();
-</script>
 </body>
 </html>

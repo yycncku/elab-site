@@ -334,7 +334,7 @@
   var TERMS = {
     role: {
       'Senior Researcher': '資深研究員', 'Lab Manager': '實驗室經理', 'Postdoc Researcher': '博士後研究員',
-      'PhD Candidate': '博士候選人', 'DBA Candidate': 'DBA 候選人', 'PhD Student': '博士生',
+      'PhD Candidate': '博士候選人', 'DBA Candidate': 'DBA 博士候選人', 'PhD Student': '博士生',
       'Master Student': '碩士生', 'Research Assistant': '研究助理', 'Visiting Scholar': '訪問學者',
       'Researcher': '研究員', 'Alumni': '校友'
     },

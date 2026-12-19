@@ -64,7 +64,7 @@ html[data-lang="zh"] .nav__links a{font-size:14px;letter-spacing:.08em;text-tran
 .nav a:focus-visible,.nav button:focus-visible,.mobile-menu a:focus-visible{outline:2px solid var(--text-red,#C2410C);outline-offset:4px;border-radius:6px}
 .nav__links a:focus-visible{outline:0}
 .nav__links a:focus-visible span{outline:2px solid var(--text-red,#C2410C);outline-offset:6px;border-radius:4px}
-.nav .langtoggle:focus-visible,.nav .langseg button:focus-visible{border-radius:999px;outline-offset:3px}
+.nav .langseg button:focus-visible{border-radius:999px;outline-offset:3px}
 
 /* ---------- 語言切換鈕：EN｜中文 兩格（目前語言反白） ---------- */
 .langseg{display:inline-grid;grid-template-columns:1fr 1fr;flex:none;border:1px solid rgba(24,42,68,.55);border-radius:999px;padding:2px}
@@ -83,21 +83,6 @@ html[data-lang="zh"] .langseg [data-lang-set="zh"]{background:var(--ink,#182A44)
   html[data-lang="zh"] .langseg [data-lang-set="en"]:hover{background:rgba(24,42,68,.09)}
 }
 
-/* ---------- 備選樣式：地球膠囊（顯示另一個語言）。網址加 ?sw=pill 預覽；定案後只留一種 ---------- */
-.langtoggle{
-  position:relative;display:none;flex:none;cursor:pointer;min-width:82px;justify-content:center;
-  align-items:center;gap:7px;white-space:nowrap;
-  border:1px solid var(--ink,#182A44);border-radius:999px;background:none;color:var(--ink,#182A44);
-  font-family:var(--font-tech);font-size:12px;font-weight:700;letter-spacing:.08em;line-height:1.5;
-  padding:7px 14px;
-  transition:background .25s,color .25s,transform .25s;
-}
-.langtoggle::after{content:'';position:absolute;inset:-6px -4px}
-.langtoggle .globe{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.4}
-@media (hover:hover){.langtoggle:hover{background:var(--ink,#182A44);color:var(--paper,#F6F1E7);transform:translateY(-1px)}}
-.langtoggle:active{background:var(--ink,#182A44);color:var(--paper,#F6F1E7)}
-html.sw-pill .langtoggle{display:inline-flex}
-html.sw-pill .langseg{display:none}
 
 /* ---------- 手機選單 ---------- */
 .mobile-menu{
@@ -170,12 +155,12 @@ html[data-lang="zh"] .footer__inner{font-size:14px}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .nav__brand,.nav__logo,.nav__logo .brand-strip,.nav--overlay,.langtoggle,.langseg button,.mobile-menu,.mobile-menu.open,.nav__toggle span{transition:none}
+  .nav__brand,.nav__logo,.nav__logo .brand-strip,.nav--overlay,.langseg button,.mobile-menu,.mobile-menu.open,.nav__toggle span{transition:none}
   .nav__logo .brand-dot{animation:none}
 }
 @media print{
   .nav{position:static;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-  .nav__links,.nav__toggle,.langseg,.langtoggle,.mobile-menu,.skip{display:none!important}
+  .nav__links,.nav__toggle,.langseg,.mobile-menu,.skip{display:none!important}
   .reveal,.card{opacity:1!important;transform:none!important}     /* 還沒捲到的內容也要印出來 */
   .footer,.footer *{color:#182A44!important;background:none!important}
 }
