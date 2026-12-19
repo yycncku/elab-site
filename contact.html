@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁回來時以訪客上次的選擇為準。第二階段完成後把 AUTO 改成 true。sw 參數為切換鈕樣式預覽用，定案後移除。 -->
-<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}l=b?(s||q):(q||s);var w=p.get('sw');if(w)sessionStorage.setItem('elab-sw',w);if(sessionStorage.getItem('elab-sw')==='pill')d.classList.add('sw-pill')}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){}}})();</script>
+<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}l=b?(s||q):(q||s);var w=p.get('sw');if(w)sessionStorage.setItem('elab-sw',w);if(sessionStorage.getItem('elab-sw')==='pill')d.classList.add('sw-pill')}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
 <!-- /elab:lang -->
 <title>Contact 聯絡我們｜E-LAB 成大創業與創新管理實驗室</title>
 <!-- canonical 由 i18n.js 依語言寫入（同一個檔案服務中英文兩個網址，不放靜態 canonical） -->
@@ -66,6 +66,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 .ccard__k{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;opacity:.75;margin-bottom:14px;display:flex;align-items:center;gap:9px}
 .ccard__k svg{width:16px;height:16px;stroke:var(--coral);fill:none;stroke-width:1.7}
 .ccard__v{font-family:var(--font-display);font-weight:600;font-size:clamp(19px,1.9vw,23px);line-height:1.3;color:var(--ink);word-break:break-word}
+html[data-lang="zh"] .ccard__v{line-height:1.5}
 .ccard__sub{margin-top:8px;color:var(--ink-soft);font-size:14px;line-height:1.65}
 .ccard__link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:var(--font-tech);font-weight:700;
   font-size:13.5px;letter-spacing:.03em;color:var(--coral);text-decoration:none}
@@ -131,15 +132,15 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 }
 </script>
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
-<link rel="stylesheet" href="chrome.css?v=20261219c">
-<link rel="stylesheet" href="i18n.css?v=20261219c">
+<link rel="stylesheet" href="chrome.css?v=20261219e">
+<link rel="stylesheet" href="i18n.css?v=20261219e">
 <link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/contact.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/contact.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/contact.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
-<script src="i18n.js?v=20261219c"></script>
-<script src="chrome.js?v=20261219c" defer></script>
+<script src="i18n.js?v=20261219e"></script>
+<script src="chrome.js?v=20261219e" defer></script>
 <!-- /elab:head -->
 </head>
 <body>
@@ -174,33 +175,33 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 <!-- /elab:nav -->
 
 <header class="chead">
-  <p class="section-kicker reveal">Contact</p>
-  <h1 class="reveal">Get in touch<span class="h1-dot">.</span></h1>
-  <p class="chead__lead reveal">Questions about our research, collaboration, or joining the lab — we'd be glad to hear from you.</p>
+  <p class="section-kicker reveal"><span class="en">Contact</span><span class="zh">聯絡</span></p>
+  <h1 class="reveal"><span class="en">Get in touch<span class="h1-dot">.</span></span><span class="zh">來聊聊<span class="h1-dot">。</span></span></h1>
+  <p class="chead__lead reveal"><span class="en">Questions about our research, collaboration, or joining the lab — we'd be glad to hear from you.</span><span class="zh">想了解我們的研究、談合作，或是加入實驗室？歡迎來信。</span></p>
 </header>
 
 <main class="cwrap">
   <div class="cgrid">
     <!-- Primary: Email -->
     <a class="ccard ccard--primary reveal" href="mailto:yychang@gs.ncku.edu.tw">
-      <div class="ccard__k"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</div>
+      <div class="ccard__k"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="en">Email</span><span class="zh">電子郵件</span></div>
       <div class="ccard__v"><span>yychang@gs.ncku.edu.tw</span></div>
-      <span class="ccard__link" style="color:var(--coral-soft)">Write to the lab <span class="arr">→</span></span>
+      <span class="ccard__link" style="color:var(--coral-soft)"><span class="en">Write to the lab</span><span class="zh">寫信給我們</span> <span class="arr">→</span></span>
     </a>
 
     <!-- Phone -->
     <div class="ccard reveal d1">
-      <div class="ccard__k"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.1a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7A2 2 0 0 1 22 16.9z"/></svg>Phone</div>
+      <div class="ccard__k"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.1a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7A2 2 0 0 1 22 16.9z"/></svg><span class="en">Phone</span><span class="zh">電話</span></div>
       <div class="ccard__v ccard__mono">(06) 2757575</div>
-      <div class="ccard__sub">ext. 53564 · office hours, weekdays</div>
+      <div class="ccard__sub"><span class="en">ext. 53564 · office hours, weekdays</span><span class="zh">分機 53564 · 平日上班時間</span></div>
     </div>
 
     <!-- Location -->
     <div class="ccard reveal d2">
-      <div class="ccard__k"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Location</div>
-      <div class="ccard__v">Institute of International Management (IMBA), NCKU</div>
-      <div class="ccard__sub">No.1, University Road, East District,<br>Tainan City 701, Taiwan</div>
-      <a class="ccard__link" href="https://www.google.com/maps/search/?api=1&query=National+Cheng+Kung+University%2C+No.1+University+Road%2C+Tainan" target="_blank" rel="noopener">Open in Google Maps <span class="arr">→</span></a>
+      <div class="ccard__k"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="en">Location</span><span class="zh">地點</span></div>
+      <div class="ccard__v"><span class="en">Institute of International Management (IMBA), NCKU</span><span class="zh">成大國際經營管理研究所（IMBA）</span></div>
+      <div class="ccard__sub"><span class="en">No.1, University Road, East District,<br>Tainan City 701, Taiwan</span><span class="zh">701 臺南市東區大學路 1 號</span></div>
+      <a class="ccard__link" href="https://www.google.com/maps/search/?api=1&query=National+Cheng+Kung+University%2C+No.1+University+Road%2C+Tainan" target="_blank" rel="noopener"><span class="en">Open in Google Maps</span><span class="zh">在 Google 地圖開啟</span> <span class="arr">→</span></a>
     </div>
 
     <!-- Lab contact person — CMS-ready；目前無資料→隱藏。未來由端點提供並勾選顯示。 -->

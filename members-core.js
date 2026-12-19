@@ -32,35 +32,42 @@
     return 'https://static.wixstatic.com/media/' + pid + '/v1/fill/w_600,h_750,q_85/p.jpg';
   }
 
+  /* ---------- 雙語：介面用語兩種語言並排輸出（由 i18n.css 決定顯示哪個），切換語言不必重畫 ----------
+     成員姓名、簡介等資料內容目前只有英文（中文簡介為第二階段），標 lang="en"。 */
+  var L = global.ELabLang || { bi: function (a) { return a; }, term: function () { return ''; }, biTerm: function (k, a) { return esc(a); } };
+  function bi(en, zh) { return L.bi(en, zh); }
+
   /* ---------- 卡片 ----------
      SR：連個人頁（對外代表，獨立網址有價值）
      其他：就地展開完整 bio（不跳頁、無獨立網址）        */
+  var MORE = bi('Read more', '閱讀更多'), LESS = bi('Show less', '收合');
   function cardHTML(it) {
     var img = photoUrl(it.photo, it.photoCrop);
     var rl = String(it.role || ''), pg = String(it.program || '');
     var showPg = pg && pg !== 'External' && rl.toUpperCase().indexOf(pg.toUpperCase()) < 0;
     var roleLine = [rl, showPg ? pg : ''].filter(Boolean).join(' · ');
+    var roleLineZh = [L.term('role', rl) || rl, showPg ? (L.term('program', pg) || pg) : ''].filter(Boolean).join(' · ');
     var isSR = it.role === 'Senior Researcher';
 
     var isLM = it.role === 'Lab Manager';
-    var tag = isSR ? '<span class="card__tag">Senior Researcher</span>'
-                   : isLM ? '<span class="card__tag card__tag--lm">Lab Manager</span>'
+    var tag = isSR ? '<span class="card__tag">' + L.biTerm('role', 'Senior Researcher') + '</span>'
+                   : isLM ? '<span class="card__tag card__tag--lm">' + L.biTerm('role', 'Lab Manager') + '</span>'
                    /* Class of 金標僅校友身份顯示：回歸的校友（如 Lea）在 People 頁不掛 */
-                   : (it.status === 'alumni' && it.gradLabel ? '<span class="card__tag card__tag--grad">' + esc(it.gradLabel) + '</span>' : '');
+                   : (it.status === 'alumni' && it.gradLabel ? '<span class="card__tag card__tag--grad">' + L.biTerm('grad', it.gradLabel) + '</span>' : '');
     var figure = '<div class="card__figure' + (img ? '' : ' noimg') + '">' + tag +
-      (img ? '<img src="' + img + '" alt="Portrait of ' + esc(it.name) + '" loading="lazy" decoding="async">' : '') + '</div>';
-    var head = '<div class="card__name">' + esc(it.name) + '</div>' +
-      (roleLine ? '<div class="card__role">' + esc(roleLine) + '</div>' : '');
+      (img ? '<img src="' + img + '" alt="Portrait of ' + esc(it.name) + '" data-zh-alt="' + esc(it.name) + ' 的照片" loading="lazy" decoding="async">' : '') + '</div>';
+    var head = '<div class="card__name" lang="en">' + esc(it.name) + '</div>' +
+      (roleLine ? '<div class="card__role">' + bi(esc(roleLine), esc(roleLineZh)) + '</div>' : '');
     /* Lab Manager 為行政聯絡窗口：卡片顯示 email（mailto 可點；其他角色端點不回傳 email）*/
     var mail = (isLM && it.email) ? '<a class="card__mail" href="mailto:' + esc(it.email) +
-      '" aria-label="Email ' + esc(it.name) + '">&#9993;&nbsp;' + esc(it.email) + '</a>' : '';
-    var blurb = it.blurb ? '<div class="card__blurb">' + esc(it.blurb) + '</div>' : '';
+      '" aria-label="Email ' + esc(it.name) + '" data-zh-aria-label="寄信給 ' + esc(it.name) + '">&#9993;&nbsp;' + esc(it.email) + '</a>' : '';
+    var blurb = it.blurb ? '<div class="card__blurb" lang="en">' + esc(it.blurb) + '</div>' : '';
 
     if (isSR && it.showProfile !== false) {
       return '<a class="card card--sr" href="' + PROFILE + encodeURIComponent(it.id) +
-        '" aria-label="View profile of ' + esc(it.name) + '">' + figure +
+        '" aria-label="View profile of ' + esc(it.name) + '" data-zh-aria-label="查看 ' + esc(it.name) + ' 的個人頁">' + figure +
         '<div class="card__body">' + head + blurb +
-        '<div class="card__cta">View profile <span class="arr">&#8594;</span></div></div></a>';
+        '<div class="card__cta"><span class="card__cta-t">' + bi('View profile', '查看個人頁') + '</span> <span class="arr">&#8594;</span></div></div></a>';
     }
 
     var paras = String(it.bio || '').split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
@@ -69,11 +76,11 @@
        （否則等於換個方式把完整 bio 攤開，違反該欄位的原意）*/
     var hasMore = it.showProfile !== false && (paras.length > 0 || hl.length > 0);
     var full = hasMore ? '<div class="card__full">' +
-      paras.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
-      (hl.length ? '<div class="card__hl"><span class="card__hl-k">Highlights</span>' +
-        hl.map(function (h) { return '<div class="card__hl-i">' + esc(h) + '</div>'; }).join('') + '</div>' : '') +
+      paras.map(function (p) { return '<p lang="en">' + esc(p) + '</p>'; }).join('') +
+      (hl.length ? '<div class="card__hl"><span class="card__hl-k">' + bi('Highlights', '亮點') + '</span>' +
+        hl.map(function (h) { return '<div class="card__hl-i" lang="en">' + esc(h) + '</div>'; }).join('') + '</div>' : '') +
       '</div>' : '';
-    var toggle = hasMore ? '<div class="card__cta">Read more <span class="arr">&#8595;</span></div>' : '';
+    var toggle = hasMore ? '<div class="card__cta"><span class="card__cta-t">' + MORE + '</span> <span class="arr">&#8595;</span></div>' : '';
 
     return '<div class="card' + (hasMore ? ' card--x' : '') + (isSR ? ' card--sr' : '') + (isLM ? ' card--lm' : '') + '"' +
       (hasMore ? ' role="button" tabindex="0" aria-expanded="false"' : '') + '>' +
@@ -86,8 +93,8 @@
       if (card.dataset.wired) return;
       card.dataset.wired = '1';
       function setLabel(c, open) {
-        var cta = c.querySelector('.card__cta');
-        if (cta && cta.firstChild) cta.firstChild.textContent = open ? 'Show less ' : 'Read more ';
+        var t = c.querySelector('.card__cta-t');
+        if (t) t.innerHTML = open ? LESS : MORE;
       }
       function toggle() {
         var willOpen = !card.classList.contains('open');

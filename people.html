@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁回來時以訪客上次的選擇為準。第二階段完成後把 AUTO 改成 true。sw 參數為切換鈕樣式預覽用，定案後移除。 -->
-<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}l=b?(s||q):(q||s);var w=p.get('sw');if(w)sessionStorage.setItem('elab-sw',w);if(sessionStorage.getItem('elab-sw')==='pill')d.classList.add('sw-pill')}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){}}})();</script>
+<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}l=b?(s||q):(q||s);var w=p.get('sw');if(w)sessionStorage.setItem('elab-sw',w);if(sessionStorage.getItem('elab-sw')==='pill')d.classList.add('sw-pill')}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
 <!-- /elab:lang -->
 <title>People 團隊成員｜E-LAB 成大創業與創新管理實驗室</title>
 <!-- canonical 由 i18n.js 依語言寫入（同一個檔案服務中英文兩個網址，不放靜態 canonical） -->
@@ -56,6 +56,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 .section-kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--coral);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:12px}
 .section-kicker::before{content:'';width:34px;height:1.5px;background:var(--coral);flex:none}
 .phead h1{font-family:var(--font-display);font-weight:600;font-size:clamp(40px,6vw,76px);line-height:1.04;letter-spacing:-.015em}
+.phead__note{margin-top:14px;font-size:13px;color:var(--ink-soft);opacity:.85}
 .phead__lead{margin-top:18px;color:var(--ink-soft);font-size:16.5px;max-width:600px;line-height:1.75}
 .phead__meta{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
 .pill{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);
@@ -171,12 +172,12 @@ html.presweep .card--sr .card__figure::after{animation:none!important} /* 暫存
 }
 </script>
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
-<link rel="stylesheet" href="chrome.css?v=20261219c">
-<link rel="stylesheet" href="i18n.css?v=20261219c">
+<link rel="stylesheet" href="chrome.css?v=20261219e">
+<link rel="stylesheet" href="i18n.css?v=20261219e">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
-<script src="i18n.js?v=20261219c"></script>
-<script src="chrome.js?v=20261219c" defer></script>
+<script src="i18n.js?v=20261219e"></script>
+<script src="chrome.js?v=20261219e" defer></script>
 <!-- /elab:head -->
 </head>
 <body>
@@ -211,16 +212,17 @@ html.presweep .card--sr .card__figure::after{animation:none!important} /* 暫存
 <!-- /elab:nav -->
 
 <header class="phead">
-  <p class="section-kicker reveal">The crew</p>
-  <h1 class="reveal">The people behind the work<span class="h1-dot">.</span></h1>
-  <p class="phead__lead reveal">Researchers, doctoral candidates and graduate students exploring how entrepreneurs' venturing efforts reshape industries — and the senior researchers who keep collaborating with us from their own campuses.</p>
+  <p class="section-kicker reveal"><span class="en">The crew</span><span class="zh">團隊</span></p>
+  <h1 class="reveal"><span class="en">The people behind the work<span class="h1-dot">.</span></span><span class="zh">研究背後的這群人<span class="h1-dot">。</span></span></h1>
+  <p class="phead__lead reveal"><span class="en">Researchers, doctoral candidates and graduate students exploring how entrepreneurs' venturing efforts reshape industries — and the senior researchers who keep collaborating with us from their own campuses.</span><span class="zh">研究員、博士生與碩士生，一起探索創業家如何改變產業；還有幾位已在各自學校任教、仍持續與我們合作的資深研究員。</span></p>
+  <p class="phead__note zhonly reveal">成員簡介目前以英文呈現，中文版陸續補上。</p>
   <div class="phead__meta reveal" id="pmeta"></div>
 </header>
 
 <main>
   <section class="sect" id="srSection" hidden>
     <div class="sect__head">
-      <h2 class="sect__title">Senior Researchers</h2>
+      <h2 class="sect__title"><span class="en">Senior Researchers</span><span class="zh">資深研究員</span></h2>
       <span class="sect__n" id="srN"></span>
     </div>
     <div class="grid" id="srGrid"></div>
@@ -228,7 +230,7 @@ html.presweep .card--sr .card__figure::after{animation:none!important} /* 暫存
 
   <section class="sect" id="curSection">
     <div class="sect__head">
-      <h2 class="sect__title">Current Lab Members</h2>
+      <h2 class="sect__title"><span class="en">Current Lab Members</span><span class="zh">現任成員</span></h2>
       <span class="sect__n" id="curN"></span>
     </div>
     <div class="grid" id="curGrid"></div>
@@ -285,7 +287,7 @@ function render(list){
   if(!list.length){
     document.getElementById('srSection').hidden=true;
     document.getElementById('curGrid').innerHTML=
-      '<p class="phead__lead">Members are loading. If this persists, please refresh this page in a moment.</p>';
+      '<p class="phead__lead">'+ELabLang.bi('Members are loading. If this persists, please refresh this page in a moment.','成員資料載入中。若一直沒有出現，請稍後重新整理頁面。')+'</p>';
     document.getElementById('curN').textContent='';
     document.getElementById('pmeta').innerHTML='';
     return;
@@ -295,14 +297,14 @@ function render(list){
   const srSec=document.getElementById('srSection');
   if(sr.length){
     document.getElementById('srGrid').innerHTML=sr.map(ELab.cardHTML).join('');
-    document.getElementById('srN').textContent=sr.length+(sr.length>1?' researchers':' researcher');
+    document.getElementById('srN').innerHTML=ELabLang.bi(sr.length+(sr.length>1?' researchers':' researcher'),sr.length+' 位');
     srSec.hidden=false;
   }else srSec.hidden=true;
   document.getElementById('curGrid').innerHTML=cur.map(ELab.cardHTML).join('');
-  document.getElementById('curN').textContent=cur.length+' members';
+  document.getElementById('curN').innerHTML=ELabLang.bi(cur.length+' members',cur.length+' 位成員');
   const nats=new Set(list.map(x=>x.nationality).filter(Boolean));
   document.getElementById('pmeta').innerHTML=
-    `<span class="pill"><b>${list.length}</b> current</span><span class="pill"><b>${nats.size}</b> nationalities</span>`;
+    `<span class="pill"><b>${list.length}</b> ${ELabLang.bi('current','位現任成員')}</span><span class="pill"><b>${nats.size}</b> ${ELabLang.bi('nationalities','個國籍')}</span>`;
   wireReveals();
 }
 

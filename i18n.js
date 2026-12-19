@@ -12,7 +12,10 @@
 
    給各頁程式用的介面（window.ELabLang；注意 window.ELab 是成員卡片的另一支程式）：
      ELabLang.lang              目前語言 'en' | 'zh'
-     ELabLang.t(en, zh)         依目前語言回傳其中一個
+     ELabLang.t(en, zh)         依目前語言回傳其中一個（用在 alert、屬性值等只能放純文字的地方）
+     ELabLang.bi(enHTML, zhHTML)  回傳兩種語言並排的 HTML（程式產生的畫面用這個，切換語言時不必重畫）
+     ELabLang.term(kind, en)    詞彙表：職稱 role／學程 program／國籍 nation／畢業標示 grad 的中文；查不到回傳 ''
+     ELabLang.biTerm(kind, en)  同上，直接回傳並排的 HTML（已轉義）；查不到就只輸出英文原文
      ELabLang.set('zh') / ELabLang.toggle()
      ELabLang.onChange(fn)      語言改變時呼叫 fn(lang)（重繪由程式產生的內容）
      ELabLang.href('people.html')  程式要換頁時用：回傳帶著目前語言的網址
@@ -294,8 +297,52 @@
     }
   }
 
+  /* ---------- 詞彙表（單一來源）----------
+     成員資料（Wix CMS）與各頁程式裡的固定用語 → 中文。查不到時維持英文原文，不硬翻。
+     規則（Alex 2026-12）：人名、來源學校名稱維持英文；有通用中文名的國家翻成中文。
+     完整對照與待確認項目：wix-automation/BILINGUAL_GLOSSARY.xlsx */
+  var TERMS = {
+    role: {
+      'Senior Researcher': '資深研究員', 'Lab Manager': '實驗室經理', 'Postdoc Researcher': '博士後研究員',
+      'PhD Candidate': '博士候選人', 'DBA Candidate': 'DBA 候選人', 'PhD Student': '博士生',
+      'Master Student': '碩士生', 'Research Assistant': '研究助理', 'Visiting Scholar': '訪問學者',
+      'Researcher': '研究員', 'Alumni': '校友'
+    },
+    program: {
+      'IMBA PhD': 'IMBA 博士班', 'Creative Industries Design': '創意產業設計研究所',
+      'Dept. of Business Administration': '企業管理學系', 'Statistics': '統計學系'
+    },
+    nation: {
+      'Taiwan': '臺灣', 'Thailand': '泰國', 'Indonesia': '印尼', 'Vietnam': '越南', 'India': '印度',
+      'Nepal': '尼泊爾', 'Mongolia': '蒙古', 'Germany': '德國', 'France': '法國', 'Austria': '奧地利',
+      'Hungary': '匈牙利', 'United States': '美國', 'USA': '美國', 'United Kingdom': '英國', 'UK': '英國',
+      'Japan': '日本', 'South Korea': '韓國', 'Korea': '韓國', 'China': '中國', 'Hong Kong': '香港',
+      'Malaysia': '馬來西亞', 'Singapore': '新加坡', 'Philippines': '菲律賓', 'Myanmar': '緬甸',
+      'Cambodia': '柬埔寨', 'Laos': '寮國', 'Bangladesh': '孟加拉', 'Pakistan': '巴基斯坦',
+      'Sri Lanka': '斯里蘭卡', 'Russia': '俄羅斯', 'Poland': '波蘭', 'Czech Republic': '捷克',
+      'Netherlands': '荷蘭', 'Spain': '西班牙', 'Italy': '義大利', 'Turkey': '土耳其',
+      'Canada': '加拿大', 'Mexico': '墨西哥', 'Brazil': '巴西', 'Australia': '澳洲'
+    }
+  };
+  function term(kind, en) {
+    var k = String(en == null ? '' : en).trim(), g = TERMS[kind];
+    if (g && Object.prototype.hasOwnProperty.call(g, k)) return g[k];
+    if (kind === 'grad') { var m = /^Class of (\d{4})$/.exec(k); return m ? m[1] + ' 年畢業' : ''; }
+    return '';
+  }
+  function escHtml(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function bi(en, zh) {
+    return zh && zh !== en ? '<span class="en">' + en + '</span><span class="zh">' + zh + '</span>' : String(en);
+  }
+  function biTerm(kind, en) { var z = term(kind, en); return bi(escHtml(en), z ? escHtml(z) : ''); }
+
   window.ELabLang = {
     get lang() { return cur(); },
+    bi: bi, term: term, biTerm: biTerm,
     t: function (en, zh) { return cur() === 'zh' && zh != null ? zh : en; },
     set: set,
     toggle: function () { set(cur() === 'zh' ? 'en' : 'zh'); },

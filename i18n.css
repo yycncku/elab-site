@@ -44,9 +44,12 @@ html[data-lang="zh"] :is(h1,h2,h3,h4):is(.zh,.zhonly){letter-spacing:.01em}
 html[data-lang="zh"] :is(h1,h2,h3,h4) > :is(.zh,.zhonly){line-height:1.28}
 html[data-lang="zh"] :is(h1,h2,h3,h4){text-wrap:balance}
 
-/* 標籤字距：英文大寫標籤的寬字距（.14–.3em）套在中文上會散掉 → 上限 .08em */
-html[data-lang="zh"] :is(.section-kicker,.hero__badge,.stat__label,.gallery__hint,.clabel,.flabel) :is(.zh,.zhonly),
-html[data-lang="zh"] :is(.section-kicker,.hero__badge,.stat__label,.gallery__hint,.clabel,.flabel):is(.zh,.zhonly){letter-spacing:.08em}
+/* 標籤字距：英文大寫標籤的寬字距（.1–.3em）套在中文上會散掉 → 上限 .08em。
+   新增這類標籤時把 class 加進來（量測工具會列出漏掉的）。 */
+html[data-lang="zh"] :is(.section-kicker,.hero__badge,.stat__label,.gallery__hint,.pill,.sect__n,.card__tag,.card__role,
+  .card__hl-k,.ccard__k,.ygroup__n,.count,.rpill,.rhl__k,.rpubs__k,.rrecent__k,.rconnect__k) :is(.zh,.zhonly),
+html[data-lang="zh"] :is(.section-kicker,.hero__badge,.stat__label,.gallery__hint,.pill,.sect__n,.card__tag,.card__role,
+  .card__hl-k,.ccard__k,.ygroup__n,.count,.rpill,.rhl__k,.rpubs__k,.rrecent__k,.rconnect__k):is(.zh,.zhonly){letter-spacing:.08em}
 
 /* 最小字級：中文筆畫多，小於 12px 難以辨認（只作用在單純的 <span class="zh">） */
 html[data-lang="zh"] [class="zh"]{font-size:max(1em,12px)}
@@ -55,8 +58,8 @@ html[data-lang="zh"] [class="zh"]{font-size:max(1em,12px)}
 html[data-lang="zh"] :is(p,li,dd,blockquote){text-wrap:pretty}
 html[data-lang="zh"] :is(.hero__sub,.cta__sub,.phead__lead,.chead__lead,.lost__lead){text-wrap:balance}
 
-/* 中文裡的英文原文內容，維持英文的斷行 */
-html[data-lang="zh"] [lang="en"]{line-break:auto}
+/* 中文裡的英文原文內容，維持英文的斷行與斜體（書目裡的期刊名是斜體） */
+html[data-lang="zh"] [lang="en"]{line-break:auto;font-synthesis-style:auto}
 
 /* 標題句點：識別系統的珊瑚紅「點」。中文句號「。」是空心圈、左右還帶半格空白，
    放在大標會像另一個符號 → 畫成實心點（文字仍是「。」，複製與螢幕報讀不變）。 */

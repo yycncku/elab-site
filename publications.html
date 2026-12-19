@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- elab:lang（由 scripts/site_chrome.py 寫入）語言在畫面繪製前決定：網址 ?lang → 訪客上次的選擇 →（AUTO＝true 時）瀏覽器語言 → 英文；按上一頁回來時以訪客上次的選擇為準。第二階段完成後把 AUTO 改成 true。sw 參數為切換鈕樣式預覽用，定案後移除。 -->
-<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}l=b?(s||q):(q||s);var w=p.get('sw');if(w)sessionStorage.setItem('elab-sw',w);if(sessionStorage.getItem('elab-sw')==='pill')d.classList.add('sw-pill')}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){}}})();</script>
+<script>(function(){var d=document.documentElement,l=null,q=null,s=null,AUTO=false;window.__elabAuto=AUTO;function n(v){v=String(v||'').toLowerCase();return v.indexOf('zh')===0?'zh':(v==='en'||v.indexOf('en-')===0)?'en':null}try{var p=new URLSearchParams(location.search);q=n(p.get('lang'));s=n(localStorage.getItem('elab-lang'));var b=false;try{var e=performance.getEntriesByType('navigation')[0];b=!!e&&e.type==='back_forward'}catch(x){}l=b?(s||q):(q||s);var w=p.get('sw');if(w)sessionStorage.setItem('elab-sw',w);if(sessionStorage.getItem('elab-sw')==='pill')d.classList.add('sw-pill')}catch(x){l=l||q}if(!l)l=(AUTO&&/^zh/i.test(navigator.language||''))?'zh':'en';d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-Hant':'en';window.ELabLang={lang:l,t:function(a,b){return l==='zh'&&b!=null?b:a},set:function(){},toggle:function(){},onChange:function(){},href:function(u){return u},url:function(){return location.href},syncMeta:function(){},bi:function(a,b){return b&&b!==a?'<span class="en">'+a+'</span><span class="zh">'+b+'</span>':String(a)},term:function(){return ''},biTerm:function(k,a){return String(a==null?'':a).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}}})();</script>
 <!-- /elab:lang -->
 <title>Publications 研究著作｜E-LAB 成大創業與創新管理實驗室</title>
 <!-- canonical 由 i18n.js 依語言寫入（同一個檔案服務中英文兩個網址，不放靜態 canonical） -->
@@ -55,6 +55,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 .section-kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--coral);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:12px}
 .section-kicker::before{content:'';width:34px;height:1.5px;background:var(--coral)}
 .phead h1{font-family:var(--font-display);font-weight:600;font-size:clamp(40px,6vw,76px);line-height:1.04;letter-spacing:-.015em}
+.phead__note{margin-top:14px;font-size:13px;color:var(--ink-soft);opacity:.85}
 .phead__meta{margin-top:18px;color:var(--ink-soft);font-size:15px}
 .phead__meta b{color:var(--ink)}
 
@@ -185,12 +186,12 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 }
 </script>
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
-<link rel="stylesheet" href="chrome.css?v=20261219c">
-<link rel="stylesheet" href="i18n.css?v=20261219c">
+<link rel="stylesheet" href="chrome.css?v=20261219e">
+<link rel="stylesheet" href="i18n.css?v=20261219e">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
-<script src="i18n.js?v=20261219c"></script>
-<script src="chrome.js?v=20261219c" defer></script>
+<script src="i18n.js?v=20261219e"></script>
+<script src="chrome.js?v=20261219e" defer></script>
 <!-- /elab:head -->
 </head>
 <body>
@@ -225,21 +226,22 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 <!-- /elab:nav -->
 
 <header class="phead">
-  <p class="section-kicker">Entrepreneurship: The Lab</p>
-  <h1>Publications<span class="h1-dot">.</span></h1>
+  <p class="section-kicker"><span class="en">Entrepreneurship: The Lab</span><span class="zh">創業：實驗室</span></p>
+  <h1><span class="en">Publications<span class="h1-dot">.</span></span><span class="zh">著作<span class="h1-dot">。</span></span></h1>
+  <p class="phead__note zhonly">論文題目與書目以原文呈現（APA 格式）。</p>
 </header>
 
 <div class="toolbar">
   <div class="toolbar__inner">
-    <div class="chips chips--scroll" id="domainChips" role="group" aria-label="Filter by research area">
-      <button class="chip dchip on" data-d="all" aria-pressed="true">All <small id="dAll"></small></button>
-      <button class="chip dchip" data-d="ent" aria-pressed="false">Entrepreneurship <small id="dent"></small></button>
-      <button class="chip dchip" data-d="cur" aria-pressed="false">Curiosity &amp; Creativity <small id="dcur"></small></button>
-      <button class="chip dchip" data-d="org" aria-pressed="false">People &amp; Organizations <small id="dorg"></small></button>
-      <button class="chip dchip" data-d="inn" aria-pressed="false">Innovation &amp; Technology <small id="dinn"></small></button>
-      <button class="chip dchip" data-d="cci" aria-pressed="false">Creative Industries <small id="dcci"></small></button>
+    <div class="chips chips--scroll" id="domainChips" role="group" aria-label="Filter by research area" data-zh-aria-label="依研究領域篩選">
+      <button class="chip dchip on" data-d="all" aria-pressed="true"><span class="en">All</span><span class="zh">全部</span> <small id="dAll"></small></button>
+      <button class="chip dchip" data-d="ent" aria-pressed="false"><span class="en">Entrepreneurship</span><span class="zh">創業家精神</span> <small id="dent"></small></button>
+      <button class="chip dchip" data-d="cur" aria-pressed="false"><span class="en">Curiosity &amp; Creativity</span><span class="zh">好奇心與創造力</span> <small id="dcur"></small></button>
+      <button class="chip dchip" data-d="org" aria-pressed="false"><span class="en">People &amp; Organizations</span><span class="zh">人與組織</span> <small id="dorg"></small></button>
+      <button class="chip dchip" data-d="inn" aria-pressed="false"><span class="en">Innovation &amp; Technology</span><span class="zh">創新與科技</span> <small id="dinn"></small></button>
+      <button class="chip dchip" data-d="cci" aria-pressed="false"><span class="en">Creative Industries</span><span class="zh">文化創意產業</span> <small id="dcci"></small></button>
     </div>
-    <input class="search" id="search" type="search" placeholder="Search author, title, journal…" aria-label="Search publications">
+    <input class="search" id="search" type="search" placeholder="Search author, title, journal…" data-zh-placeholder="搜尋作者、標題、期刊…" aria-label="Search publications" data-zh-aria-label="搜尋著作">
     <span class="count" id="count" aria-live="polite"></span>
   </div>
 </div>
@@ -353,6 +355,8 @@ const safeDoi=u=>/^https:\/\/doi\.org\/[^\s"'<>]+$/.test(String(u||''))?u:'';
 /* 搜尋範圍：引用全文＋索引標籤＋DOI（輸入 SSCI、期刊名、DOI 片段皆可）*/
 PUBS.forEach(p=>{p._hay=(p.c+' '+(p.tags||[]).join(' ')+' '+(p.doi||'')).toLowerCase();});
 let query='', curDomain='all';
+/* 介面用語兩種語言並排輸出（i18n.css 決定顯示哪個），切換語言不必重畫清單 */
+const COPY=ELabLang.bi('Copy citation','複製引用'), COPIED=ELabLang.bi('Copied ✓','已複製 ✓');
 
 function render(){
   const list=document.getElementById('plist');
@@ -367,28 +371,28 @@ function render(){
   years.forEach(y=>{
     const g=document.createElement('section');g.className='ygroup';
     const items=vis.filter(p=>p.y===y);
-    g.innerHTML=`<div class="ygroup__head"><h2 class="ygroup__year">${y}</h2><span class="ygroup__rule"></span><span class="ygroup__n">${items.length} paper${items.length>1?'s':''}</span></div>`;
+    g.innerHTML=`<div class="ygroup__head"><h2 class="ygroup__year">${y}</h2><span class="ygroup__rule"></span><span class="ygroup__n">${ELabLang.bi(items.length+' paper'+(items.length>1?'s':''),items.length+' 篇')}</span></div>`;
     items.forEach(p=>{
       const d=document.createElement('article');d.className='pub';
       const tags=(p.tags||[]).map(t=>`<span class="tag ${tagClass(t)}">${esc(t)}</span>`).join(' ');
       const href=safeDoi(p.doi);
-      const doi=href?`<a class="pub__link" href="${esc(href)}" target="_blank" rel="noopener" aria-label="DOI (opens in new tab)">DOI ↗</a>`:'';
-      d.innerHTML=`<p class="pub__cite">${citeHTML(p.c)}</p>
-        <div class="pub__meta">${tags}${doi}<button class="pub__copy" type="button">Copy citation</button></div>`;
+      const doi=href?`<a class="pub__link" href="${esc(href)}" target="_blank" rel="noopener" aria-label="DOI (opens in new tab)" data-zh-aria-label="DOI（另開新分頁）">DOI ↗</a>`:'';
+      d.innerHTML=`<p class="pub__cite" lang="en">${citeHTML(p.c)}</p>
+        <div class="pub__meta">${tags}${doi}<button class="pub__copy" type="button">${COPY}</button></div>`;
       d.querySelector('.pub__copy').addEventListener('click',e=>{
         const btn=e.currentTarget;
         const text=p.c+(p.doi?' '+p.doi:'');
         (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>{
-          btn.textContent='Copied ✓';btn.classList.add('done');
-          setTimeout(()=>{btn.textContent='Copy citation';btn.classList.remove('done');},1600);
-        }).catch(()=>{prompt('Copy citation:',text);});
+          btn.innerHTML=COPIED;btn.classList.add('done');
+          setTimeout(()=>{btn.innerHTML=COPY;btn.classList.remove('done');},1600);
+        }).catch(()=>{prompt(ELabLang.t('Copy citation:','複製引用：'),text);});
       });
       g.appendChild(d);
     });
     list.appendChild(g);
   });
-  if(!vis.length)list.innerHTML='<p class="empty">No publications match your search.</p>';
-  document.getElementById('count').textContent=`Showing ${vis.length} of ${PUBS.length}`;
+  if(!vis.length)list.innerHTML='<p class="empty">'+ELabLang.bi('No publications match your search.','找不到符合的著作。')+'</p>';
+  document.getElementById('count').innerHTML=ELabLang.bi(`Showing ${vis.length} of ${PUBS.length}`,`共 ${PUBS.length} 篇，顯示 ${vis.length} 篇`);
 }
 
 /* 領域 chips counts（一篇可多屬，故各自累加）*/
