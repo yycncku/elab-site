@@ -1,12 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lab.entrepreneurship-lab.com/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://lab.entrepreneurship-lab.com/pi.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://lab.entrepreneurship-lab.com/people.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://lab.entrepreneurship-lab.com/alumni.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://lab.entrepreneurship-lab.com/publications.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://lab.entrepreneurship-lab.com/grants.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://lab.entrepreneurship-lab.com/contact.html</loc><lastmod>2026-12-13</lastmod></url>
+<!-- 內文已有中文版的頁面（首頁、主持人、研究計畫、聯絡）列出英文與中文兩個網址，並互相標示語言對應。
+     成員與著作頁的內容仍是英文，中文版完成後（第二、三階段）再加。 -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://lab.entrepreneurship-lab.com/</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/?lang=zh</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/pi.html</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/pi.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/pi.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/pi.html"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/pi.html?lang=zh</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/pi.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/pi.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/pi.html"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/people.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lab.entrepreneurship-lab.com/alumni.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lab.entrepreneurship-lab.com/publications.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lab.entrepreneurship-lab.com/grants.html</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/grants.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/grants.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/grants.html"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/grants.html?lang=zh</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/grants.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/grants.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/grants.html"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/contact.html</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/contact.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/contact.html"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/contact.html?lang=zh</loc><lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/contact.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/contact.html"/>
+  </url>
   <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-001</loc><lastmod>2026-08-05</lastmod></url>
   <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-002</loc><lastmod>2026-08-05</lastmod></url>
   <url><loc>https://lab.entrepreneurship-lab.com/researcher.html?m=MEM-005</loc><lastmod>2026-11-17</lastmod></url>

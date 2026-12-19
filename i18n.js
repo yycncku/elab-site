@@ -27,7 +27,8 @@
      data-zh-aria-label / data-zh-placeholder / data-zh-title / data-zh-alt
                                        中文模式下替換的屬性值（英文值照常寫在原屬性）
      <option data-zh="碩士生">Master Student</option>   下拉選項的中文（送出的值不變）
-     <title data-en="…" data-zh="…">   分頁標題
+     <title data-zh="…">               中文模式的分頁標題（英文值就是標籤本身的內容）
+     <meta name="description" content="…" data-zh-content="…">   中文模式的摘要（og:title、og:description 同）
    ============================================================ */
 (function () {
   'use strict';
@@ -147,8 +148,17 @@
     }
     var lang = cur(), zh = lang === 'zh', i;
     root.lang = zh ? 'zh-Hant' : 'en';
+    /* 分頁標題與摘要：有寫中文版（data-zh／data-zh-content）的才替換，英文值取自原本的內容 */
     var t = document.querySelector('title');
-    if (t && t.getAttribute('data-' + lang)) document.title = t.getAttribute('data-' + lang);
+    if (t && t.getAttribute('data-zh')) {
+      if (!t.getAttribute('data-en')) t.setAttribute('data-en', document.title);
+      document.title = t.getAttribute('data-' + lang);
+    }
+    var metas = document.querySelectorAll('meta[data-zh-content]');
+    for (i = 0; i < metas.length; i++) {
+      if (!metas[i].hasAttribute('data-en-content')) metas[i].setAttribute('data-en-content', metas[i].getAttribute('content') || '');
+      metas[i].setAttribute('content', metas[i].getAttribute(zh ? 'data-zh-content' : 'data-en-content'));
+    }
     if (noindex()) return;
     var c = document.querySelector('link[rel="canonical"]');
     if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); }
