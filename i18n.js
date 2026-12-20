@@ -343,7 +343,8 @@
     },
     program: {
       'IMBA PhD': 'IMBA 博士班', 'Creative Industries Design': '創意產業設計研究所',
-      'Dept. of Business Administration': '企業管理學系', 'Statistics': '統計學系'
+      'Dept. of Business Administration': '企業管理學系', 'Statistics': '統計學系',
+      'STUST': '南臺科大'
     },
     nation: {
       'Taiwan': '臺灣', 'Thailand': '泰國', 'Indonesia': '印尼', 'Vietnam': '越南', 'India': '印度',
