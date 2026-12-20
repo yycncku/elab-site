@@ -88,6 +88,10 @@ html[data-lang="zh"] :is(.section-kicker,.hero__badge,.stat__label,.gallery__hin
 html[data-lang="zh"] :is(.section-kicker,.hero__badge,.stat__label,.gallery__hint,.pill,.sect__n,.card__tag,.card__role,
   .card__hl-k,.ccard__k,.ygroup__n,.count,.rpill,.rhl__k,.rpubs__k,.rrecent__k,.rconnect__k,.rcard__chip,.rcard__fliphint):is(.zh,.zhonly){letter-spacing:.08em}
 
+/* 職稱與學程標籤的中文版不強制大寫：裡面可能夾外國校名（例：Johannes Kepler University Linz），
+   全大寫又加寬字距會很難讀。IMBA、ICID、DBA 這些本來就是大寫，不受影響。 */
+html[data-lang="zh"] :is(.card__role,.rpill) :is(.zh,.zhonly){text-transform:none}
+
 /* 最小字級：中文筆畫多，小於 12px 難以辨認（只作用在單純的 <span class="zh">） */
 html[data-lang="zh"] [class="zh"]{font-size:max(1em,12px)}
 

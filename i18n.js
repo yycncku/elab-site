@@ -344,7 +344,9 @@
     program: {
       'IMBA PhD': 'IMBA 博士班', 'Creative Industries Design': '創意產業設計研究所',
       'Dept. of Business Administration': '企業管理學系', 'Statistics': '統計學系',
-      'STUST': '南臺科大'
+      'STUST': '南臺科大',
+      'STUST–JKU Dual Degree': '南臺科大、奧地利 Johannes Kepler University Linz 雙聯學位',
+      'STUST–UPEC Dual Degree': '南臺科大、巴黎第十二大學雙聯學位'
     },
     nation: {
       'Taiwan': '臺灣', 'Thailand': '泰國', 'Indonesia': '印尼', 'Vietnam': '越南', 'India': '印度',
