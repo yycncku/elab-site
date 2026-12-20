@@ -32,7 +32,16 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/people.html?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/people.html"/>
   </url>
-  <url><loc>https://lab.entrepreneurship-lab.com/alumni.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lab.entrepreneurship-lab.com/alumni.html</loc><lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/alumni.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/alumni.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/alumni.html"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/alumni.html?lang=zh</loc><lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/alumni.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/alumni.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/alumni.html"/>
+  </url>
   <url><loc>https://lab.entrepreneurship-lab.com/publications.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://lab.entrepreneurship-lab.com/grants.html</loc><lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/grants.html"/>
