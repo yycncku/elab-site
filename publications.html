@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-page="/publications.html">
+<html lang="en" data-lang="en" data-page="/publications.html" data-zh="1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,13 +9,12 @@
 <style>html[data-lang="en"] .zh,html[data-lang="en"] .zhonly,html[data-lang="zh"] .en,html[data-lang="zh"] .enonly{display:none!important}html.framed .hero{min-height:640px!important}</style>
 <!-- /elab:lang -->
 <title data-zh="研究著作｜E-LAB 成大創業與創新管理實驗室">Publications 研究著作｜E-LAB 成大創業與創新管理實驗室</title>
-<link rel="canonical" href="https://lab.entrepreneurship-lab.com/publications.html">
-<meta name="description" content="Peer-reviewed publications of E-LAB, NCKU Entrepreneurship &amp; Innovation Management Lab, National Cheng Kung University. 成大創業與創新管理實驗室（E-LAB）期刊論文與研究著作。">
-<meta property="og:title" content="Publications 研究著作｜E-LAB 成大創業與創新管理實驗室">
-<meta property="og:description" content="Peer-reviewed publications of E-LAB, NCKU Entrepreneurship &amp; Innovation Management Lab, National Cheng Kung University.">
+<!-- canonical 由 i18n.js 依語言寫入（同一個檔案服務中英文兩個網址，不放靜態 canonical） -->
+<meta name="description" content="Peer-reviewed publications of E-LAB, NCKU Entrepreneurship &amp; Innovation Management Lab, National Cheng Kung University. 成大創業與創新管理實驗室（E-LAB）期刊論文與研究著作。" data-zh-content="成大創業與創新管理實驗室（E-LAB）的期刊論文與研究著作。2022 年以後的論文附有「研究速讀」，用白話說明想問什麼、發現什麼、有什麼用。">
+<meta property="og:title" content="Publications 研究著作｜E-LAB 成大創業與創新管理實驗室" data-zh-content="研究著作｜E-LAB 成大創業與創新管理實驗室">
+<meta property="og:description" content="Peer-reviewed publications of E-LAB, NCKU Entrepreneurship &amp; Innovation Management Lab, National Cheng Kung University." data-zh-content="成大創業與創新管理實驗室（E-LAB）的期刊論文與研究著作。2022 年以後的論文附有「研究速讀」，用白話說明想問什麼、發現什麼、有什麼用。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="E-LAB 成大創業與創新管理實驗室">
-<meta property="og:url" content="https://lab.entrepreneurship-lab.com/publications.html">
 <meta property="og:image" content="https://lab.entrepreneurship-lab.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -119,16 +118,41 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 .tag--esci{color:var(--coral);border-color:rgba(228,87,46,.4);background:rgba(228,87,46,.06)}
 .tag--other{color:var(--ink-soft);border-color:var(--line);background:rgba(24,42,68,.04)}
 .pub__link{
-  font-size:12.5px;letter-spacing:.06em;color:var(--coral);text-decoration:none;font-weight:500;
+  font-size:12.5px;letter-spacing:.06em;color:var(--text-red,#C2410C);text-decoration:none;font-weight:500; /* 2026-12：原本的 --coral 在這個底色上只有 3.3:1 */
 }
 .pub__link,.pub__copy{padding:8px 4px;margin:-8px -4px}
-.pub__link:hover{text-decoration:underline}
+@media (hover:hover){.pub__link:hover{text-decoration:underline}}
 .pub__copy{
   font-size:12.5px;letter-spacing:.06em;color:var(--ink-soft);background:none;border:none;
   cursor:pointer;font-family:var(--font-tech);font-weight:500;
 }
 .pub__copy:hover{color:var(--ink)}
 .pub__copy.done{color:#2E7D46}
+/* 研究速讀（2026-12 第三階段）：每筆書目下方可展開的白話說明。內容來自 wix-automation 的 content/pub_notes.json */
+.pub__more{
+  font-size:12.5px;letter-spacing:.06em;color:var(--text-red,#C2410C);background:none;border:none;cursor:pointer;
+  font-family:var(--font-tech);font-weight:700;padding:8px 4px;margin:-8px -4px;
+}
+@media (hover:hover){.pub__more:hover,.pub__close:hover{text-decoration:underline}} /* 觸控裝置點過之後底線不會黏住 */
+@media (pointer:coarse){.pub__link,.pub__copy,.pub__more{padding:12px 6px;margin:-12px -6px}} /* 觸控目標約 44px 高 */
+.pub__more:focus-visible,.pub__copy:focus-visible,.pub__link:focus-visible,.pub__close:focus-visible{outline:2.5px solid var(--text-red,#C2410C);outline-offset:2px;border-radius:4px}
+.pub__more .arw{display:inline-block;margin-left:.35em;transition:transform .2s ease}
+.pub__more[aria-expanded="true"] .arw{transform:rotate(180deg)}
+.pub__note{
+  margin:12px 0 2px 25.6px;padding:15px 18px;border:1px solid var(--line);border-radius:12px; /* 25.6px＝書目的縮排（16px × 1.6），與上方標籤對齊 */
+  background:var(--paper-3);font-size:14.5px;line-height:1.75;color:var(--ink);max-width:74ch;
+}
+.pub__note[hidden]{display:none}
+html[data-lang="zh"] .pub__note{line-height:1.85}
+.note3{display:grid;grid-template-columns:max-content 1fr;gap:9px 16px;margin:0}
+.note3 dt{font-size:11.5px;letter-spacing:.1em;font-weight:700;color:#86661A;padding-top:.32em;white-space:nowrap}
+html[data-lang="en"] .note3 dt{text-transform:uppercase;font-size:10.5px;letter-spacing:.14em;padding-top:.5em}
+html[data-lang="zh"] .note3 dt{font-size:12px;letter-spacing:.08em;padding-top:.22em} /* 中文標籤：全站下限 12px、字距上限 .08em */
+/* 手機上說明常比畫面高：底部多一顆收合鈕，不必捲回去找原本的按鈕 */
+.pub__close{display:none;margin:12px -4px -6px;padding:8px 4px;font-size:12.5px;letter-spacing:.06em;font-weight:700;
+  font-family:var(--font-tech);color:var(--text-red,#C2410C);background:none;border:none;cursor:pointer}
+.note3 dd{margin:0}
+.pub__flag{margin:0 0 12px;padding:8px 12px;border-radius:8px;background:rgba(228,87,46,.08);border:1px dashed rgba(194,65,12,.5);font-size:13px;line-height:1.7}
 .empty{padding:70px 0;text-align:center;color:var(--ink-soft)}
 
 /* ---------- footer（與 landing 一致）---------- */
@@ -146,8 +170,20 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
   .chips--scroll{flex-wrap:nowrap;overflow-x:auto} /* 手機單行可捲，桌機維持換行全顯示 */
   .pub__cite{padding-left:0;text-indent:0}
   .pub__meta{padding-left:0}
+  .pub__note{margin-left:0;padding:13px 14px}
+  .pub__close{display:inline-block}
+  .note3{grid-template-columns:1fr;gap:2px 0}
+  .note3 dd{margin-bottom:9px}
+  .note3 dd:last-child{margin-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 列印：不印操作用的元件；書目不被分頁切開；展開的研究速讀會一起印，DOI 印出網址 */
+@media print{
+  .toolbar,.pub__copy,.pub__more,.pub__close,.phead__meta{display:none!important}
+  .pub{break-inside:avoid}
+  .pub__note{break-inside:avoid;border-color:#999;background:none;max-width:none}
+  .pub__link::after{content:" " attr(href);font-weight:400;letter-spacing:0}
+}
 
 /* 2026-12 A 方向減法：章節小標改句首大寫、收字距（全大寫寬字距只留首屏 hero kicker） */
 .section-kicker{font-size:14px;letter-spacing:.02em;text-transform:none;font-weight:600}
@@ -192,6 +228,9 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 <!-- elab:head（由 scripts/site_chrome.py 寫入）共用樣式、語言機制、導覽列行為 -->
 <link rel="stylesheet" href="chrome.css?v=20261220c">
 <link rel="stylesheet" href="i18n.css?v=20261220c">
+<link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/publications.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/publications.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/publications.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
 <script src="i18n.js?v=20261220c"></script>
@@ -232,6 +271,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 <header class="phead">
   <p class="section-kicker" lang="en">Entrepreneurship: The Lab</p>
   <h1><span class="en">Publications<span class="h1-dot">.</span></span><span class="zh"><span class="nb">著作<span class="h1-dot">。</span></span></span></h1>
+  <p class="phead__meta"><span class="en" lang="en">Papers from 2022 onward come with a <b>Quick read</b>: three plain-language lines on what the study asks, what it found and why it matters.</span><span class="zh">2022 年以後的論文附有<b>「研究速讀」</b>：用三行白話說明這項研究想問什麼、發現什麼、有什麼用。</span></p>
 </header>
 
 <div class="toolbar">
@@ -283,7 +323,9 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 (function(){
   const nav=document.querySelector('.nav'),tb=document.querySelector('.toolbar');
   if(!nav||!tb)return;
-  const fit=()=>{const h=Math.round(nav.getBoundingClientRect().height);if(h>0)tb.style.top=(h-1)+'px';};
+  const fit=()=>{const h=Math.round(nav.getBoundingClientRect().height);if(h>0)tb.style.top=(h-1)+'px';
+    /* 鍵盤往回走或程式捲動時，目標不要落在黏住的導覽列與篩選列底下 */
+    document.documentElement.style.scrollPaddingTop=(h+(getComputedStyle(tb).position==='sticky'?tb.offsetHeight:0)+12)+'px';};
   fit();addEventListener('resize',fit);addEventListener('load',fit);
   /* 頁首字標捲動後會收合（高度變化），用 ResizeObserver 讓篩選列跟著貼齊，避免出現縫隙 */
   if(window.ResizeObserver){new ResizeObserver(fit).observe(nav);}else{addEventListener('scroll',fit,{passive:true});nav.addEventListener('transitionend',fit);}
@@ -337,6 +379,10 @@ const PUBS=[
 {y:2012,c:`Chen, M.-H., Pan, Y.-T., Chang, Y.-Y. & Wu, J.-D. (2012). "Cultural Creative Quarter and Urban Regeneration: The Case Studies of Tianzifang in Shanghai, China and Cultural Industries Quarter in Sheffield, United Kingdom". Journal of Technology Management, 17(1), 27-72. (written in Chinese)`,doi:null,d:['cci'],tags:['TSSCI']},
 ];
 
+/* elab:pubnotes（由 wix-automation 的 scripts/pub_notes.py 寫入；要改內容請改 content/pub_notes.json 後重跑，不要手改這一段） */
+const PUB_NOTES={"button": {"zh": "研究速讀", "en": "Quick read"}, "labels": {"zh": {"q": "想問什麼", "f": "發現什麼", "w": "有什麼用"}, "en": {"q": "The question", "f": "What it found", "w": "Why it matters"}}, "notes": {"https://doi.org/10.1007/s10490-026-10208-8": {"zh": {"q": "創業者的宗教認同，會不會影響公司的經營方式與新產品的創意？", "f": "調查泰國與臺灣 331 位創業者後發現，佛教徒創業者帶領的中小企業，創業導向較高，也就是更勇於創新、主動出擊、願意承擔風險；創業導向越高的公司，新產品也越新穎、越有意義。信仰與產品創意沒有直接關聯，而是透過經營方式連在一起。", "w": "價值信念與抗壓性都是創意的後盾：宗教投入越深，佛教認同與創業導向的關聯越強；抗壓性越高，創業導向與產品創意的關聯也越強。"}, "en": {"q": "Does an entrepreneur's religious identity shape how the firm is run and how creative its new products are?", "f": "Among 331 entrepreneurs in Thailand and Taiwan, small and medium-sized firms led by Buddhist entrepreneurs are run in a more entrepreneurial way: more innovative, more proactive and readier to take risks. Firms run that way also report more novel and more meaningful new products. Faith is not linked to creativity directly, only through how the business is run.", "w": "Values and resilience both matter for creativity. Deeper religious commitment strengthens the link between Buddhist identity and an entrepreneurial approach, and higher stress tolerance strengthens the link between that approach and product creativity."}}, "https://doi.org/10.1016/j.ijme.2026.101377": {"zh": {"q": "實作型的創業課程，怎麼讓學生從「我辦得到」走到「我想創業」？", "f": "追蹤臺灣一門以專題實作為主的創業課、206 位大學生後發現，學生越覺得憑現有的知識、技能與人脈就能動手，對自己創業能力的信心越高，創業意願也越高。越投入精實創業式的實作（邊做邊向顧客驗證、快速修正），「覺得可行」越能轉化為信心。商管與非商管學生大致相同，只有在實作強度很高時才出現差別。", "w": "讓學生反覆接觸顧客、快速做出原型、持續得到回饋的課程，最能培養信心與創業意願。"}, "en": {"q": "How does a practice-based entrepreneurship course move students from \"I can do this\" to \"I want to start a business\"?", "f": "The study follows 206 undergraduates through a project-intensive course in Taiwan. Students who feel their existing knowledge, skills and networks are enough to get started become more confident in their ability to start a business, and more intent on doing so. Taking part in lean startup activities (testing ideas with customers and revising quickly) strengthens the step from feasibility to confidence. Business and non-business students differ only when practice is very intensive.", "w": "Courses built on repeated customer contact, rapid prototyping and continuous feedback do the most to build confidence and intention."}}, "https://doi.org/10.1016/j.tsc.2025.102021": {"zh": {"q": "好奇心能不能累積一個人面對挑戰的心理本錢？想像力在其中扮演什麼角色？", "f": "分兩次調查 519 位參與科學教育服務的志工後發現，越樂於求知、越願意面對不確定的人（這是好奇心的兩個面向），一段時間後的心理資本也越高。心理資本指的是面對挑戰時，讓人保持主動、撐得下去的內在力量。想像力則有兩面：依類型不同，可能放大、也可能抑制好奇心的作用。", "w": "設計教育訓練與專業學習活動時，可以把這一點考慮進去：好奇心的效果，會因想像力的類型而不同。"}, "en": {"q": "Can curiosity build the inner resources people draw on when things get hard, and what part does imagination play?", "f": "A two-wave survey of 519 trained volunteers in science education programs looks at two sides of curiosity: the drive to seek new knowledge and the willingness to tolerate uncertainty. Both predict higher psychological capital later on, meaning the inner resources that keep people proactive and resilient when challenged. Imagination cuts both ways: depending on its type, it can amplify or constrain the benefit of curiosity.", "w": "Anyone designing training or professional learning programs can take this into account: how much curiosity helps depends on the kind of imagination involved."}}, "https://doi.org/10.1108/TLO-05-2025-0123": {"zh": {"q": "公司支持創新，員工就會更有好奇心、更有創意嗎？", "f": "調查臺灣高科技製造業 306 位員工後發現，工作上越有好奇心的人，越常提出新點子，創新也越多。公司對創新的支持能不能激發好奇心，要看員工的動機：出於對工作本身的興趣（內在動機）時，支持的效果更強；為了外在獎酬而工作時，效果反而變弱。時間壓力大的時候，好奇心與創意的關聯會減弱。", "w": "想靠好奇心帶動創新，除了公司對創新的支持，還要顧到員工的內在動機與時間壓力。"}, "en": {"q": "Does a company's support for innovation make employees more curious and more creative?", "f": "Among 306 employees in Taiwan's high-tech manufacturing sector, curiosity at work predicts both creative behavior and innovation. Whether company support sparks curiosity depends on what motivates people: the link is stronger for those driven by interest in the work itself and weaker for those driven by external rewards. Under time pressure, curiosity yields less creativity.", "w": "Turning curiosity into innovation takes more than company support; what motivates people and how much time pressure they face matter too."}}, "https://doi.org/10.1108/JOCM-06-2024-0343": {"zh": {"q": "理工背景與非理工背景的人，創業意願各和哪些環境條件有關？", "f": "調查美國 832 位受訪者（11% 在國外出生、15% 為少數族裔）後發現，理工（STEM）背景的人，在制度環境與社會風氣都支持創業時，創業意願較強；非理工背景的人，似乎更受人脈與市場機會的影響。移民與少數族裔受訪者的情況又有所不同。", "w": "支持創業的做法不能一體適用，要看對象的專業背景與族群、移民身分。"}, "en": {"q": "Which conditions go with the intention to start a business among people with and without STEM training?", "f": "Among 832 US-based respondents (11% foreign-born, 15% from ethnic minorities), people with STEM backgrounds are more intent on starting a business when institutions and social norms are supportive. Those without STEM training appear to respond more to social networks and access to markets. Migrant and ethnic-minority respondents show patterns of their own.", "w": "Support for entrepreneurship should not be one-size-fits-all; professional training and personal circumstances change what helps."}}, "https://doi.org/10.1080/13602381.2025.2560398": {"zh": {"q": "專案團隊有創業精神，專案表現就會比較好嗎？該探索新的可能，還是改良現有的做法？", "f": "調查泰國的經理人後發現，團隊越有創業精神，兩種創新都越活躍：一是探索新的可能，二是改良現有的做法；兩者都與較好的專案表現有關。市場競爭越激烈，探索新的可能越重要，改良現有做法的效果則減弱。", "w": "在高度競爭的市場裡，團隊把力氣放在探索新的可能，收穫更大。"}, "en": {"q": "Do entrepreneurial project teams perform better, and should they explore the new or refine what exists?", "f": "A survey of Thai managers shows that teams that act entrepreneurially do more of two kinds of innovation: exploring new possibilities and refining what already exists. Both go with better project performance. As competition intensifies, exploring matters more and the payoff from refining shrinks.", "w": "In highly competitive markets, teams gain more from investing in exploration."}}, "https://doi.org/10.1016/j.technovation.2025.103288": {"zh": {"q": "什麼樣的工作安排，最能讓員工的好奇心變成創意？不同類型的好奇心一樣嗎？", "f": "調查臺灣高科技公司 402 位員工後發現，好奇心有兩種：出於興趣的「興趣型」，以及想把不懂的事弄清楚的「求解型」。兩種都與較高的創意有關，創意越高，創新表現也越好。工作內容多樣時，興趣型的作用更強；工作高度專精時，求解型與突破性創意的關聯更強。", "w": "安排工作時，讓任務特性配合好奇心的類型（興趣型配多樣的任務、求解型配專精的任務），有助於創意與創新的發揮。"}, "en": {"q": "Are there different kinds of curiosity at work, and under what job designs does each one pay off?", "f": "Among 402 employees at high-tech firms in Taiwan, both interest-driven curiosity and curiosity aimed at closing knowledge gaps go with higher creativity, and higher creativity goes with better innovation performance. Varied tasks strengthen the payoff from interest-driven curiosity, while highly specialized tasks help gap-closing curiosity produce breakthrough ideas.", "w": "Matching task characteristics to the type of curiosity gets the most creativity and innovation out of employees."}}, "https://doi.org/10.1109/TEM.2025.3553373": {"zh": {"q": "樂在探索的好奇心，和學生的創業信心、創業意願與新創專案表現有什麼關係？", "f": "這項研究花兩年半追蹤一個實作型創業培訓課程的 198 位大學生與研究生，檢驗樂在探索的好奇心是否與學生對自己創業能力的信心有關，信心又是否與創業意願、專案表現有關；也比較學生預期得到內在收穫或外在獎酬時，結果有什麼不同。", "w": "研究結果可用於創業教育，目標是培育工程與科技領域未來的創新者。"}, "en": {"q": "How does joyful curiosity relate to students' confidence about entrepreneurship, their intention to start a business and how well their startup projects do?", "f": "The study follows 198 undergraduate and postgraduate students through a practice-based entrepreneurship program over two and a half years. It tests whether curiosity goes with students' confidence in their ability to start a business, and whether that confidence goes with their intention to do so and with how well their projects perform. It also examines whether expecting inner or external rewards changes these links.", "w": "The results are meant for entrepreneurship education, with the aim of cultivating future innovators in engineering and technology."}, "lb": {"zh": {"f": "研究什麼"}, "en": {"f": "What it examines"}}}, "https://doi.org/10.1108/JEC-08-2023-0160": {"zh": {"q": "年長者為什麼會投入創業？當地的創業文化有影響嗎？", "f": "分析全球創業觀察（GEM）2013 到 2016 年、85 個國家 68,099 位年長者的資料後發現，年長者想不想創業，和他們自己的認知與判斷有關；當地社會怎麼看待創業，又會改變這層關聯的強弱。", "w": "在高齡化的時代，年長者的創業意願值得更多關注；推動年長者創業時，除了個人的想法，也要看當地社會對創業的態度。"}, "en": {"q": "What leads older adults into entrepreneurship, and does the local entrepreneurial culture matter?", "f": "Global Entrepreneurship Monitor data from 2013 to 2016 cover 68,099 older adults in 85 countries. They show that whether older people intend to start a business is tied to their own perceptions, and that the strength of this tie depends on how entrepreneurship is viewed where they live.", "w": "In an aging world, older adults' intentions to start a business deserve more attention. Efforts to support them need to consider local attitudes to entrepreneurship as well as the individual."}}, "https://doi.org/10.1111/1467-8551.12910": {"zh": {"q": "一篇管理學論文，怎樣才算有貢獻？", "f": "這是 British Journal of Management 編輯團隊合寫的專題社論，由期刊的副主編團隊分享經驗與見解，以「校準、脈絡化、建構、創造」四個關鍵詞，說明一篇論文的貢獻是怎麼建立起來的。", "w": "給第一次投稿這份期刊的作者，以及想寫出更有影響力論文的研究者參考。"}, "en": {"q": "What makes a management paper a real contribution?", "f": "This is an editorial symposium written by the editorial team of the British Journal of Management. The journal's associate editors share their experience of how a paper establishes its contribution, organized around four ideas: calibration, contextualization, construction and creation.", "w": "It is meant as guidance for authors new to the journal and for experienced researchers who want their work to have more impact."}, "lb": {"zh": {"f": "談了什麼"}, "en": {"f": "What it covers"}}}, "https://doi.org/10.1108/ICT-09-2024-0091": {"zh": {"q": "自主規劃職涯的員工，比較容易離職嗎？", "f": "調查泰國 406 位全職員工後發現，越是自主規劃職涯的人，越會動手調整自己的工作內容與做法；越會調整工作的人，離職意願越低。自主規劃職涯與較低離職意願之間的關聯，完全是透過這種調整。越是出於對工作本身的興趣而投入的人（內在動機高），越會把職涯自主化為對工作的調整。", "w": "鼓勵員工自主規劃職涯，並給他們調整工作的空間，對個人和組織都有好處。"}, "en": {"q": "Are employees who take charge of their own careers more likely to quit?", "f": "Among 406 full-time employees in Thailand, people who take a self-directed approach to their careers do more to reshape their own jobs, and those who reshape their jobs are less inclined to leave. The lower intention to leave comes entirely through this reshaping, and the first link is stronger for people motivated by the work itself.", "w": "Fostering adaptable career attitudes and encouraging people to reshape their work benefits both employees and the organization."}}, "https://doi.org/10.1109/TEM.2025.3546164": {"zh": {"q": "員工覺得自己高才低就，對公司的創新是好事還是壞事？", "f": "分析臺灣與泰國科技公司 374 位專業人員的資料後發現，覺得自己高才低就的人，創新行為可能更多，但要看動機：出於對工作本身的興趣（內在動機）時，創新潛力會放大；看重外在獎酬時，反而減弱。內在動機高、技術又高度不確定時，這群人的創新潛力最能發揮。", "w": "高才低就不一定是負擔。想辦法提高員工的內在動機，這群人在技術變動快的環境裡可以成為創新的資產。"}, "en": {"q": "Is it good or bad for innovation when employees feel overqualified?", "f": "Among 374 professionals at technology firms in Taiwan and Thailand, feeling overqualified can go with more innovative behavior, but motivation decides how much. Being driven by interest in the work itself amplifies that potential, and being driven by external rewards dampens it. The potential is most fully realized when people are driven by the work itself and technological uncertainty is high.", "w": "Overqualification need not be a liability. Where firms can raise interest in the work itself, overqualified staff become an asset for innovation in fast-changing technology settings."}}, "https://doi.org/10.1016/j.jairtraman.2025.102762": {"zh": {"q": "遇到疫情這種突發衝擊，航空業員工為什麼想走、為什麼想留？", "f": "在臺灣第一波大規模疫情升溫的三週內，分兩次調查 186 位空服與地勤人員後發現，公司的應變與疫情的衝擊，都是先改變員工「離不開這份工作」的感受，再影響離職意願。越把這份工作當成使命的人，這層影響越明顯。", "w": "面對突發的重大事件，公司應變得好不好，關係到留不留得住人。"}, "en": {"q": "When a shock like the pandemic hits, what makes airline staff want to leave or stay?", "f": "Two surveys of 186 cabin crew and ground staff were taken three weeks apart, as Taiwan's first major COVID-19 outbreak surged. Both the company's response and the disruption itself affect the intention to leave by changing how firmly people feel tied to their jobs. The effect is stronger for those who see the work as a calling.", "w": "In a sudden, far-reaching event, how well an organization responds has a bearing on whether its people intend to stay."}}, "https://doi.org/10.1111/1467-8551.12884": {"zh": {"q": "大學的研究成果，怎樣才能更快、更持續地變成產業用得上的技術？", "f": "長期追蹤論文與專利的資料後發現，大學的學術聲望越高，知識擴散到產業的速度越快；以科學論文為基礎的專利若參與了技術標準的形成，擴散也更快。不過，學術聲望並不會直接帶來長期的產業影響。大學與專利權人的背景越相近，或專利的跨界活動越多，擴散反而越慢，後續的產業影響也越小。", "w": "想讓研究成果影響產業，時機很重要：越早有專利以這些成果為基礎，對後續技術創新的影響越大。"}, "en": {"q": "How can university research turn into technology that industry uses, faster and with more lasting effect?", "f": "A long-term analysis of publication and patent records shows that knowledge spreads to industry faster when the university has a strong academic reputation. It also spreads faster when patents that build on scientific research, known as science-linked patents, help shape technical standards. Reputation does not, however, directly produce long-term industrial impact. The more alike universities and patent holders are, and the more boundary-spanning activity patents show, the slower the diffusion and the smaller the later industrial impact.", "w": "The earlier patents start building on a scientific discovery, the more that discovery shapes the technologies that follow."}}, "https://doi.org/10.1108/APJBA-11-2023-0581": {"zh": {"q": "疫情期間工作與家庭兩頭燒，對主管在工作上的幸福感有什麼影響？男女主管一樣嗎？", "f": "分析蒙古各類組織 231 位主管與 285 位部屬的配對資料後發現，工作與家庭衝突帶來的心理壓力越大，主管在工作上的幸福感越低；把部屬需求放在前面的「僕人式領導」主管，受到的影響更大，女性主管也比男性主管更明顯。如果衝突是時間不夠分配，僕人式領導的作用則相反。", "w": "組織在危機時期要主動建立支持機制，並考慮不同領導風格與性別各自面臨的處境。"}, "en": {"q": "How did work-family conflict during COVID-19 affect leaders' well-being at work, and did it differ by gender?", "f": "Paired responses from 231 leaders and 285 subordinates in Mongolian organizations show that leaders under more strain from work-family conflict report lower well-being at work. The effect is stronger for leaders who put their team's needs first (servant leadership), and stronger for women than for men. When the conflict is about time and not strain, servant leadership works the other way.", "w": "Organizations should actively build support structures, especially in a crisis, tailored to different leadership styles and gender-specific challenges."}}, "https://doi.org/10.1108/NEJE-02-2024-0009": {"zh": {"q": "大學時上過創業課的上班族，會不會更想離職創業？", "f": "調查印尼 337 位在企業任職的全職員工後發現，受過創業教育的人創業意願較高，對目前職涯的投入較低，也更可能想離職創業。印尼自 2010 年起把創業教育納入全國高等教育；在這項必修制度下受過創業教育的人，上述傾向更明顯。", "w": "創業教育的影響不只在學期間，還會延續到進入職場之後。"}, "en": {"q": "Are employees who took entrepreneurship courses at university more likely to leave and start a business?", "f": "Among 337 full-time employees of established companies in Indonesia, those with prior entrepreneurship education report a stronger intention to start a business and lower commitment to their current careers. They are also more likely to intend to leave for a new venture. Indonesia has built entrepreneurship education into higher education nationwide since 2010, and the pattern is stronger for those who took the mandatory version.", "w": "The effects of entrepreneurship education last well beyond graduation and into working life."}}, "https://doi.org/10.1016/j.technovation.2023.102739": {"zh": {"q": "研發人員的好奇心怎麼變成創意？工程師和科學家一樣嗎？", "f": "分析知識密集產業 372 位研發人員、科學家與研發主管的問卷，並搭配專利資料後發現，工作上的好奇心，是透過投入創意發想的程度，與兩種創意連在一起：改良現有事物的創意，以及開創新事物的創意。工程師（做技術開發）與科學家（做科學探索）的情況並不相同。", "w": "帶領研發團隊時，可以依工作性質用不同的方式引導成員的好奇心。"}, "en": {"q": "How does curiosity turn into creativity among R&D professionals, and is it the same for engineers and scientists?", "f": "The study combines a survey of 372 R&D staff, in-house scientists and R&D managers in knowledge-intensive industries with patent records. Curiosity at work is tied to creativity through how deeply people engage in the creative process, both in improving what exists and in coming up with something new. The pattern differs between engineers developing technology and scientists pursuing discoveries.", "w": "R&D leaders can channel their people's curiosity differently depending on the kind of work they do."}}, "https://doi.org/10.1016/j.ijintrel.2023.101761": {"zh": {"q": "外派人員願不願意留在海外，和個性、信心與公司的支持有什麼關係？", "f": "調查 219 位派駐越南的臺灣外派人員後發現，相信事情操之在己的人，比較能適應當地文化；適應得越好，越願意留在海外。相信成敗取決於外在因素的人，如果對自己的能力又沒有信心，適應較差。出乎意料的是，外派人員越感受到公司對職涯發展的支持，「適應得好就願意留下」的傾向反而越弱。", "w": "外派人員適應得好不好，和個性與對自己能力的信心有關；公司的職涯支持，反而可能讓「適應得好就願意留下」的傾向變弱。"}, "en": {"q": "How do personality, confidence and company support relate to expatriates' willingness to stay abroad?", "f": "Among 219 Taiwanese expatriates in Vietnam, those who believe outcomes are in their own hands adjust better across cultures, and better adjustment goes with a stronger willingness to stay. Those who attribute outcomes to outside forces adjust worse when they also lack confidence in their own abilities. Counterintuitively, the more career support expatriates perceive from their company, the weaker the link between adjusting well and staying.", "w": "How well expatriates adjust goes with personality and confidence in their own abilities, and career support can weaken, not strengthen, the link between adjusting well and staying."}}, "https://doi.org/10.1016/j.apmrv.2023.01.003": {"zh": {"q": "在科技公司裡，員工的從眾行為對創新是阻力還是助力？", "f": "調查臺灣前 2,000 大高科技公司的 399 位研發主管與專業人員後發現，從眾有兩種。為了取得正確資訊而參考別人的做法，與較強的人際連結（包括工作上與情感上的）有關，創新表現也較好；為了合群而順從別人的期待，則與較弱的人際連結有關，創新表現可能較差。", "w": "從眾不一定扼殺創新：為了取得正確資訊而參考同事的做法可能是助力，要留意的是只為了合群而順從。"}, "en": {"q": "In technology firms, does conformity hinder or help innovation?", "f": "Among 399 R&D managers and professionals from Taiwan's 2,000 largest high-tech firms, conforming in order to get accurate information goes with stronger task-related and personal ties, and stronger ties go with better innovative performance. Conforming in order to fit in goes with weaker ties and may lower innovative performance.", "w": "Conformity is not always the enemy of innovation. Turning to colleagues for accurate information can help; conforming just to fit in is the kind to watch."}}, "https://doi.org/10.1007/s12144-023-04266-0": {"zh": {"q": "科學志工對科學職涯的興趣，和哪些因素有關？", "f": "調查臺灣科技部（現為國科會）科學志工計畫的 241 位志工後發現，越有信心做好科學服務、對服務經驗越滿意、越能得到身邊的人支持的志工，對科學職涯越有興趣。", "w": "公民科學與志工活動是學校之外的科學學習管道，也有助於培養未來的科學人才。"}, "en": {"q": "Which factors are linked to science volunteers' interest in a science career?", "f": "Among 241 volunteers in a science volunteer project run by Taiwan's Ministry of Science and Technology (now the National Science and Technology Council), three things go with stronger interest in a science career. They are confidence in one's ability to do the work, satisfaction with the experience and support from the people around them.", "w": "Citizen science and volunteering offer an informal route into science learning and help build the next generation of scientists."}}, "https://doi.org/10.1177/03128962221101084": {"zh": {"q": "年齡、性別、收入與教育，怎麼影響一個人會不會創業，以及是為了機會還是為了生計？", "f": "分析全球創業觀察（GEM）2015 年、60 個國家 35,141 位受訪者的資料後發現，不論是機會型還是生計型創業，可能性都隨年齡先升後降。女性較常為生計創業，男性較常為機會創業。收入與教育程度越高，越不會為生計所迫而創業；收入越高，越可能為了機會創業。", "w": "機會型與生計型創業的成因不同，解讀創業統計或設計輔導措施時要分開來看。"}, "en": {"q": "How do age, gender, income and education affect whether someone starts a business, and whether they do so for opportunity or out of necessity?", "f": "Across 35,141 respondents in 60 countries (Global Entrepreneurship Monitor 2015), both kinds of entrepreneurship become more likely with age up to a point, then less likely. Women are more likely to be necessity entrepreneurs and men opportunity entrepreneurs. Higher income and education lower the odds of necessity entrepreneurship, while higher income encourages opportunity entrepreneurship.", "w": "Opportunity-driven and necessity-driven entrepreneurship have different drivers, so statistics on them should be read separately and support designed separately."}}, "https://doi.org/10.1142/S021849582250008X": {"zh": {"q": "一個國家的制度環境，怎麼影響科技新創的起步？", "f": "深度訪談 5 位奧地利新創公司創辦人後發現，在各種制度因素中，育成中心、繁瑣的行政程序與財務負擔，看來對早期新創活動的影響最大。", "w": "給政策制定者的提醒：制度設計要讓政府、在地社群與新創公司之間的往來更順暢。"}, "en": {"q": "How does a country's institutional environment affect technology startups in their early days?", "f": "In-depth interviews with five startup founders in Austria suggest that, among many institutional factors, incubation centers, administrative bureaucracy and financial burdens have the strongest effects on early-stage startup activity.", "w": "For policymakers, the lesson is to build institutions that make dealings between government, local communities and startups smoother."}}, "https://doi.org/10.1080/03075079.2021.2021875": {"zh": {"q": "什麼會讓大學生想投入社會創業？創業教育與主修科系有影響嗎？", "f": "分析 832 位大學生的資料後發現，對社會創業（用創業的方式解決社會問題）的態度越正面、身邊重要的人越支持、越覺得自己做得到，投入社會創業的意願就越高。上過大學創業課程、而且不是商管主修的學生，「態度正面」與「覺得自己做得到」的作用更強。", "w": "社會創業意願最高的，是態度正面、覺得自己做得到、又受過創業教育的非商管學生。"}, "en": {"q": "What makes university students want to go into social entrepreneurship (starting ventures that tackle social problems), and do entrepreneurship education and their major matter?", "f": "A sample of 832 college students shows three things that go with a stronger intention to start a social enterprise. They are a positive attitude toward social entrepreneurship, the approval of people around them and a sense of being able to do it. Attitude and that sense of being able count for more among students who attended a university entrepreneurship program and are not business majors.", "w": "That intention is highest among non-business majors with a positive attitude, a sense of being able to do it and entrepreneurship education."}}}};
+/* /elab:pubnotes */
+
 /* ---------- 渲染（依年分組）---------- */
 /* 2026-12 書目層級：期刊名斜體（APA）、PI 姓名加粗。解析失敗時退回純文字，不影響複製與搜尋 */
 function citeHTML(c){
@@ -355,18 +401,44 @@ function citeHTML(c){
 function tagClass(t){return t==='SSCI'?'tag--ssci':t==='TSSCI'?'tag--tssci':t==='ESCI'?'tag--esci':'tag--other';}
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeDoi=u=>/^https:\/\/doi\.org\/[^\s"'<>]+$/.test(String(u||''))?u:'';
-/* 搜尋範圍：引用全文＋索引標籤＋DOI（輸入 SSCI、期刊名、DOI 片段皆可）*/
-PUBS.forEach(p=>{p._hay=(p.c+' '+(p.tags||[]).join(' ')+' '+(p.doi||'')).toLowerCase();});
+/* 搜尋範圍：引用全文＋索引標籤＋DOI（輸入 SSCI、期刊名、DOI 片段皆可）＋研究速讀的中英文（中文關鍵字也找得到論文）*/
+/* 研究速讀的資料區塊萬一缺漏，著作清單照常顯示（只是沒有按鈕） */
+const NOTES_DATA=(typeof PUB_NOTES!=='undefined'&&PUB_NOTES)||{};
+const NOTES=NOTES_DATA.notes||{}, NOTE_BTN=NOTES_DATA.button||{en:'Quick read',zh:'研究速讀'}, NOTE_LB=NOTES_DATA.labels||{};
+const noteOf=p=>(p.doi&&NOTES[p.doi])||null;
+const norm=s=>String(s==null?'':s).toLowerCase().replace(/台/g,'臺'); /* 訪客多半打「台灣」，內文用「臺灣」 */
+const noteText=(n,l)=>['q','f','w'].map(k=>(n[l]||{})[k]||'').join(' ');
+/* 領域名稱也算進去：2021 年以前的論文沒有研究速讀，至少用「好奇心」「創業」這類中文找得到 */
+const DNAME={};document.querySelectorAll('#domainChips .dchip').forEach(b=>{DNAME[b.dataset.d]=[...b.querySelectorAll('.en,.zh')].map(x=>x.textContent).join(' ');});
+PUBS.forEach(p=>{const n=noteOf(p);
+  p._cite=norm(p.c+' '+(p.tags||[]).join(' ')+' '+(p.doi||''));            /* 畫面上本來就看得到的文字 */
+  p._hay=p._cite+' '+norm((p.d||[]).map(k=>DNAME[k]||'').join(' '));
+  p._note=n?{zh:norm(noteText(n,'zh')),en:norm(noteText(n,'en'))}:null;});
+/* 說明文字只比對目前語言；兩個字以下的英文不比對（否則 ai 會命中 Taiwan、Thailand） */
+const noteHit=(p,q)=>{if(!q||!p._note||!(q.length>=3||/[^\x00-\x7f]/.test(q)))return false;
+  return p._note[document.documentElement.getAttribute('data-lang')==='zh'?'zh':'en'].includes(q);};
 let query='', curDomain='all';
 /* 介面用語兩種語言並排輸出（i18n.css 決定顯示哪個），切換語言不必重畫清單 */
 const COPY=ELabLang.bi('Copy citation','複製引用'), COPIED=ELabLang.bi('Copied ✓','已複製 ✓');
+/* 研究速讀：兩種語言並排輸出；展開狀態記在 openNotes，篩選或搜尋重畫後不會收起來 */
+const MORE=ELabLang.bi(esc(NOTE_BTN.en),esc(NOTE_BTN.zh))+'<span class="arw" aria-hidden="true">↓</span>';
+const CLOSE=ELabLang.bi('Close','收合')+' <span aria-hidden="true">↑</span>';
+const openNotes=new Set();
+const zhText=ELabLang.zhText||esc;
+function noteHTML(n){
+  const one=(lang,f)=>{const lb=Object.assign({},NOTE_LB[lang],(n.lb||{})[lang]),o=n[lang]||{};
+    return '<dl class="note3">'+['q','f','w'].filter(k=>o[k]).map(k=>'<dt>'+esc(lb[k]||'')+'</dt><dd>'+f(o[k])+'</dd>').join('')+'</dl>';};
+  return (n.flag?'<p class="pub__flag">'+esc('預覽備註：'+n.flag)+'</p>':'')+
+    '<div class="en" lang="en">'+one('en',esc)+'</div><div class="zh" lang="zh-Hant">'+one('zh',zhText)+'</div>'+
+    '<button class="pub__close" type="button">'+CLOSE+'</button>';
+}
 
 function render(){
   const list=document.getElementById('plist');
-  const q=query.toLowerCase();
+  const q=norm(query);
   const vis=PUBS.filter(p=>{
     const okD = curDomain==='all' || (p.d && p.d.includes(curDomain)); // 領域 ∩ 搜尋
-    const okQ = !q || p._hay.includes(q);
+    const okQ = !q || p._hay.includes(q) || noteHit(p,q);
     return okD && okQ;
   });
   const years=[...new Set(vis.map(p=>p.y))].sort((a,b)=>b-a);
@@ -380,8 +452,28 @@ function render(){
       const tags=(p.tags||[]).map(t=>`<span class="tag ${tagClass(t)}">${esc(t)}</span>`).join(' ');
       const href=safeDoi(p.doi);
       const doi=href?`<a class="pub__link" href="${esc(href)}" target="_blank" rel="noopener" aria-label="DOI (opens in new tab)" data-zh-aria-label="DOI（另開新分頁）">DOI ↗</a>`:'';
-      d.innerHTML=`<p class="pub__cite" lang="en">${citeHTML(p.c)}</p>
-        <div class="pub__meta">${tags}${doi}<button class="pub__copy" type="button">${COPY}</button></div>`;
+      const idx=PUBS.indexOf(p), note=noteOf(p), nid='note-'+idx, cid='cite-'+idx;
+      /* 書目上看不到搜尋字、說明文字裡有：自動展開，訪客才看得到為什麼符合（不記入 openNotes，清掉搜尋就收回去） */
+      const isOpen=note&&(openNotes.has(p.doi)||(!p._cite.includes(q)&&noteHit(p,q)));
+      const more=note?`<button class="pub__more" type="button" aria-expanded="${isOpen?'true':'false'}" aria-controls="${nid}" aria-describedby="${cid}">${MORE}</button>`:'';
+      d.innerHTML=`<p class="pub__cite" id="${cid}" lang="en">${citeHTML(p.c)}</p>
+        <div class="pub__meta">${tags}${doi}<button class="pub__copy" type="button">${COPY}</button>${more}</div>`+
+        (note?`<div class="pub__note" id="${nid}"${isOpen?'':' hidden'}>${noteHTML(note)}</div>`:'');
+      if(note){
+        const mb=d.querySelector('.pub__more'), box=d.querySelector('.pub__note');
+        const setOpen=open=>{
+          mb.setAttribute('aria-expanded',open?'true':'false');box.hidden=!open;
+          if(open)openNotes.add(p.doi);else openNotes.delete(p.doi);
+        };
+        mb.addEventListener('click',()=>{
+          const open=mb.getAttribute('aria-expanded')!=='true';setOpen(open);
+          /* 按鈕貼近畫面底部時，說明會開在畫面外：往下帶一點，讓人看到它打開了 */
+          if(open&&box.getBoundingClientRect().top>innerHeight-96){
+            scrollBy({top:Math.min(box.offsetHeight+24,Math.round(innerHeight*.4)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+          }
+        });
+        box.querySelector('.pub__close').addEventListener('click',()=>{setOpen(false);mb.focus();});
+      }
       d.querySelector('.pub__copy').addEventListener('click',e=>{
         const btn=e.currentTarget;
         const text=p.c+(p.doi?' '+p.doi:'');
@@ -422,6 +514,14 @@ if(pd && ['ent','cur','org','inn','cci'].includes(pd)){
   document.querySelectorAll('#domainChips .dchip').forEach(c=>{const on=c.dataset.d===pd;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);});
 }
 render();
+/* 鍵盤往回走（Shift+Tab）時，焦點可能落在黏住的篩選列底下：瀏覽器認為它「已在畫面內」而不捲動，這裡補捲 */
+document.getElementById('plist').addEventListener('focusin',e=>{
+  const tb=document.querySelector('.toolbar');if(!tb||getComputedStyle(tb).position!=='sticky')return;
+  const lim=tb.getBoundingClientRect().bottom+8,top=e.target.getBoundingClientRect().top;
+  if(top<lim)scrollBy(0,top-lim);
+});
+/* 搜尋中切換語言：說明文字只比對目前語言，結果要跟著重算 */
+document.addEventListener('elab:langchange',()=>{if(query)render();});
 </script>
 </body>
 </html>

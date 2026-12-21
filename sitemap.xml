@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 內文已有中文版的頁面（首頁、主持人、研究計畫、聯絡）列出英文與中文兩個網址，並互相標示語言對應。
-     成員與著作頁的內容仍是英文，中文版完成後（第二、三階段）再加。 -->
+<!-- 內文已有中文版的頁面列出英文與中文兩個網址，並互相標示語言對應。
+     成員個人頁（researcher.html）依 ?m= 變動，不列入。 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://lab.entrepreneurship-lab.com/</loc><lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/"/>
@@ -42,7 +42,16 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/alumni.html?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/alumni.html"/>
   </url>
-  <url><loc>https://lab.entrepreneurship-lab.com/publications.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lab.entrepreneurship-lab.com/publications.html</loc><lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/publications.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/publications.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/publications.html"/>
+  </url>
+  <url><loc>https://lab.entrepreneurship-lab.com/publications.html?lang=zh</loc><lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/publications.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/publications.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lab.entrepreneurship-lab.com/publications.html"/>
+  </url>
   <url><loc>https://lab.entrepreneurship-lab.com/grants.html</loc><lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://lab.entrepreneurship-lab.com/grants.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lab.entrepreneurship-lab.com/grants.html?lang=zh"/>
