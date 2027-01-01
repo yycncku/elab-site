@@ -39,7 +39,7 @@
   --paper:#F6F1E7;--paper-2:#EFE7D6;--paper-3:#FDFBF7;
   --ink:#182A44;--ink-soft:#41546F;
   --coral:#E4572E;--coral-soft:#F0906F;--gold:#B08A2E;
-  --night:#0F1826;--line:rgba(24,42,68,.14);
+  --text-red:#C2410C;--night:#0F1826;--line:rgba(24,42,68,.14);
   --font-display:'Fraunces',Georgia,serif;
   --font-tech:'Space Grotesk',system-ui,sans-serif;
   --font-zh:'Noto Serif TC','Fraunces',serif;
@@ -51,19 +51,13 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font-tech);font-
 :focus-visible{outline:2.5px solid var(--coral);outline-offset:3px;border-radius:4px}
 section{scroll-margin-top:76px}
 
-/* ---------- i18n 切換 ---------- */
-
-/* 中文模式隱藏（英文獨有的小標，中文改用精簡大標）*/
-
 /* 中文模式下，襯線標題改用中文襯線以求一致 */
 html[data-lang="zh"] .h2 .zh,html[data-lang="zh"] .hn__t .zh,html[data-lang="zh"] .edcard__j .zh{font-family:var(--font-zh)}
-
-/* ---------- nav ---------- */
 
 /* ---------- hero ---------- */
 .hero{max-width:1280px;margin:0 auto;padding:130px clamp(20px,5vw,64px) 66px;
   display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,5vw,70px);align-items:center}
-.section-kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--coral);font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.section-kicker{font-size:14px;letter-spacing:.02em;color:var(--text-red);font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:12px}
 .section-kicker::before{content:'';width:34px;height:1.5px;background:var(--coral);flex:none}
 html[data-lang="zh"] .section-kicker{letter-spacing:.14em}
 .hero h1{font-family:var(--font-display);font-weight:600;font-size:clamp(38px,5.4vw,68px);line-height:1.05;letter-spacing:-.015em}
@@ -86,8 +80,6 @@ html[data-lang="zh"] .hchip{letter-spacing:.06em}
 html[data-lang="zh"] .btn{letter-spacing:.04em}
 .btn--solid{background:var(--ink);color:var(--paper);border:1.5px solid var(--ink)}
 .btn--solid:hover{background:var(--coral);border-color:var(--coral);transform:translateY(-2px);box-shadow:0 10px 26px rgba(228,87,46,.26)}
-.btn--ghost{border:1.5px solid var(--ink);color:var(--ink)}
-.btn--ghost:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
 /* 社群/研究連結列 */
 .hero__links{margin-top:24px;display:flex;flex-wrap:wrap;gap:9px}
 .plink{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:12.5px;font-weight:500;letter-spacing:.03em;
@@ -114,11 +106,11 @@ html[data-lang="zh"] .h2{letter-spacing:.02em}
 .edcard{border:1px solid var(--line);border-radius:18px;background:var(--paper-3);padding:clamp(20px,2vw,28px);
   transition:transform .3s,box-shadow .3s,border-color .3s;position:relative}
 .edcard:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(24,42,68,.1);border-color:rgba(176,138,46,.5)}
-.edcard__role{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:10px}
+.edcard__role{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--text-red);margin-bottom:10px}
 html[data-lang="zh"] .edcard__role{letter-spacing:.08em}
 .edcard__j{font-family:var(--font-display);font-weight:600;font-size:clamp(16px,1.5vw,20px);line-height:1.3}
 .edcard__meta{margin-top:10px;font-size:12px;color:var(--ink-soft);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.edcard__meta .tag{font-size:10px;letter-spacing:.1em;font-weight:700;border:1px solid rgba(176,138,46,.45);color:var(--gold);border-radius:5px;padding:2px 7px}
+.edcard__meta .tag{font-size:10px;letter-spacing:.1em;font-weight:700;border:1px solid var(--line);color:var(--ink-soft);border-radius:5px;padding:2px 7px}
 
 /* ---------- Career timeline ---------- */
 .career{background:var(--paper-2);padding:clamp(64px,9vh,104px) 0}
@@ -133,7 +125,7 @@ html[data-lang="zh"] .edcard__role{letter-spacing:.08em}
 .tnode.in::before{background:var(--coral);border-color:var(--coral)}
 .tnode--now.in::before{box-shadow:0 0 0 6px rgba(228,87,46,.18);animation:tpulse 1.8s ease-out infinite}
 @keyframes tpulse{50%{box-shadow:0 0 0 10px rgba(228,87,46,.08)}}
-.tnode__year{font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--coral)}
+.tnode__year{font-family:var(--font-display);font-weight:700;font-size:18px;color:#B93C0A} /* 米色底較深，用再深一階的紅才到 4.5:1 */
 .tnode__title{font-weight:700;font-size:16px;margin-top:2px}
 .tnode__sub{color:var(--ink-soft);font-size:14px;line-height:1.6;margin-top:2px}
 
@@ -147,7 +139,7 @@ html[data-lang="zh"] .edcard__role{letter-spacing:.08em}
   background:linear-gradient(100deg,transparent,rgba(176,138,46,.16),transparent);transform:skewX(-18deg);transition:left .7s ease}
 .hn:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(24,42,68,.12)}
 .hn:hover::after{left:130%}
-.hn__yr{font-family:var(--font-display);font-weight:700;font-size:14px;color:var(--gold);letter-spacing:.05em}
+.hn__yr{font-family:var(--font-display);font-weight:700;font-size:14px;color:#8A6A1C;letter-spacing:.05em}
 .hn__dia{position:absolute;top:22px;right:24px;color:var(--gold);font-size:15px;opacity:.6}
 .hn__t{font-family:var(--font-display);font-weight:600;font-size:clamp(16px,1.5vw,19px);line-height:1.35;margin-top:12px}
 .hn__m{margin-top:8px;font-size:12.5px;letter-spacing:.04em;color:var(--ink-soft);font-weight:500}
@@ -156,7 +148,7 @@ html[data-lang="zh"] .edcard__role{letter-spacing:.08em}
 /* 完整列表（可展開） */
 .honors__full{margin-top:34px;border-top:1px solid var(--line);padding-top:8px}
 .hrow{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:baseline;padding:15px 4px;border-bottom:1px solid rgba(24,42,68,.08)}
-.hrow__yr{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--coral)}
+.hrow__yr{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--text-red)}
 .hrow__t{font-size:14.5px;line-height:1.55;color:var(--ink)}
 .hrow__t .org{color:var(--ink-soft);font-size:13px}
 .honors__togglewrap{margin-top:22px}
@@ -186,17 +178,15 @@ html[data-lang="zh"] .honors__toggle{letter-spacing:.02em}
   border:1px solid rgba(246,241,231,.18);border-radius:999px;padding:9px 18px;background:rgba(246,241,231,.04)}
 .jchip b{color:var(--coral-soft);margin-right:8px;font-weight:700}
 .jchip--svc{border-color:rgba(176,138,46,.42);background:rgba(176,138,46,.07)}
-.jchip--svc b{color:var(--gold)}
+.jchip--svc b{color:var(--paper)}
 .review__more{max-width:1280px;margin:30px auto 0;padding:0 clamp(20px,5vw,64px)}
-.review__btns{display:flex;flex-wrap:wrap;gap:12px}
 .review .honors__toggle{border-color:rgba(246,241,231,.45);color:var(--paper)}
-.review .honors__toggle:hover,.review #mqBtn[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.review .honors__toggle:hover{background:var(--paper);color:var(--ink)}
 .rvlist{list-style:none;margin-top:26px;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,4vw,64px)}
 .rvlist[hidden]{display:none}
 .rvrow{display:flex;justify-content:space-between;gap:18px;align-items:baseline;padding:11px 2px;border-bottom:1px solid rgba(246,241,231,.12);font-size:14px;line-height:1.5}
 .rvrow__y{flex:none;max-width:46%;text-align:right;color:var(--coral-soft);font-size:13px;font-variant-numeric:tabular-nums}
 @media (max-width:760px){.rvlist{grid-template-columns:1fr}}
-.review__foot{max-width:1280px;margin:30px auto 0;padding:0 clamp(20px,5vw,64px);color:rgba(246,241,231,.55);font-size:13px;letter-spacing:.03em}
 
 /* ---------- Industry Engagement（聚光名錄）---------- */
 .industry{max-width:1280px;margin:0 auto;padding:clamp(64px,9vh,104px) clamp(20px,5vw,64px)}
@@ -239,7 +229,6 @@ html[data-lang="zh"] .honors__toggle{letter-spacing:.02em}
 .footer__inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;font-size:13px;line-height:1.85}
 .footer a{color:rgba(246,241,231,.8);text-decoration:none}
 .footer a:hover{color:var(--coral-soft)}
-.footer__brand{font-weight:700;letter-spacing:.12em;color:#F6F1E7;margin-bottom:8px}
 .footer__ncku{display:block;align-self:center;opacity:.92}
 .footer__ncku img{height:88px;width:auto;display:block}
 
@@ -263,27 +252,13 @@ html[data-lang="zh"] .honors__toggle{letter-spacing:.02em}
 @media (prefers-reduced-motion:reduce){
   /* 政策：降速/簡化而非全停（沿用 landing 教訓）。跑馬燈由 rAF 驅動，不受此影響 */
   .reveal,.tnode{opacity:1!important;transform:none!important;transition:none}
-  .tnode--now.in::before,.hn::after{animation:none}
+  .tnode--now.in::before{animation:none}
 }
 
-/* 2026-12 A 方向減法：章節小標改句首大寫、收字距（全大寫寬字距只留首屏 hero kicker） */
-.section-kicker{font-size:14px;letter-spacing:.02em;text-transform:none;font-weight:600}
-/* 2026-12 A 方向減法：金色只留給「獎項」語意（編輯職務、服務改用墨色） */
-.edcard__role,.hrow__yr{color:var(--text-red)}
-.tnode__year{color:#B93C0A} /* 米色底較深，用再深一階的紅才到 4.5:1 */
-.hn__yr{color:#8A6A1C}
-.edcard__meta .tag{color:var(--ink-soft);border-color:var(--line)}
-.jchip--svc b{color:var(--paper)}
-
-/* ===== 2026-12 新識別「E 句點」(identity-preview) ===== */
-:root{--text-red:#C2410C;--panel:#FDFBF7}
+/* ===== 2026-12 新識別「E 句點」===== */
 .footer__logo{height:56px;width:auto;display:block;margin:0 0 14px}
 .footer__morse{display:block;width:min(240px,60%);height:auto;color:rgba(246,241,231,.35);margin:0 auto 32px}
 .h1-dot{color:var(--coral)}
-.section-kicker:not(.gallery .section-kicker):not(.review .section-kicker){color:var(--text-red)}
-
-/* ===== 頁首電碼條：頁面頂端顯示含電碼條字標（≥40px），捲動後收成不含電碼條（identity-preview v2）===== */
-
 </style>
 <script type="application/ld+json">
 {
@@ -412,7 +387,7 @@ html[data-lang="zh"] .honors__toggle{letter-spacing:.02em}
       <a class="btn btn--solid" href="mailto:yychang@gs.ncku.edu.tw"><span class="en">Get in touch</span><span class="zh">與我聯絡</span></a>
     </div>
     <div class="hero__links">
-      <a class="plink" href="https://scholar.google.com.tw/citations?user=KzJsBuMAAAAJ&hl=en" target="_blank" rel="noopener">
+      <a class="plink" href="https://scholar.google.com.tw/citations?user=KzJsBuMAAAAJ&amp;hl=en" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="var(--coral)"><path d="M12 2L1 9l11 7 9-5.7V16h2V9L12 2z"/><path fill="var(--ink)" d="M5 13.2v3.3c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-3.3l-7 4.4-7-4.4z"/></svg>
         Google Scholar <span class="arr">&#8599;</span></a>
       <a class="plink" href="https://researchoutput.ncku.edu.tw/en/persons/yu-yu-chang" target="_blank" rel="noopener">
@@ -434,10 +409,9 @@ html[data-lang="zh"] .honors__toggle{letter-spacing:.02em}
   </figure>
 </header>
 
-<!-- ================= 數字帶 ================= -->
 <!-- ================= EDITORIAL ================= -->
 <section class="editorial" id="editorial">
-  <p class="section-kicker reveal enonly"><span class="enonly">Editorial Service</span></p>
+  <p class="section-kicker reveal enonly">Editorial Service</p>
   <h2 class="h2 reveal"><span class="en">Serving the field's journals.</span><span class="zh">期刊編輯</span></h2>
   <div class="ed__grid">
     <div class="edcard reveal"><div class="edcard__role"><span class="en">Editor</span><span class="zh">編輯</span></div><div class="edcard__j">Journal of Business Economics and Management</div><div class="edcard__meta"><span class="tag">SSCI</span> 2022 –</div></div>
@@ -450,7 +424,7 @@ html[data-lang="zh"] .honors__toggle{letter-spacing:.02em}
 <!-- ================= CAREER ================= -->
 <section class="career" id="career">
   <div class="career__inner">
-    <p class="section-kicker reveal enonly"><span class="enonly">Career</span></p>
+    <p class="section-kicker reveal enonly">Career</p>
     <h2 class="h2 reveal"><span class="en">The route so far.</span><span class="zh">專業歷程</span></h2>
     <div class="tl" id="timeline">
       <div class="tl__fill" id="tlFill"></div>
@@ -477,18 +451,18 @@ html[data-lang="zh"] .honors__toggle{letter-spacing:.02em}
   <h2 class="h2 reveal"><span class="en">Honors and Recognitions.</span><span class="zh">榮譽與<span class="nb">獲獎<span class="h1-dot">。</span></span></span></h2>
   <!-- 精選六項：近期且屬於主持人本人的獎 -->
   <div class="hn__grid">
-    <div class="hn reveal"><div class="hn__yr">2026</div><span class="hn__dia">&#9670;</span><div class="hn__t"><span class="en">Education Practice Award, Highly Commended</span><span class="zh">教育實踐獎：高度推薦</span></div><div class="hn__m"><span class="en">British Academy of Management · Experienced Category</span><span class="zh">英國管理學會（資深組）</span></div></div>
-    <div class="hn reveal d1"><div class="hn__yr">2026</div><span class="hn__dia">&#9670;</span><div class="hn__t"><span class="en">Excellent Research Award (First Tier)</span><span class="zh">研究優良獎（優一級）</span></div><div class="hn__m"><span class="en">College of Management, NCKU</span><span class="zh">114 年度成功大學管理學院</span></div></div>
-    <div class="hn reveal d2"><div class="hn__yr">2026</div><span class="hn__dia">&#9670;</span><div class="hn__t"><span class="en">Outstanding Project Award</span><span class="zh">教學實踐研究計畫績優計畫</span></div><div class="hn__m"><span class="en">Ministry of Education · 2024 Teaching Practice Research Program</span><span class="zh">教育部 113 年度</span></div></div>
-    <div class="hn reveal"><div class="hn__yr">2025</div><span class="hn__dia">&#9670;</span><div class="hn__t"><span class="en">Outstanding Research Award</span><span class="zh">研究傑出獎</span></div><div class="hn__m"><span class="en">College of Management, NCKU</span><span class="zh">113 年度成功大學管理學院</span></div></div>
-    <div class="hn reveal d1"><div class="hn__yr">2025</div><span class="hn__dia">&#9670;</span><div class="hn__t"><span class="en">Best Reviewer Award</span><span class="zh">最佳論文審查人獎</span></div><div class="hn__m"><span class="en">Academy of Management Annual Meeting</span><span class="zh">美國管理學會年會</span></div></div>
-    <div class="hn reveal d2"><div class="hn__yr">2024</div><span class="hn__dia">&#9670;</span><div class="hn__t"><span class="en">Best Paper Award · Entrepreneurship Track</span><span class="zh">領域最佳論文獎：創業管理</span></div><div class="hn__m"><span class="en">British Academy of Management</span><span class="zh">英國管理學會年會</span></div></div>
+    <div class="hn reveal"><div class="hn__yr">2026</div><span class="hn__dia" aria-hidden="true">&#9670;</span><div class="hn__t"><span class="en">Education Practice Award, Highly Commended</span><span class="zh">教育實踐獎：高度推薦</span></div><div class="hn__m"><span class="en">British Academy of Management · Experienced Category</span><span class="zh">英國管理學會（資深組）</span></div></div>
+    <div class="hn reveal d1"><div class="hn__yr">2026</div><span class="hn__dia" aria-hidden="true">&#9670;</span><div class="hn__t"><span class="en">Excellent Research Award (First Tier)</span><span class="zh">研究優良獎（優一級）</span></div><div class="hn__m"><span class="en">College of Management, NCKU</span><span class="zh">114 年度成功大學管理學院</span></div></div>
+    <div class="hn reveal d2"><div class="hn__yr">2026</div><span class="hn__dia" aria-hidden="true">&#9670;</span><div class="hn__t"><span class="en">Outstanding Project Award</span><span class="zh">教學實踐研究計畫績優計畫</span></div><div class="hn__m"><span class="en">Ministry of Education · 2024 Teaching Practice Research Program</span><span class="zh">教育部 113 年度</span></div></div>
+    <div class="hn reveal"><div class="hn__yr">2025</div><span class="hn__dia" aria-hidden="true">&#9670;</span><div class="hn__t"><span class="en">Outstanding Research Award</span><span class="zh">研究傑出獎</span></div><div class="hn__m"><span class="en">College of Management, NCKU</span><span class="zh">113 年度成功大學管理學院</span></div></div>
+    <div class="hn reveal d1"><div class="hn__yr">2025</div><span class="hn__dia" aria-hidden="true">&#9670;</span><div class="hn__t"><span class="en">Best Reviewer Award</span><span class="zh">最佳論文審查人獎</span></div><div class="hn__m"><span class="en">Academy of Management Annual Meeting</span><span class="zh">美國管理學會年會</span></div></div>
+    <div class="hn reveal d2"><div class="hn__yr">2024</div><span class="hn__dia" aria-hidden="true">&#9670;</span><div class="hn__t"><span class="en">Best Paper Award · Entrepreneurship Track</span><span class="zh">領域最佳論文獎：創業管理</span></div><div class="hn__m"><span class="en">British Academy of Management</span><span class="zh">英國管理學會年會</span></div></div>
   </div>
   <!-- 完整列表（可展開） -->
   <div class="honors__togglewrap reveal">
-    <button class="honors__toggle" id="hnToggle" aria-expanded="false" aria-controls="honorsFull">
+    <button class="honors__toggle" id="hnToggle" type="button" aria-expanded="false" aria-controls="honorsFull">
       <span class="t-more"><span class="en">View full list of honors</span><span class="zh">展開完整榮譽列表</span></span><span class="t-less"><span class="en">Show fewer honors</span><span class="zh">收合榮譽列表</span></span>
-      <span class="chev">&#9662;</span>
+      <span class="chev" aria-hidden="true">&#9662;</span>
     </button>
   </div>
   <div class="honors__full" id="honorsFull" hidden>
@@ -527,13 +501,10 @@ html[data-lang="zh"] .honors__toggle{letter-spacing:.02em}
     <div class="mq-wrap"><div class="mq" id="mq2"></div></div>
   </div>
   <div class="review__more">
-    <div class="review__btns">
-      <button class="honors__toggle" id="rvToggle" type="button" aria-expanded="false" aria-controls="rvFull">
-        <span class="t-more"><span class="en">View full review list</span><span class="zh">展開完整審稿列表</span></span><span class="t-less"><span class="en">Show less</span><span class="zh">收合審稿列表</span></span>
-        <span class="chev" aria-hidden="true">&#9662;</span>
-      </button>
-      <button class="honors__toggle" id="mqBtn" type="button" aria-pressed="false"><span class="en">Pause scrolling</span><span class="zh">暫停捲動</span></button>
-    </div>
+    <button class="honors__toggle" id="rvToggle" type="button" aria-expanded="false" aria-controls="rvFull">
+      <span class="t-more"><span class="en">View full review list</span><span class="zh">展開完整審稿列表</span></span><span class="t-less"><span class="en">Show less</span><span class="zh">收合審稿列表</span></span>
+      <span class="chev" aria-hidden="true">&#9662;</span>
+    </button>
     <ul class="rvlist" id="rvFull" hidden></ul>
   </div>
 </section>
@@ -543,7 +514,7 @@ html[data-lang="zh"] .honors__toggle{letter-spacing:.02em}
   <p class="section-kicker reveal"><span class="en">Industry Engagement</span><span class="zh">專業服務</span></p>
   <h2 class="h2 reveal"><span class="en">Beyond the campus.</span><span class="zh">產業連結</span></h2>
   <p class="industry__lead reveal"><span class="en">Co-creating with government and industry — services, advisory, corporate training, and academia–industry collaboration.</span><span class="zh">政府與企業共創：服務、輔導、內訓、產學合作</span></p>
-  <div class="logowall" id="logowall" role="list" aria-label="Industry and government partners"></div>
+  <div class="logowall" id="logowall" role="list" aria-label="Industry and government partners" data-zh-aria-label="產業與政府合作夥伴"></div>
 </section>
 
 <!-- ================= FOOTER ================= -->
@@ -575,22 +546,18 @@ html[data-lang="zh"] .honors__toggle{letter-spacing:.02em}
 <!-- /elab:footer -->
 
 <script>
+const $=id=>document.getElementById(id);
 
-/* ---------- 語言切換 ---------- */
-/* 語言切換、?lang= 深連結由共用的 i18n.js 處理；這裡只負責切換後重算版位 */
-function relayoutForLang(d){setTimeout(()=>{if(!window.__useIO)check();mqMeasure();if(window.refillTL)window.refillTL();},d);}
-ELabLang.onChange(()=>relayoutForLang(30));
-if(ELabLang.lang==='zh')relayoutForLang(60);
-
-/* ---------- 榮譽完整列表展開 ---------- */
-const hnToggle=document.getElementById('hnToggle'),honorsFull=document.getElementById('honorsFull');
-hnToggle.addEventListener('click',()=>{
-  const open=honorsFull.hasAttribute('hidden');
-  if(open){honorsFull.removeAttribute('hidden');hnToggle.setAttribute('aria-expanded','true');
-    honorsFull.querySelectorAll('.hrow').forEach((r,i)=>{r.style.opacity=0;r.style.transform='translateY(10px)';r.style.transition='opacity .5s,transform .5s';r.style.transitionDelay=(i*0.03)+'s';requestAnimationFrame(()=>requestAnimationFrame(()=>{r.style.opacity=1;r.style.transform='none';}));});
-  }else{honorsFull.setAttribute('hidden','');hnToggle.setAttribute('aria-expanded','false');}
-  setTimeout(check,40);
-});
+/* ---------- 可展開列表（榮譽、審稿）---------- */
+function toggleList(btn,list,onOpen){
+  btn.addEventListener('click',()=>{
+    const open=list.hidden;list.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+    if(open&&onOpen)onOpen();
+    check();
+  });
+}
+toggleList($('hnToggle'),$('honorsFull'),()=>$('honorsFull').querySelectorAll('.hrow').forEach((r,i)=>
+  r.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:500,delay:i*30,easing:'ease',fill:'backwards'})));
 
 /* ---------- Reviewer 跑馬燈（rAF 驅動，免疫 reduce-motion）---------- */
 /* 依履歷的審稿經歷，最近審過的排前面：[名稱, 年份]。跑馬燈與完整列表共用這一份。 */
@@ -667,7 +634,7 @@ const SVC=[
 ];
 const esc=t=>t.replace(/&/g,'&amp;');
 const chip=(t,svc)=>`<span class="jchip${svc?' jchip--svc':''}"><b>&#9679;</b>${esc(t)}</span>`;
-const mq1=document.getElementById('mq1'),mq2=document.getElementById('mq2');
+const mq1=$('mq1'),mq2=$('mq2'),mqBox=$('mqBox');
 (function(){
   const recent=REVIEWS.filter(r=>/2026$/.test(r[1])),older=REVIEWS.filter(r=>!/2026$/.test(r[1]));
   const rows=[0,1].map(k=>{
@@ -680,82 +647,51 @@ const mq1=document.getElementById('mq1'),mq2=document.getElementById('mq2');
     el.innerHTML=`<div class="mq__row">${h}</div><div class="mq__row" aria-hidden="true">${h}</div>`;});
 })();
 /* 完整列表 */
-document.getElementById('rvFull').innerHTML=SVC.concat(REVIEWS).map(r=>
+$('rvFull').innerHTML=SVC.concat(REVIEWS).map(r=>
   `<li class="rvrow"><span class="rvrow__n">${esc(r[0])}</span><span class="rvrow__y">${r[1]}</span></li>`).join('');
-const rvToggle=document.getElementById('rvToggle'),rvFull=document.getElementById('rvFull');
-rvToggle.addEventListener('click',()=>{
-  const open=rvFull.hidden;rvFull.hidden=!open;rvToggle.setAttribute('aria-expanded',String(open));
-  setTimeout(check,40);
-});
-/* 以時間計速（每秒像素），與螢幕更新率無關；看得到才跑；滑過、點選或按暫停鈕時停 */
-let w1=0,w2=0,x1=0,x2=null,mqLast=0,mqSeen=!('IntersectionObserver' in window),mqHover=false,mqPaused=false;
+toggleList($('rvToggle'),$('rvFull'));
+/* 以時間計速（每秒像素），與螢幕更新率無關；看得到才跑；滑過或點選時停 */
+let w1=0,w2=0,x1=0,x2=null,mqLast=0,mqSeen=false,mqHover=false,mqPaused=false;
 function mqMeasure(){
   w1=mq1.scrollWidth/2;w2=mq2.scrollWidth/2;
-  if(x2===null&&w2){ // 起點：第一排對齊標題左緣，第二排讓最新的期刊先出現在右側
+  if(x2===null){ // 起點：第一排對齊標題左緣，第二排讓最新的期刊先出現在右側
     x2=-Math.max(0,w2-innerWidth);x1=document.querySelector('.review__head .h2').getBoundingClientRect().left;
   }
 }
 function mqTick(now){
   const dt=Math.min(50,now-mqLast)/1000;mqLast=now;
   if(mqSeen&&!mqHover&&!mqPaused){
-    x1-=24*dt;if(w1&&x1<=-w1)x1+=w1;
-    x2+=20*dt;if(w2&&x2>=0)x2-=w2;
+    x1-=24*dt;if(x1<=-w1)x1+=w1;
+    x2+=20*dt;if(x2>=0)x2-=w2;
+    mq1.style.transform=`translateX(${x1}px)`;mq2.style.transform=`translateX(${x2}px)`;
   }
-  mq1.style.transform=`translateX(${x1}px)`;mq2.style.transform=`translateX(${x2||0}px)`;
   requestAnimationFrame(mqTick);
 }
-const mqBox=document.getElementById('mqBox'),mqBtn=document.getElementById('mqBtn');
-function setPaused(p){mqPaused=p;mqBtn.setAttribute('aria-pressed',String(p));}
-mqBox.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')mqHover=true;});
+mqBox.addEventListener('pointerenter',e=>{mqHover=e.pointerType==='mouse';});
 mqBox.addEventListener('pointerleave',()=>{mqHover=false;});
-mqBox.addEventListener('click',()=>setPaused(!mqPaused));
-mqBtn.addEventListener('click',()=>setPaused(!mqPaused));
-if('IntersectionObserver' in window)new IntersectionObserver(es=>{mqSeen=es[es.length-1].isIntersecting;}).observe(mqBox);
+mqBox.addEventListener('click',()=>{mqPaused=!mqPaused;});
+new IntersectionObserver(es=>{mqSeen=es[es.length-1].isIntersecting;}).observe(mqBox);
+/* 網路字體載入後寬度會變，重新量測，接縫才不會跳 */
+const mqSize=new ResizeObserver(mqMeasure);mqSize.observe(mq1);mqSize.observe(mq2);
+mqMeasure();requestAnimationFrame(mqTick);
 
-/* ---------- reveal + timeline ---------- */
-const revealEls=[...document.querySelectorAll('.reveal')];
-const tnodes=[...document.querySelectorAll('.tnode')];
-const tl=document.getElementById('timeline'),tlFill=document.getElementById('tlFill');
+/* ---------- 捲動進場 + 時間軸 ---------- */
+let revealEls=[...document.querySelectorAll('.reveal')];
+const tnodes=[...document.querySelectorAll('.tnode')],tl=$('timeline'),tlFill=$('tlFill');
 function check(){
-  const vh=innerHeight;
-  for(let i=revealEls.length-1;i>=0;i--){
-    if(revealEls[i].getBoundingClientRect().top<vh*.88){revealEls[i].classList.add('in');revealEls.splice(i,1);}
-  }
+  const vh=innerHeight,top=el=>el.getBoundingClientRect().top;
+  revealEls=revealEls.filter(el=>{if(top(el)>=vh*.88)return true;el.classList.add('in');});
   let lastLit=null;
-  tnodes.forEach(n=>{if(n.getBoundingClientRect().top<vh*.82){n.classList.add('in');lastLit=n;}});
-  if(lastLit&&tl){const tr=tl.getBoundingClientRect(),nr=lastLit.getBoundingClientRect();tlFill.style.height=Math.max(0,nr.top-tr.top+14)+'px';}
+  tnodes.forEach(n=>{if(top(n)<vh*.82){n.classList.add('in');lastLit=n;}});
+  if(lastLit)tlFill.style.height=Math.max(0,top(lastLit)-top(tl)+14)+'px';
 }
-/* 嵌入 Wix 時：iframe 的 innerHeight=整框高（vh 檢查會「載入即全亮」）、且捲動發生在
-   母頁（iframe 永不觸發 scroll）→ 改用 IntersectionObserver：它以「訪客實際螢幕」
-   （頂層視窗）計算可視，跨 iframe 有效 → 漸進亮起/珊瑚線生長效果完整恢復。 */
-const useIO=false;  /* 原本只在嵌入 Wix 時啟用；嵌入模式已於 2026-12 移除 */
-window.__useIO=useIO;
-let last=0;
-addEventListener('scroll',()=>{const n=performance.now();if(n-last>70){last=n;if(!useIO)check();}},{passive:true});
-addEventListener('resize',()=>{if(!useIO)check();mqMeasure();});
-mqMeasure();if(!useIO)check();requestAnimationFrame(mqTick);
-if(useIO){
-  const fillTo=(el)=>{
-    const tr=tl.getBoundingClientRect(),nr=el.getBoundingClientRect();
-    const h=Math.max(0,nr.top-tr.top+14);
-    if(h>(parseFloat(tlFill.style.height)||0))tlFill.style.height=h+'px';
-  };
-  window.refillTL=()=>{ // 語言切換 → 時間軸動畫重播（歸零重置、重新觀察，捲動時再漸進生長）
-    tlFill.style.height='0px';
-    tnodes.forEach(n=>{n.classList.remove('in');io.unobserve(n);io.observe(n);});
-  };
-  const io=new IntersectionObserver(es=>{
-    es.forEach(en=>{
-      if(!en.isIntersecting)return;
-      const el=en.target;
-      el.classList.add('in');
-      if(el.classList.contains('tnode'))fillTo(el);
-      io.unobserve(el);
-    });
-  },{threshold:.15,rootMargin:'0px 0px -8% 0px'});
-  revealEls.forEach(e=>io.observe(e));
-  tnodes.forEach(n=>io.observe(n));
-}
+/* 每個畫面最多檢查一次，而且捲動停下的最後位置一定會檢查到 */
+let checkQueued=false;
+function queueCheck(){if(!checkQueued){checkQueued=true;requestAnimationFrame(()=>{checkQueued=false;check();});}}
+addEventListener('scroll',queueCheck,{passive:true});
+addEventListener('resize',queueCheck);
+ELabLang.onChange(queueCheck); // ?lang= 與切換由共用的 i18n.js 處理；這裡只重算版位
+check();
 
 /* ---------- Industry Engagement：聚光名錄（IO 進場 + 輪替聚光）---------- */
 (function(){
@@ -776,8 +712,7 @@ if(useIO){
     {en:"NCKU Hospital",zh:"成大附設醫院",logo:"logos/nckuh.png"},
     {en:"Hult Prize",zh:"Hult Prize",logo:"logos/hult.png"}
   ];
-  const wall=document.getElementById('logowall');
-  if(!wall)return;
+  const wall=$('logowall');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const tiles=INDUSTRY.map(o=>{
     const d=document.createElement('div');
@@ -785,20 +720,12 @@ if(useIO){
     d.setAttribute('role','listitem');
     const img=document.createElement('img');
     img.src=o.logo;img.loading='lazy';img.width=150;img.height=64;
-    img.setAttribute('data-en',o.en);img.setAttribute('data-zh',o.zh);
+    img.alt=img.title=o.en;img.setAttribute('data-zh-alt',o.zh);img.setAttribute('data-zh-title',o.zh); // 語言切換由 i18n.js 處理
     d.appendChild(img);wall.appendChild(d);
     return d;
   });
-  /* alt/title 依語言切換 */
-  function applyLang(){
-    const zh=ELabLang.lang==='zh';
-    tiles.forEach(t=>{const img=t.firstChild,n=img.getAttribute(zh?'data-zh':'data-en');img.alt=n;img.title=n;});
-  }
-  applyLang();
-  ELabLang.onChange(()=>setTimeout(applyLang,10));
-
   /* 聚光輪替：每 ~4s 隨機一個，1.8s 後移除；同時僅一個；document.hidden 時暫停 */
-  let spotInt=null,current=null,started=false;
+  let current=null;
   function spotOnce(){
     if(document.hidden)return;
     if(current){current.classList.remove('spot');current=null;}
@@ -806,28 +733,24 @@ if(useIO){
     t.classList.add('spot');current=t;
     setTimeout(()=>{if(current===t){t.classList.remove('spot');current=null;}},1800);
   }
-  function startSpot(){if(started||reduce)return;started=true;spotInt=setInterval(spotOnce,4000);}
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden&&current){current.classList.remove('spot');current=null;}
   });
 
   /* 進場：隨機順序、交錯延遲彈入（一次性，IO 觸發後 unobserve）*/
-  let entered=reduce;
   function enter(){
-    if(entered)return;entered=true;
     const order=tiles.map((_,i)=>i);
     for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const tmp=order[i];order[i]=order[j];order[j]=tmp;}
     const step=1150/tiles.length; // 最後一格 <1.15s 起跳，+450ms transition → 總長 ≤1.6s
     order.forEach((idx,k)=>setTimeout(()=>tiles[idx].classList.remove('ltile--hidden'),k*step));
-    setTimeout(startSpot,order.length*step+520);
+    setTimeout(()=>setInterval(spotOnce,4000),order.length*step+520);
   }
-  if(reduce){startSpot();}
-  else if('IntersectionObserver' in window){
+  if(!reduce){
     const io=new IntersectionObserver(es=>{
-      es.forEach(en=>{if(en.isIntersecting){enter();io.disconnect();}});
+      if(es.some(en=>en.isIntersecting)){io.disconnect();enter();}
     },{threshold:.18,rootMargin:'0px 0px -6% 0px'});
     io.observe(wall);
-  }else{enter();}
+  }
 })();
 </script>
 </body>
