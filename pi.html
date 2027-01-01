@@ -101,7 +101,7 @@ html[data-lang="zh"] .btn{letter-spacing:.04em}
 .hero__figure::after{content:'';position:absolute;left:-46px;top:-40px;width:150px;height:150px;
   background-image:radial-gradient(rgba(24,42,68,.3) 1.5px,transparent 1.5px);background-size:14px 14px;
   -webkit-mask-image:radial-gradient(circle at 30% 30%,#000,transparent 70%);mask-image:radial-gradient(circle at 30% 30%,#000,transparent 70%);}
-.hero__figure img{position:relative;z-index:2;width:100%;display:block;border-radius:24px;border:1px solid var(--line);
+.hero__figure img{position:relative;z-index:2;width:100%;height:auto;display:block;border-radius:24px;border:1px solid var(--line);
   aspect-ratio:14/15;object-fit:cover;object-position:top}
 
 /* ---------- section 通用 ---------- */
@@ -167,7 +167,9 @@ html[data-lang="zh"] .honors__toggle{letter-spacing:.02em}
 .honors__toggle:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
 .honors__toggle .chev{transition:transform .3s}
 .honors__full[hidden]{display:none}
-body.hfull-open .honors__toggle .chev{transform:rotate(180deg)}
+.honors__toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.honors__toggle .t-less,.honors__toggle[aria-expanded="true"] .t-more{display:none}
+.honors__toggle[aria-expanded="true"] .t-less{display:inline}
 
 /* ---------- Reviewer marquee ---------- */
 .review{background:var(--night);color:var(--paper);padding:clamp(52px,8vh,86px) 0;overflow:hidden}
@@ -185,6 +187,15 @@ body.hfull-open .honors__toggle .chev{transform:rotate(180deg)}
 .jchip b{color:var(--coral-soft);margin-right:8px;font-weight:700}
 .jchip--svc{border-color:rgba(176,138,46,.42);background:rgba(176,138,46,.07)}
 .jchip--svc b{color:var(--gold)}
+.review__more{max-width:1280px;margin:30px auto 0;padding:0 clamp(20px,5vw,64px)}
+.review__btns{display:flex;flex-wrap:wrap;gap:12px}
+.review .honors__toggle{border-color:rgba(246,241,231,.45);color:var(--paper)}
+.review .honors__toggle:hover,.review #mqBtn[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.rvlist{list-style:none;margin-top:26px;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,4vw,64px)}
+.rvlist[hidden]{display:none}
+.rvrow{display:flex;justify-content:space-between;gap:18px;align-items:baseline;padding:11px 2px;border-bottom:1px solid rgba(246,241,231,.12);font-size:14px;line-height:1.5}
+.rvrow__y{flex:none;max-width:46%;text-align:right;color:var(--coral-soft);font-size:13px;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.rvlist{grid-template-columns:1fr}}
 .review__foot{max-width:1280px;margin:30px auto 0;padding:0 clamp(20px,5vw,64px);color:rgba(246,241,231,.55);font-size:13px;letter-spacing:.03em}
 
 /* ---------- Industry Engagement（聚光名錄）---------- */
@@ -258,9 +269,11 @@ body.hfull-open .honors__toggle .chev{transform:rotate(180deg)}
 /* 2026-12 A 方向減法：章節小標改句首大寫、收字距（全大寫寬字距只留首屏 hero kicker） */
 .section-kicker{font-size:14px;letter-spacing:.02em;text-transform:none;font-weight:600}
 /* 2026-12 A 方向減法：金色只留給「獎項」語意（編輯職務、服務改用墨色） */
-.edcard__role{color:var(--coral)}
+.edcard__role,.hrow__yr{color:var(--text-red)}
+.tnode__year{color:#B93C0A} /* 米色底較深，用再深一階的紅才到 4.5:1 */
+.hn__yr{color:#8A6A1C}
 .edcard__meta .tag{color:var(--ink-soft);border-color:var(--line)}
-.jchip--svc b{color:var(--ink)}
+.jchip--svc b{color:var(--paper)}
 
 /* ===== 2026-12 新識別「E 句點」(identity-preview) ===== */
 :root{--text-red:#C2410C;--panel:#FDFBF7}
@@ -414,7 +427,10 @@ body.hfull-open .honors__toggle .chev{transform:rotate(180deg)}
     </div>
   </div>
   <figure class="hero__figure reveal in">
-    <img src="https://static.wixstatic.com/media/56b4ef_d10691cdbadd426596bafc78e2322930~mv2.jpg/v1/fit/w_1200,h_1400,q_88/alex.jpg" alt="Portrait of Professor Alex Yu-Yu Chang">
+    <img src="https://static.wixstatic.com/media/56b4ef_d10691cdbadd426596bafc78e2322930~mv2.jpg/v1/fit/w_1200,h_1400,q_88/alex.jpg"
+      srcset="https://static.wixstatic.com/media/56b4ef_d10691cdbadd426596bafc78e2322930~mv2.jpg/v1/fit/w_480,h_560,q_88/alex.jpg 480w, https://static.wixstatic.com/media/56b4ef_d10691cdbadd426596bafc78e2322930~mv2.jpg/v1/fit/w_840,h_980,q_88/alex.jpg 840w, https://static.wixstatic.com/media/56b4ef_d10691cdbadd426596bafc78e2322930~mv2.jpg/v1/fit/w_1200,h_1400,q_88/alex.jpg 1200w"
+      sizes="(max-width:960px) min(78vw,340px), 420px" width="1120" height="1200" fetchpriority="high"
+      alt="Portrait of Professor Alex Yu-Yu Chang" data-zh-alt="張佑宇教授肖像">
   </figure>
 </header>
 
@@ -424,7 +440,7 @@ body.hfull-open .honors__toggle .chev{transform:rotate(180deg)}
   <p class="section-kicker reveal enonly"><span class="enonly">Editorial Service</span></p>
   <h2 class="h2 reveal"><span class="en">Serving the field's journals.</span><span class="zh">期刊編輯</span></h2>
   <div class="ed__grid">
-    <div class="edcard reveal"><div class="edcard__role"><span class="en">Editor</span><span class="zh">編輯委員</span></div><div class="edcard__j">Journal of Business Economics and Management</div><div class="edcard__meta"><span class="tag">SSCI</span> 2022 –</div></div>
+    <div class="edcard reveal"><div class="edcard__role"><span class="en">Editor</span><span class="zh">編輯</span></div><div class="edcard__j">Journal of Business Economics and Management</div><div class="edcard__meta"><span class="tag">SSCI</span> 2022 –</div></div>
     <div class="edcard reveal d1"><div class="edcard__role"><span class="en">Associate Editor</span><span class="zh">副主編</span></div><div class="edcard__j">Canadian Journal of Administrative Sciences</div><div class="edcard__meta"><span class="tag">SSCI</span> 2023 –</div></div>
     <div class="edcard reveal d2"><div class="edcard__role"><span class="en">Associate Editor</span><span class="zh">副主編</span></div><div class="edcard__j">Asia Pacific Management Review</div><div class="edcard__meta"><span class="tag">ESCI</span> 2024 –</div></div>
     <div class="edcard reveal d3"><div class="edcard__role"><span class="en">Editorial Board Member</span><span class="zh">編輯委員</span></div><div class="edcard__j">British Journal of Management</div><div class="edcard__meta"><span class="tag">SSCI</span> 2024 –</div></div>
@@ -459,22 +475,28 @@ body.hfull-open .honors__toggle .chev{transform:rotate(180deg)}
 <section class="honors" id="honors">
   <p class="section-kicker reveal"><span class="en">Honors</span><span class="zh">榮譽</span></p>
   <h2 class="h2 reveal"><span class="en">Honors and Recognitions.</span><span class="zh">榮譽與<span class="nb">獲獎<span class="h1-dot">。</span></span></span></h2>
-  <!-- 精選最新四項 -->
+  <!-- 精選六項：近期且屬於主持人本人的獎 -->
   <div class="hn__grid">
+    <div class="hn reveal"><div class="hn__yr">2026</div><span class="hn__dia">&#9670;</span><div class="hn__t"><span class="en">Education Practice Award, Highly Commended</span><span class="zh">教育實踐獎：高度推薦</span></div><div class="hn__m"><span class="en">British Academy of Management · Experienced Category</span><span class="zh">英國管理學會（資深組）</span></div></div>
+    <div class="hn reveal d1"><div class="hn__yr">2026</div><span class="hn__dia">&#9670;</span><div class="hn__t"><span class="en">Excellent Research Award (First Tier)</span><span class="zh">研究優良獎（優一級）</span></div><div class="hn__m"><span class="en">College of Management, NCKU</span><span class="zh">114 年度成功大學管理學院</span></div></div>
+    <div class="hn reveal d2"><div class="hn__yr">2026</div><span class="hn__dia">&#9670;</span><div class="hn__t"><span class="en">Outstanding Project Award</span><span class="zh">教學實踐研究計畫績優計畫</span></div><div class="hn__m"><span class="en">Ministry of Education · 2024 Teaching Practice Research Program</span><span class="zh">教育部 113 年度</span></div></div>
     <div class="hn reveal"><div class="hn__yr">2025</div><span class="hn__dia">&#9670;</span><div class="hn__t"><span class="en">Outstanding Research Award</span><span class="zh">研究傑出獎</span></div><div class="hn__m"><span class="en">College of Management, NCKU</span><span class="zh">113 年度成功大學管理學院</span></div></div>
     <div class="hn reveal d1"><div class="hn__yr">2025</div><span class="hn__dia">&#9670;</span><div class="hn__t"><span class="en">Best Reviewer Award</span><span class="zh">最佳論文審查人獎</span></div><div class="hn__m"><span class="en">Academy of Management Annual Meeting</span><span class="zh">美國管理學會年會</span></div></div>
     <div class="hn reveal d2"><div class="hn__yr">2024</div><span class="hn__dia">&#9670;</span><div class="hn__t"><span class="en">Best Paper Award · Entrepreneurship Track</span><span class="zh">領域最佳論文獎：創業管理</span></div><div class="hn__m"><span class="en">British Academy of Management</span><span class="zh">英國管理學會年會</span></div></div>
-    <div class="hn reveal d3"><div class="hn__yr">2019 – 24</div><span class="hn__dia">&#9670;</span><div class="hn__t"><span class="en">MOST Young Scholar Fellowship</span><span class="zh">科技部年輕學者養成計畫</span></div><div class="hn__m"><span class="en">Ministry of Science and Technology</span><span class="zh">科技部愛因斯坦計畫</span></div></div>
   </div>
   <!-- 完整列表（可展開） -->
   <div class="honors__togglewrap reveal">
-    <button class="honors__toggle" id="hnToggle" aria-expanded="false">
-      <span class="en">View full list of honors</span><span class="zh">展開完整榮譽列表</span>
+    <button class="honors__toggle" id="hnToggle" aria-expanded="false" aria-controls="honorsFull">
+      <span class="t-more"><span class="en">View full list of honors</span><span class="zh">展開完整榮譽列表</span></span><span class="t-less"><span class="en">Show fewer honors</span><span class="zh">收合榮譽列表</span></span>
       <span class="chev">&#9662;</span>
     </button>
   </div>
   <div class="honors__full" id="honorsFull" hidden>
+    <div class="hrow"><div class="hrow__yr">2026</div><div class="hrow__t"><span class="en">Doctoral Dissertation Award, Honorable Mention <span class="org">· Chinese Society for Management of Technology · as advisor</span></span><span class="zh">指導博士生榮獲中華民國科技管理學會 115 年度科技管理博士論文獎佳作獎</span></div></div>
+    <div class="hrow"><div class="hrow__yr">2026</div><div class="hrow__t"><span class="en">Outstanding Award, Grand Review and Competition for PhD Student and Postdoctoral Research <span class="org">· NCKU · as advisor</span></span><span class="zh">指導博士生榮獲成功大學 115 年度 Grand Review 博士生暨博士後研究學術競賽博士生傑出獎</span></div></div>
+    <div class="hrow"><div class="hrow__yr">2026</div><div class="hrow__t"><span class="en">Excellence Award (Doctoral Category), Selection of Young Scholars' Innovation <span class="org">· Taiwan Comprehensive University System · as advisor</span></span><span class="zh">指導博士生榮獲 2026 臺灣綜合大學系統年輕學者創新研發成果選拔：博士組優等獎</span></div></div>
     <div class="hrow"><div class="hrow__yr">2024 – 26</div><div class="hrow__t"><span class="en">Fubon Life Management Master's &amp; PhD Thesis Awards, Distinguished, Excellent &amp; Outstanding <span class="org">· as advisor</span></span><span class="zh">指導碩博士生榮獲富邦人壽管理博碩士論文獎（特優、優等、佳作）</span></div></div>
+    <div class="hrow"><div class="hrow__yr">2021 – 26</div><div class="hrow__t"><span class="en">Multiple TSC Awards for Outstanding Master's &amp; PhD Dissertations <span class="org">· as advisor</span></span><span class="zh">指導碩博士生多次榮獲崇越論文大賞（特優／優等／佳作）</span></div></div>
     <div class="hrow"><div class="hrow__yr">2024</div><div class="hrow__t"><span class="en">Teaching Innovation Award: Excellence in EMI Teaching <span class="org">· NCKU</span></span><span class="zh">112 年度成功大學教學創新：EMI 教學優良獎</span></div></div>
     <div class="hrow"><div class="hrow__yr">2024</div><div class="hrow__t"><span class="en">Outstanding Advisor Award <span class="org">· NCKU</span></span><span class="zh">112 年度成功大學輔導優良獎</span></div></div>
     <div class="hrow"><div class="hrow__yr">2023</div><div class="hrow__t"><span class="en">Excellence Award, Young Scholars' Innovative R&amp;D Selection, Humanities &amp; Social Sciences <span class="org">· Taiwan Comprehensive University System</span></span><span class="zh">2023 年台灣綜合大學系統年輕學者創新研發成果選拔：人社領域優等獎</span></div></div>
@@ -482,11 +504,14 @@ body.hfull-open .honors__toggle .chev{transform:rotate(180deg)}
     <div class="hrow"><div class="hrow__yr">2022</div><div class="hrow__t"><span class="en">Tainan Outstanding Youth for Social Impact</span><span class="zh">111 年台南市社會優秀青年</span></div></div>
     <div class="hrow"><div class="hrow__yr">2021</div><div class="hrow__t"><span class="en">Best Paper Award · Organisational Psychology Track <span class="org">· British Academy of Management</span></span><span class="zh">2021 英國管理學會年會領域最佳論文獎：組織心理學</span></div></div>
     <div class="hrow"><div class="hrow__yr">2021</div><div class="hrow__t"><span class="en">Best Paper Award · Strategy Track <span class="org">· British Academy of Management</span></span><span class="zh">2021 英國管理學會年會領域最佳論文獎：策略</span></div></div>
+    <div class="hrow"><div class="hrow__yr">2019 – 24</div><div class="hrow__t"><span class="en">MOST Young Scholar Fellowship <span class="org">· Ministry of Science and Technology</span></span><span class="zh">科技部年輕學者養成計畫（愛因斯坦計畫）</span></div></div>
+    <div class="hrow"><div class="hrow__yr">2019</div><div class="hrow__t"><span class="en">Outstanding Master's Thesis Award <span class="org">· Chinese Society for Management of Technology · as advisor</span></span><span class="zh">指導碩士生榮獲 108 年中華民國科技管理學會碩士論文佳作獎</span></div></div>
     <div class="hrow"><div class="hrow__yr">2019</div><div class="hrow__t"><span class="en">PICMET Brad Hosler Award for Outstanding Student Paper <span class="org">· as advisor</span></span><span class="zh">指導博士生榮獲美國 PICMET 2019 國際研討會年度最佳學生論文獎</span></div></div>
-    <div class="hrow"><div class="hrow__yr">2019 – 26</div><div class="hrow__t"><span class="en">Multiple TSC Awards for Outstanding Master's &amp; PhD Dissertations <span class="org">· as advisor</span></span><span class="zh">指導碩博士生多次榮獲崇越論文大賞（特優／優等／佳作）</span></div></div>
     <div class="hrow"><div class="hrow__yr">2017</div><div class="hrow__t"><span class="en">Honorary Member, Phi Tau Phi Scholastic Honor Society</span><span class="zh">中華民國斐陶斐榮譽學會榮譽會員</span></div></div>
     <div class="hrow"><div class="hrow__yr">2014</div><div class="hrow__t"><span class="en">Best Paper Award <span class="org">· Chinese Society for Management of Technology Annual Conference</span></span><span class="zh">2014 中華民國科技管理學會年會暨論文研討會最佳論文獎</span></div></div>
     <div class="hrow"><div class="hrow__yr">2014</div><div class="hrow__t"><span class="en">First Prize · IACMR Li Ning Dissertation Grant <span class="org">· USA</span></span><span class="zh">2014 美國 IACMR Li Ning 博士論文一等獎</span></div></div>
+    <div class="hrow"><div class="hrow__yr">2013</div><div class="hrow__t"><span class="en">Best Paper Award · Entrepreneurial Learning in Organisations Track <span class="org">· Institute for Small Business and Entrepreneurship Conference, UK</span></span><span class="zh">第 36 屆英國 ISBE 國際研討會最佳論文獎</span></div></div>
+    <div class="hrow"><div class="hrow__yr">2013</div><div class="hrow__t"><span class="en">PICMET Brad Hosler Award for Outstanding Student Paper <span class="org">· USA</span></span><span class="zh">美國 PICMET 2013 國際研討會年度最佳學生論文獎</span></div></div>
   </div>
 </section>
 
@@ -497,8 +522,20 @@ body.hfull-open .honors__toggle .chev{transform:rotate(180deg)}
     <h2 class="h2 reveal"><span class="en">Academic engagement &amp; peer review.</span><span class="zh">學術社群參與及審稿</span></h2>
     <p class="review__lead reveal"><span class="en">Editorial contributor, reviewer and grant panelist for 60+ international journals, conferences, and national research programs.</span><span class="zh">擔任 60 餘份國際期刊、研討會與國家型研究計畫審查委員。</span></p>
   </div>
-  <div class="mq-wrap"><div class="mq" id="mq1"></div></div>
-  <div class="mq-wrap"><div class="mq" id="mq2"></div></div>
+  <div id="mqBox">
+    <div class="mq-wrap"><div class="mq" id="mq1"></div></div>
+    <div class="mq-wrap"><div class="mq" id="mq2"></div></div>
+  </div>
+  <div class="review__more">
+    <div class="review__btns">
+      <button class="honors__toggle" id="rvToggle" type="button" aria-expanded="false" aria-controls="rvFull">
+        <span class="t-more"><span class="en">View full review list</span><span class="zh">展開完整審稿列表</span></span><span class="t-less"><span class="en">Show less</span><span class="zh">收合審稿列表</span></span>
+        <span class="chev" aria-hidden="true">&#9662;</span>
+      </button>
+      <button class="honors__toggle" id="mqBtn" type="button" aria-pressed="false"><span class="en">Pause scrolling</span><span class="zh">暫停捲動</span></button>
+    </div>
+    <ul class="rvlist" id="rvFull" hidden></ul>
+  </div>
 </section>
 
 <!-- ================= INDUSTRY ENGAGEMENT ================= -->
@@ -549,34 +586,131 @@ if(ELabLang.lang==='zh')relayoutForLang(60);
 const hnToggle=document.getElementById('hnToggle'),honorsFull=document.getElementById('honorsFull');
 hnToggle.addEventListener('click',()=>{
   const open=honorsFull.hasAttribute('hidden');
-  if(open){honorsFull.removeAttribute('hidden');document.body.classList.add('hfull-open');hnToggle.setAttribute('aria-expanded','true');
+  if(open){honorsFull.removeAttribute('hidden');hnToggle.setAttribute('aria-expanded','true');
     honorsFull.querySelectorAll('.hrow').forEach((r,i)=>{r.style.opacity=0;r.style.transform='translateY(10px)';r.style.transition='opacity .5s,transform .5s';r.style.transitionDelay=(i*0.03)+'s';requestAnimationFrame(()=>requestAnimationFrame(()=>{r.style.opacity=1;r.style.transform='none';}));});
-  }else{honorsFull.setAttribute('hidden','');document.body.classList.remove('hfull-open');hnToggle.setAttribute('aria-expanded','false');}
+  }else{honorsFull.setAttribute('hidden','');hnToggle.setAttribute('aria-expanded','false');}
   setTimeout(check,40);
 });
 
 /* ---------- Reviewer 跑馬燈（rAF 驅動，免疫 reduce-motion）---------- */
-const JOURNALS=["Technovation","IEEE Transactions on Engineering Management","Journal of Management Studies","British Journal of Management","Journal of Business Research","European Management Journal","Entrepreneurship Theory and Practice","Human Resource Management","Academy of Management Learning & Education","Technological Forecasting and Social Change","Organizational Behavior and Human Decision Processes","International Small Business Journal","International Entrepreneurship and Management Journal","Journal of Small Business Management","Asia Pacific Journal of Management","R&D Management","Personnel Review","Human Resource Management Journal","Journal of Occupational and Organizational Psychology","Human Resource Development Quarterly","Creativity and Innovation Management","Journal of Happiness Studies","Entrepreneurship & Regional Development","Venture Capital","Australian Journal of Management","Decision Support Systems","Sustainable Development","Current Psychology","Education + Training","Technology Analysis & Strategic Management","Journal of Engineering and Technology Management","Strategic Change","Entrepreneurship Research Journal","Total Quality Management & Business Excellence","Frontiers in Psychology","NTU Management Review","British Academy of Management Conference","Academy of Management Annual Meeting"];
-/* 服務項目（金色 chip，比照期刊格式）——PICMET／國科會計畫／教育部教學實踐計畫 */
-const SVC_ROW1=["PICMET Panel of Reviewers (2014 – 2024)","Research Grant Reviewer, National Science and Technology Council (2021 – 2026)"];
-const SVC_ROW2=["Reviewer, Ministry of Education Teaching Practice Research Program"];
-function chip(txt,svc){return `<span class="jchip${svc?' jchip--svc':''}"><b>&#9679;</b>${txt.replace(/&/g,'&amp;')}</span>`;}
-function buildMarquee(el,list,svc){
-  const cells=(svc||[]).map(s=>chip(s,true)).concat(list.map(j=>chip(j,false)));
-  const row=`<div class="mq__row">`+cells.join('')+`</div>`;
-  el.innerHTML=row+row; // 兩份無縫接續
-}
-// 分兩排：奇偶交錯、反向流動；服務項目置於各排開頭
-const odd=JOURNALS.filter((_,i)=>i%2===0), even=JOURNALS.filter((_,i)=>i%2===1);
+/* 依履歷的審稿經歷，最近審過的排前面：[名稱, 年份]。跑馬燈與完整列表共用這一份。 */
+const REVIEWS=[
+  ["Journal of International Business Studies","2026"],
+  ["British Journal of Management","2017 – 2026"],
+  ["Academy of Management Annual Meeting","2013, 2024 – 2026"],
+  ["Technovation","2026"],
+  ["International Journal of Human-Computer Interaction","2026"],
+  ["Economics of Innovation and New Technology","2026"],
+  ["Journal of Occupational and Organizational Psychology","2022 – 2026"],
+  ["International Journal of Management Education","2026"],
+  ["Personnel Review","2026"],
+  ["Human Resource Management Journal","2024 – 2026"],
+  ["Technological Forecasting and Social Change","2015 – 2026"],
+  ["Total Quality Management & Business Excellence","2026"],
+  ["Education + Training","2026"],
+  ["International Journal of Human Resource Management","2021 – 2022, 2026"],
+  ["Journal of Technology Management","2017 – 2022, 2026"],
+  ["Journal of Southern Taiwan University of Science and Technology","2026"],
+  ["NTU Management Review","2025 – 2026"],
+  ["Journal of Organization and Management","2023 – 2025"],
+  ["Technology Analysis & Strategic Management","2025"],
+  ["Entrepreneurship Theory and Practice","2024 – 2025"],
+  ["IEEE Transactions on Engineering Management","2022 – 2025"],
+  ["Human Resource Development Quarterly","2025"],
+  ["Human Resource Management","2025"],
+  ["Journal of Management Studies","2024 – 2025"],
+  ["International Entrepreneurship and Management Journal","2022 – 2025"],
+  ["Cogent Business & Management","2024 – 2025"],
+  ["Academy of Management Learning & Education","2024"],
+  ["Journal of Business Research","2017 – 2024"],
+  ["Decision Support Systems","2024"],
+  ["Sustainable Development","2024"],
+  ["British Academy of Management Conference","2019 – 2024"],
+  ["Journal of Small Business Management","2018 – 2023"],
+  ["Australian Journal of Management","2023"],
+  ["Entrepreneurship Research Journal","2018 – 2023"],
+  ["Strategic Change","2023"],
+  ["New England Journal of Entrepreneurship","2022"],
+  ["Asia Pacific Journal of Management","2019 – 2022"],
+  ["Venture Capital","2022"],
+  ["Current Psychology","2020 – 2022"],
+  ["Asian Economic Journal","2022"],
+  ["Journal of Asian Public Policy","2022"],
+  ["Rationality and Society","2022"],
+  ["Organizational Behavior and Human Decision Processes","2022"],
+  ["Journal of Engineering and Technology Management","2021"],
+  ["Journal of Hospitality and Tourism","2021"],
+  ["Entrepreneurship & Regional Development","2016 – 2021"],
+  ["Tourism and Hospitality Research","2021"],
+  ["DLSU Business & Economics Review","2021"],
+  ["SAGE Open (Guest Editor)","2020"],
+  ["International Journal of Business Excellence","2020"],
+  ["International Small Business Journal","2019"],
+  ["Frontiers in Psychology","2019"],
+  ["Educational Management Administration & Leadership","2019"],
+  ["Journal of Happiness Studies","2018"],
+  ["Creativity and Innovation Management","2012 – 2013, 2015 – 2016, 2018"],
+  ["Journal of Applied Social Psychology","2017"],
+  ["Journal of Entrepreneurship, Management and Innovation","2015, 2017"],
+  ["Journal of Small Business and Enterprise Development","2015 – 2016"],
+  ["R&D Management","2013 – 2015"],
+  ["European Management Journal","2015"],
+  ["Innovation: Management, Policy & Practice","2014"],
+  ["International Conference on Neural Information Processing","2010"]
+];
+/* 服務項目（米白點 chip）：排在 2026 年審過的期刊之後 */
+const SVC=[
+  ["Research Grant Reviewer, National Science and Technology Council","2021 – 2026"],
+  ["Reviewer, Ministry of Education Teaching Practice Research Program","2026"],
+  ["Editorial Board Member, Journal of Southern Taiwan University of Science and Technology","2026"],
+  ["PICMET Panel of Reviewers","2014 – 2024"]
+];
+const esc=t=>t.replace(/&/g,'&amp;');
+const chip=(t,svc)=>`<span class="jchip${svc?' jchip--svc':''}"><b>&#9679;</b>${esc(t)}</span>`;
 const mq1=document.getElementById('mq1'),mq2=document.getElementById('mq2');
-buildMarquee(mq1,odd,SVC_ROW1);buildMarquee(mq2,even,SVC_ROW2);
-let w1=0,w2=0,x1=0,x2=0;
-function mqMeasure(){w1=mq1.firstChild? mq1.scrollWidth/2:0; w2=mq2.scrollWidth/2;}
-function mqTick(){
-  x1-=0.4; if(w1&&x1<=-w1)x1+=w1; mq1.style.transform=`translateX(${x1}px)`;
-  x2+=0.34; if(w2&&x2>=0)x2-=w2; mq2.style.transform=`translateX(${x2}px)`;
+(function(){
+  const recent=REVIEWS.filter(r=>/2026$/.test(r[1])),older=REVIEWS.filter(r=>!/2026$/.test(r[1]));
+  const rows=[0,1].map(k=>{
+    const pick=a=>a.filter((_,i)=>i%2===k);
+    return pick(recent).map(r=>chip(r[0])).concat(pick(SVC).map(r=>chip(r[0]+' ('+r[1]+')',true)),pick(older).map(r=>chip(r[0])));
+  });
+  rows[1].reverse(); // 第二排向右流動：最新的放右端，先被看到
+  /* 兩份無縫接續；第二份只為動畫，對螢幕閱讀器隱藏 */
+  [mq1,mq2].forEach((el,k)=>{const h=rows[k].join('');
+    el.innerHTML=`<div class="mq__row">${h}</div><div class="mq__row" aria-hidden="true">${h}</div>`;});
+})();
+/* 完整列表 */
+document.getElementById('rvFull').innerHTML=SVC.concat(REVIEWS).map(r=>
+  `<li class="rvrow"><span class="rvrow__n">${esc(r[0])}</span><span class="rvrow__y">${r[1]}</span></li>`).join('');
+const rvToggle=document.getElementById('rvToggle'),rvFull=document.getElementById('rvFull');
+rvToggle.addEventListener('click',()=>{
+  const open=rvFull.hidden;rvFull.hidden=!open;rvToggle.setAttribute('aria-expanded',String(open));
+  setTimeout(check,40);
+});
+/* 以時間計速（每秒像素），與螢幕更新率無關；看得到才跑；滑過、點選或按暫停鈕時停 */
+let w1=0,w2=0,x1=0,x2=null,mqLast=0,mqSeen=!('IntersectionObserver' in window),mqHover=false,mqPaused=false;
+function mqMeasure(){
+  w1=mq1.scrollWidth/2;w2=mq2.scrollWidth/2;
+  if(x2===null&&w2){ // 起點：第一排對齊標題左緣，第二排讓最新的期刊先出現在右側
+    x2=-Math.max(0,w2-innerWidth);x1=document.querySelector('.review__head .h2').getBoundingClientRect().left;
+  }
+}
+function mqTick(now){
+  const dt=Math.min(50,now-mqLast)/1000;mqLast=now;
+  if(mqSeen&&!mqHover&&!mqPaused){
+    x1-=24*dt;if(w1&&x1<=-w1)x1+=w1;
+    x2+=20*dt;if(w2&&x2>=0)x2-=w2;
+  }
+  mq1.style.transform=`translateX(${x1}px)`;mq2.style.transform=`translateX(${x2||0}px)`;
   requestAnimationFrame(mqTick);
 }
+const mqBox=document.getElementById('mqBox'),mqBtn=document.getElementById('mqBtn');
+function setPaused(p){mqPaused=p;mqBtn.setAttribute('aria-pressed',String(p));}
+mqBox.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')mqHover=true;});
+mqBox.addEventListener('pointerleave',()=>{mqHover=false;});
+mqBox.addEventListener('click',()=>setPaused(!mqPaused));
+mqBtn.addEventListener('click',()=>setPaused(!mqPaused));
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{mqSeen=es[es.length-1].isIntersecting;}).observe(mqBox);
 
 /* ---------- reveal + timeline ---------- */
 const revealEls=[...document.querySelectorAll('.reveal')];
